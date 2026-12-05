@@ -16,6 +16,7 @@ Attributes
 
    pudl.extract.dbf.logger
    pudl.extract.dbf.DBF_TYPES
+   pudl.extract.dbf.UNSUPPORTED_DBF_TYPES
 
 
 Exceptions
@@ -206,15 +207,9 @@ Module Contents
 
 
 
-   .. py:method:: get_table_schema(table_name: str, year: int) -> DbfTableSchema
+   .. py:method:: load_table_dfs(table_name: str, partitions: list[dict[str, Any]]) -> list[PartitionedDataFrame]
 
-      Returns schema for a given table and a given year.
-
-
-
-   .. py:method:: load_table_dfs(table_name: str, partitions: list[dict[str, Any]]) -> pandas.DataFrame | None
-
-      Returns dataframe that contains data for a given table across given years.
+      Returns the dataframes that contain data for a given table by partition.
 
 
 
@@ -244,6 +239,7 @@ Module Contents
 
 
 .. py:data:: DBF_TYPES
+   :type:  dict[str, type[sqlalchemy.types.TypeEngine]]
 
    A mapping of DBF field types to SQLAlchemy Column types.
 
@@ -252,8 +248,18 @@ Module Contents
    combination of the dbfread example program dbf2sqlite and this DBF file format
    documentation page:
    http://www.dbase.com/KnowledgeBase/int/db7_file_fmt.htm
-   : http: //www.dbase.com/KnowledgeBase/int/db7_file_fmt.htm Unmapped types left as 'XXX'
-   which should result in an error if encountered.
+
+   Field types that are not mapped are in :data:`UNSUPPORTED_DBF_TYPES`.
+
+   :type: Dict
+
+.. py:data:: UNSUPPORTED_DBF_TYPES
+   :type:  dict[str, str]
+
+   DBF field types that are not mapped to SQLAlchemy types, with descriptions.
+
+   A :class:`NotImplementedError` is raised if a field of one of these types is
+   encountered.
 
    :type: Dict
 
@@ -273,7 +279,8 @@ Module Contents
    Wrapper to provide standardized access to FERC DBF databases.
 
 
-   .. py:attribute:: _cache
+   .. py:attribute:: _archives
+      :type:  dict[tuple, FercDbfArchive]
 
 
    .. py:attribute:: datastore
@@ -303,9 +310,16 @@ Module Contents
 
 
 
-   .. py:method:: get_archive(year: int, **filters) -> FercDbfArchive
+   .. py:method:: get_archive(**filters) -> FercDbfArchive
 
       Returns single dbf archive matching given filters.
+
+      Archives are cached per reader instance, by their filters. The cache is a
+      plain dict rather than :func:`functools.lru_cache` so that this stays an
+      ordinary method, as :class:`AbstractFercDbfReader` declares it.
+
+      :param filters: The partition of the archive. It must include ``year``, which
+                      selects the DBC file that describes the archive's schema.
 
 
 
@@ -344,7 +358,7 @@ Module Contents
 
 
 
-.. py:class:: FercDbfExtractor(datastore: pudl.workspace.datastore.Datastore, data_config: pudl.settings.FercDbfToSqliteDataConfig, output_path: pathlib.Path)
+.. py:class:: FercDbfExtractor(datastore: pudl.workspace.datastore.Datastore, data_config: pudl.settings.FercToSqliteDataConfig, output_path: pathlib.Path)
 
    Generalized class for loading data from foxpro databases into SQLAlchemy and parquet.
 
@@ -374,13 +388,11 @@ Module Contents
 
 
    .. py:attribute:: DATABASE_NAME
-      :value: None
-
+      :type:  str
 
 
    .. py:attribute:: DATASET
-      :value: None
-
+      :type:  str
 
 
    .. py:attribute:: data_config
@@ -401,8 +413,6 @@ Module Contents
 
    .. py:attribute:: sqlite_engine
       :type:  sqlalchemy.engine.base.Engine
-      :value: None
-
 
 
    .. py:attribute:: sqlite_meta
@@ -420,7 +430,7 @@ Module Contents
 
 
 
-   .. py:method:: get_db_path() -> str
+   .. py:method:: get_db_path() -> pathlib.Path
 
       Returns the path to the sqlite database.
 

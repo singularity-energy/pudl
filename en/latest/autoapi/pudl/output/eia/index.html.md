@@ -5,26 +5,26 @@ A collection of denormalized EIA assets.
 ## Attributes
 
 | [`logger`](#pudl.output.eia.logger)   |    |
-|---------------------------------------|----|
+|-----------------------------------------------------------|----|
 
 ## Functions
 
-| [`out_eia__yearly_utilities`](#pudl.output.eia.out_eia__yearly_utilities)(→ pandas.DataFrame)                         | Pull all fields from the EIA Utilities table.                                   |
-|-----------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|
-| [`out_eia__yearly_plants`](#pudl.output.eia.out_eia__yearly_plants)(→ pandas.DataFrame)                               | Pull all fields from the EIA Plants tables.                                     |
-| [`_out_eia__yearly_generators`](#pudl.output.eia._out_eia__yearly_generators)(→ pandas.DataFrame)                     | Pull all fields from the EIA Utilities table.                                   |
-| [`out_eia__yearly_boilers`](#pudl.output.eia.out_eia__yearly_boilers)(→ pandas.DataFrame)                             | Pull all fields reported in the EIA boilers tables.                             |
-| [`_out_eia__plants_utilities`](#pudl.output.eia._out_eia__plants_utilities)(→ pandas.DataFrame)                       | Create a dataframe of plant and utility IDs and names from EIA 860.             |
-| [`add_consistent_ba_code_column`](#pudl.output.eia.add_consistent_ba_code_column)(→ pandas.DataFrame)                 | Make a column containing each plant's most consistently reported BA code.       |
-| [`fill_in_missing_ba_codes`](#pudl.output.eia.fill_in_missing_ba_codes)(→ pandas.DataFrame)                           | Fill in missing `balancing_authority_code_eia` values.                          |
-| [`fill_generator_technology_description`](#pudl.output.eia.fill_generator_technology_description)(→ pandas.DataFrame) | Fill in missing `technology_description` based by unique mapping & backfilling. |
-| [`assign_unit_ids`](#pudl.output.eia.assign_unit_ids)(→ pandas.DataFrame)                                             | Group generators into operational units using various heuristics.               |
-| [`fill_unit_ids`](#pudl.output.eia.fill_unit_ids)(→ pandas.DataFrame)                                                 | Back and forward fill Unit IDs for each plant / gen combination.                |
-| [`max_unit_id_by_plant`](#pudl.output.eia.max_unit_id_by_plant)(→ pandas.DataFrame)                                   | Identify the largest unit ID associated with each plant so we don't overlap.    |
-| [`_append_masked_units`](#pudl.output.eia._append_masked_units)(→ pandas.DataFrame)                                   | Replace rows with new PUDL Unit IDs in the original dataframe.                  |
-| [`assign_single_gen_unit_ids`](#pudl.output.eia.assign_single_gen_unit_ids)(→ pandas.DataFrame)                       | Assign a unique PUDL Unit ID to each generator of a given prime mover type.     |
-| [`assign_cc_unit_ids`](#pudl.output.eia.assign_cc_unit_ids)(→ pandas.DataFrame)                                       | Assign PUDL Unit IDs for combined cycle generation units.                       |
-| [`assign_prime_fuel_unit_ids`](#pudl.output.eia.assign_prime_fuel_unit_ids)(→ pandas.DataFrame)                       | Assign a PUDL Unit ID to all generators with a given prime mover and fuel.      |
+| [`out_eia__yearly_utilities`](#pudl.output.eia.out_eia__yearly_utilities)(core_eia_\_entity_utilities, ...) → pandas.DataFrame   | Pull all fields from the EIA Utilities table.                                   |
+|-----------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|
+| [`out_eia__yearly_plants`](#pudl.output.eia.out_eia__yearly_plants)(core_eia_\_entity_plants, ...) → pandas.DataFrame         | Pull all fields from the EIA Plants tables.                                     |
+| [`_out_eia__yearly_generators`](#pudl.output.eia._out_eia__yearly_generators)(context, ...) → pandas.DataFrame                     | Pull all fields from the EIA Utilities table.                                   |
+| [`out_eia__yearly_boilers`](#pudl.output.eia.out_eia__yearly_boilers)(core_eia860_\_scd_boilers, ...) → pandas.DataFrame       | Pull all fields reported in the EIA boilers tables.                             |
+| [`_out_eia__plants_utilities`](#pudl.output.eia._out_eia__plants_utilities)(out_eia_\_yearly_plants, ...) → pandas.DataFrame      | Create a dataframe of plant and utility IDs and names from EIA 860.             |
+| [`add_consistent_ba_code_column`](#pudl.output.eia.add_consistent_ba_code_column)(plants) → pandas.DataFrame                         | Make a column containing each plant's most consistently reported BA code.       |
+| [`fill_in_missing_ba_codes`](#pudl.output.eia.fill_in_missing_ba_codes)(plants) → pandas.DataFrame                              | Fill in missing `balancing_authority_code_eia` values.                          |
+| [`fill_generator_technology_description`](#pudl.output.eia.fill_generator_technology_description)(gens_df) → pandas.DataFrame                | Fill in missing `technology_description` based by unique mapping & backfilling. |
+| [`assign_unit_ids`](#pudl.output.eia.assign_unit_ids)(gens_df) → pandas.DataFrame                                      | Group generators into operational units using various heuristics.               |
+| [`fill_unit_ids`](#pudl.output.eia.fill_unit_ids)(gens_df) → pandas.DataFrame                                        | Back and forward fill Unit IDs for each plant / gen combination.                |
+| [`max_unit_id_by_plant`](#pudl.output.eia.max_unit_id_by_plant)(gens_df) → pandas.DataFrame                                 | Identify the largest unit ID associated with each plant so we don't overlap.    |
+| [`_append_masked_units`](#pudl.output.eia._append_masked_units)(gens_df, row_mask, unit_ids, on) → pandas.DataFrame         | Replace rows with new PUDL Unit IDs in the original dataframe.                  |
+| [`assign_single_gen_unit_ids`](#pudl.output.eia.assign_single_gen_unit_ids)(gens_df, prime_mover_codes) → pandas.DataFrame        | Assign a unique PUDL Unit ID to each generator of a given prime mover type.     |
+| [`assign_cc_unit_ids`](#pudl.output.eia.assign_cc_unit_ids)(gens_df) → pandas.DataFrame                                   | Assign PUDL Unit IDs for combined cycle generation units.                       |
+| [`assign_prime_fuel_unit_ids`](#pudl.output.eia.assign_prime_fuel_unit_ids)(gens_df, prime_mover_code, ...) → pandas.DataFrame    | Assign a PUDL Unit ID to all generators with a given prime mover and fuel.      |
 
 ## Module Contents
 
@@ -189,11 +189,11 @@ new unit ID values back in to the generators dataframe.
   `unit_id_pudl` and `bga_source` columns have been filled in with real
   values.
 * **Raises:**
-  * [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – If the input dataframe is missing required columns.
-  * [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – If any generator is associated with more than one unit_id_pudl.
-  * [**AssertionError**](https://docs.python.org/3/library/exceptions.html#AssertionError) – If row or column indices are changed.
-  * [**AssertionError**](https://docs.python.org/3/library/exceptions.html#AssertionError) – If pre-existing unit_id_pudl or bga_source values are altered.
-  * [**AssertionError**](https://docs.python.org/3/library/exceptions.html#AssertionError) – If contents of any other columns are altered at all.
+  * [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If the input dataframe is missing required columns.
+  * [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If any generator is associated with more than one unit_id_pudl.
+  * [**AssertionError**](https://docs.python.org/3/builtins/exceptions.html#AssertionError) – If row or column indices are changed.
+  * [**AssertionError**](https://docs.python.org/3/builtins/exceptions.html#AssertionError) – If pre-existing unit_id_pudl or bga_source values are altered.
+  * [**AssertionError**](https://docs.python.org/3/builtins/exceptions.html#AssertionError) – If contents of any other columns are altered at all.
 
 ### pudl.output.eia.fill_unit_ids(gens_df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
@@ -252,7 +252,7 @@ generators and units still available in the dataframe!
 * **Return type:**
   A DataFrame having two columns
 
-### pudl.output.eia.\_append_masked_units(gens_df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), row_mask: [numpy.ndarray](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray), unit_ids: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), on: [str](https://docs.python.org/3/library/stdtypes.html#str) | [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.output.eia.\_append_masked_units(gens_df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), row_mask: [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series), unit_ids: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), on: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Replace rows with new PUDL Unit IDs in the original dataframe.
 
@@ -274,7 +274,7 @@ this to work.
 * **Returns:**
   A DataFrame with unit IDs.
 
-### pudl.output.eia.assign_single_gen_unit_ids(gens_df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), prime_mover_codes: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)], fuel_type_code_pudl: [str](https://docs.python.org/3/library/stdtypes.html#str) = None, label_prefix: [str](https://docs.python.org/3/library/stdtypes.html#str) = 'single') → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.output.eia.assign_single_gen_unit_ids(gens_df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), prime_mover_codes: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)], fuel_type_code_pudl: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, label_prefix: [str](https://docs.python.org/3/builtins/stdtypes.html#str) = 'single') → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Assign a unique PUDL Unit ID to each generator of a given prime mover type.
 
@@ -334,7 +334,7 @@ part of the same inferred unit.
 * **Returns:**
   A dataframe with assigned PUDL unit IDs.
 
-### pudl.output.eia.assign_prime_fuel_unit_ids(gens_df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), prime_mover_code: [str](https://docs.python.org/3/library/stdtypes.html#str), fuel_type_code_pudl: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.output.eia.assign_prime_fuel_unit_ids(gens_df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), prime_mover_code: [str](https://docs.python.org/3/builtins/stdtypes.html#str), fuel_type_code_pudl: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Assign a PUDL Unit ID to all generators with a given prime mover and fuel.
 
@@ -359,9 +359,9 @@ of “units.”
   * **gens_df** ([*pandas.DataFrame*](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)) – A collection of EIA generator records.
     Must include the `plant_id_eia`, `generator_id` and
     `prime_mover_code` and `unit_id_pudl` columns.
-  * **prime_mover_code** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – List of prime mover codes for which we are
+  * **prime_mover_code** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – List of prime mover codes for which we are
     attempting to assign simple Unit IDs.
-  * **fuel_type_code_pudl** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – If not None, then limit the records
+  * **fuel_type_code_pudl** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – If not None, then limit the records
     assigned a unit_id to those that have the specified
     fuel_type_code_pudl (e.g. “coal”, “gas”, “oil”, “nuclear”)
 * **Returns:**

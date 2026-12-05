@@ -36,17 +36,26 @@ Functions
 Module Contents
 ---------------
 
-.. py:class:: Extractor(*args, **kwargs)
+.. py:class:: Extractor(ds: pudl.workspace.datastore.Datastore)
 
-   Bases: :py:obj:`pudl.extract.parquet.ParquetExtractor`
+   Bases: :py:obj:`pudl.extract.extractor.GenericExtractor`\ [\ :py:obj:`pudl.extract.extractor.GenericMetadata`\ ]
 
 
    Extractor for NREL ATB.
 
 
-   .. py:attribute:: METADATA
+   .. py:method:: source_filename(page: str, **partition: pudl.extract.extractor.PartitionSelection) -> str
 
-      Instance of metadata object to use with this extractor.
+      Get the file name for the right page and part.
+
+
+
+   .. py:method:: load_source(page: str, **partition)
+
+      Fetch the electricity parquet file from the NREL ATB zip archive.
+
+      This is based on the csv extraction framework.
+
 
 
 .. py:data:: raw_nrelatb__all_dfs

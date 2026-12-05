@@ -4,25 +4,25 @@ This module contains the implementation of CompanyNameCleaner class from OS-Clim
 
 ## Attributes
 
-| [`logger`](#pudl.analysis.record_linkage.name_cleaner.logger)                                           |    |
-|---------------------------------------------------------------------------------------------------------|----|
-| [`CLEANING_RULES_DICT`](#pudl.analysis.record_linkage.name_cleaner.CLEANING_RULES_DICT)                 |    |
+| [`logger`](#pudl.analysis.record_linkage.name_cleaner.logger)                      |    |
+|------------------------------------------------------------------------------|----|
+| [`CLEANING_RULES_DICT`](#pudl.analysis.record_linkage.name_cleaner.CLEANING_RULES_DICT)         |    |
 | [`DEFAULT_CLEANING_RULES_LIST`](#pudl.analysis.record_linkage.name_cleaner.DEFAULT_CLEANING_RULES_LIST) |    |
-| [`NAME_LEGAL_TERMS_DICT_FILE`](#pudl.analysis.record_linkage.name_cleaner.NAME_LEGAL_TERMS_DICT_FILE)   |    |
+| [`NAME_LEGAL_TERMS_DICT_FILE`](#pudl.analysis.record_linkage.name_cleaner.NAME_LEGAL_TERMS_DICT_FILE)  |    |
 | [`NAME_JSON_ENTRY_LEGAL_TERMS`](#pudl.analysis.record_linkage.name_cleaner.NAME_JSON_ENTRY_LEGAL_TERMS) |    |
 
 ## Classes
 
 | [`LegalTermLocation`](#pudl.analysis.record_linkage.name_cleaner.LegalTermLocation)   | The location of the legal terms within the name string.   |
-|---------------------------------------------------------------------------------------|-----------------------------------------------------------|
-| [`Lettercase`](#pudl.analysis.record_linkage.name_cleaner.Lettercase)                 | Allowed cases for output strings.                         |
-| [`HandleLegalTerms`](#pudl.analysis.record_linkage.name_cleaner.HandleLegalTerms)     | Whether to leave, remove, or normalize legal terms.       |
-| [`CompanyNameCleaner`](#pudl.analysis.record_linkage.name_cleaner.CompanyNameCleaner) | Class to normalize/clean up text based company names.     |
+|----------------------------------------------------------------------|-----------------------------------------------------------|
+| [`Lettercase`](#pudl.analysis.record_linkage.name_cleaner.Lettercase)          | Allowed cases for output strings.                         |
+| [`HandleLegalTerms`](#pudl.analysis.record_linkage.name_cleaner.HandleLegalTerms)    | Whether to leave, remove, or normalize legal terms.       |
+| [`CompanyNameCleaner`](#pudl.analysis.record_linkage.name_cleaner.CompanyNameCleaner)  | Class to normalize/clean up text based company names.     |
 
 ## Functions
 
-| [`_get_legal_terms_dict`](#pudl.analysis.record_linkage.name_cleaner._get_legal_terms_dict)(→ dict[str, list])   |    |
-|------------------------------------------------------------------------------------------------------------------|----|
+| [`_get_legal_terms_dict`](#pudl.analysis.record_linkage.name_cleaner._get_legal_terms_dict)() → dict[str, list]   |    |
+|----------------------------------------------------------------------------------------------|----|
 
 ## Module Contents
 
@@ -36,7 +36,7 @@ This module contains the implementation of CompanyNameCleaner class from OS-Clim
 
 ### pudl.analysis.record_linkage.name_cleaner.NAME_JSON_ENTRY_LEGAL_TERMS *= 'legal_forms'*
 
-### *class* pudl.analysis.record_linkage.name_cleaner.LegalTermLocation(\*args, \*\*kwds)
+### *class* pudl.analysis.record_linkage.name_cleaner.LegalTermLocation
 
 Bases: [`enum.Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
 
@@ -46,7 +46,7 @@ The location of the legal terms within the name string.
 
 #### ANYWHERE *= 2*
 
-### *class* pudl.analysis.record_linkage.name_cleaner.Lettercase(\*args, \*\*kwds)
+### *class* pudl.analysis.record_linkage.name_cleaner.Lettercase
 
 Bases: [`enum.Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
 
@@ -58,7 +58,7 @@ Allowed cases for output strings.
 
 #### UPPER *= 3*
 
-### *class* pudl.analysis.record_linkage.name_cleaner.HandleLegalTerms(\*args, \*\*kwds)
+### *class* pudl.analysis.record_linkage.name_cleaner.HandleLegalTerms
 
 Bases: [`enum.Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
 
@@ -70,7 +70,7 @@ Whether to leave, remove, or normalize legal terms.
 
 #### REMOVE *= 2*
 
-### pudl.analysis.record_linkage.name_cleaner.\_get_legal_terms_dict() → [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [list](https://docs.python.org/3/library/stdtypes.html#list)]
+### pudl.analysis.record_linkage.name_cleaner.\_get_legal_terms_dict() → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [list](https://docs.python.org/3/builtins/stdtypes.html#list)]
 
 ### *class* pudl.analysis.record_linkage.name_cleaner.CompanyNameCleaner(/, \*\*data: Any)
 
@@ -78,7 +78,7 @@ Bases: [`pydantic.BaseModel`](https://pydantic.dev/docs/validation/latest/api/py
 
 Class to normalize/clean up text based company names.
 
-#### cleaning_rules_list *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= ['remove_word_the_from_the_end', 'remove_word_the_from_the_beginning',...*
+#### cleaning_rules_list *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= ['remove_word_the_from_the_end', 'remove_word_the_from_the_beginning',...*
 
 A list of cleaning rules that the CompanyNameCleaner should apply.
 
@@ -90,14 +90,14 @@ A flag to indicate how to habndle legal terms.
 
 Options are to remove, normalize, or keep them as is.
 
-#### place_word_the_at_beginning *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### place_word_the_at_beginning *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 A flag to indicate whether to move ‘the’ to the start of a string.
 
 If True, then if the word ‘the’ appears at the end of a string,
 remove it and place ‘the’ at the beginning of the string.
 
-#### remove_unicode *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### remove_unicode *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 Define if unicode characters should be removed from text’s name.
 
@@ -114,17 +114,17 @@ Define the letter case of the cleaning output.
 
 Indicates where in the string legal terms are found.
 
-#### remove_accents *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### remove_accents *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 Flag to indicate whether to remove accents from strings.
 
 If True, replace letters with accents with non-accented ones.
 
-#### legal_terms_dict *: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [list](https://docs.python.org/3/library/stdtypes.html#list)]* *= None*
+#### legal_terms_dict *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [list](https://docs.python.org/3/builtins/stdtypes.html#list)]*
 
 #### \_validate_cleaning_rules() → Self
 
-#### \_apply_regex_rules(col: [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series), dict_regex_rules: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]]) → [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series)
+#### \_apply_regex_rules(col: [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series), dict_regex_rules: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]]) → [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series)
 
 Applies several cleaning rules based on a custom dictionary.
 
@@ -160,7 +160,7 @@ Apply the normalization of legal terms according to dictionary of regex rules.
 
 Remove legal terms from a string.
 
-#### get_clean_data(col: [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series)) → [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series)
+#### clean_series(col: [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series)) → [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series)
 
 Clean names and normalize legal terms.
 
@@ -169,16 +169,11 @@ Clean names and normalize legal terms.
 * **Returns:**
   A the clean version of the column.
 
-#### apply_name_cleaning(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), return_as_dframe: [bool](https://docs.python.org/3/library/functions.html#bool) = False) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### clean_dataframe(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
-Clean up text names in a dataframe.
+Clean up the text names in each column of a dataframe.
 
 * **Parameters:**
-  * **df** – the input dataframe that contains the text’s name to be cleaned.
-  * **return_as_dframe** – whether to return the cleaned data as a dataframe or
-    series. Useful to return as a dataframe if used in a cleaning pipeline
-    with no vectorization step after name cleaning. If multiple columns are
-    passed in for cleaning then output will be a dataframe regardless of
-    this parameter.
+  **df** – the input dataframe, whose columns contain the names to be cleaned.
 * **Returns:**
-  A clean version of the input dataframe.
+  A dataframe with the same index and columns, containing the cleaned names.

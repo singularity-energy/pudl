@@ -5,33 +5,33 @@ Transform NREL ATB data into well normalized, cleaned tables.
 ## Attributes
 
 | [`logger`](#pudl.transform.nrelatb.logger)   |                                                        |
-|----------------------------------------------|--------------------------------------------------------|
-| [`IDX_ALL`](#pudl.transform.nrelatb.IDX_ALL) | Expected primary key columns for the raw nrelatb data. |
+|-----------------------------------------------------------|--------------------------------------------------------|
+| [`IDX_ALL`](#pudl.transform.nrelatb.IDX_ALL)  | Expected primary key columns for the raw nrelatb data. |
 
 ## Classes
 
 | [`TableNormalizer`](#pudl.transform.nrelatb.TableNormalizer)   | Info needed to convert a selection of the raw NREL table into a normalized table.                                                                         |
-|----------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [`Normalizer`](#pudl.transform.nrelatb.Normalizer)             | Class that defines how to normalize all of the NREL tables that get the [`transform_normalize()`](#pudl.transform.nrelatb.transform_normalize) treatment. |
-| [`TableUnstacker`](#pudl.transform.nrelatb.TableUnstacker)     | Info needed to unstack a portion of the NREL ATB table.                                                                                                   |
-| [`Unstacker`](#pudl.transform.nrelatb.Unstacker)               | Class that defines how to unstack the raw ATB table into all of the tidy core tables.                                                                     |
+|--------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`Normalizer`](#pudl.transform.nrelatb.Normalizer)        | Class that defines how to normalize all of the NREL tables that get the [`transform_normalize()`](#pudl.transform.nrelatb.transform_normalize) treatment. |
+| [`TableUnstacker`](#pudl.transform.nrelatb.TableUnstacker)    | Info needed to unstack a portion of the NREL ATB table.                                                                                                   |
+| [`Unstacker`](#pudl.transform.nrelatb.Unstacker)         | Class that defines how to unstack the raw ATB table into all of the tidy core tables.                                                                     |
 
 ## Functions
 
-| [`transform_normalize`](#pudl.transform.nrelatb.transform_normalize)(nrelatb, normalizer)                                                               | Normalize a subset of the NREL ATB data into a small table.                                       |
-|---------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
-| [`transform_unstack`](#pudl.transform.nrelatb.transform_unstack)(→ pandas.DataFrame)                                                                    | Generic unstacking function to convert ATB data from a skinny to wider format.                    |
-| [`_core_nrelatb__transform_start`](#pudl.transform.nrelatb._core_nrelatb__transform_start)(raw_nrelatb_\_data)                                          | Transform raw NREL ATB data into semi-clean but still very skinny table.                          |
-| [`core_nrelatb__yearly_projected_financial_cases`](#pudl.transform.nrelatb.core_nrelatb__yearly_projected_financial_cases)(...)                         | Transform the data defining the assumptions for the ATB financial cases.                          |
-| [`core_nrelatb__yearly_projected_financial_cases_by_scenario`](#pudl.transform.nrelatb.core_nrelatb__yearly_projected_financial_cases_by_scenario)(...) | Transform the data defining the assumptions for the ATB financial cases which vary by scenario.   |
-| [`broadcast_fixed_charge_rate_across_tech_detail`](#pudl.transform.nrelatb.broadcast_fixed_charge_rate_across_tech_detail)(...)                         | For older years, broadcast the `fixed_charge_rate` parameter across the technical detail columns. |
-| [`broadcast_asterisk_cost_recovery_period_years`](#pudl.transform.nrelatb.broadcast_asterisk_cost_recovery_period_years)(...)                           | Broadcast the asterisk (wildcard) `cost_recovery_period_years`.                                   |
-| [`_broadcast_core_metric_parameters`](#pudl.transform.nrelatb._broadcast_core_metric_parameters)(→ pandas.DataFrame)                                    | Broadcast a section of a table and fillna with the broadcasted values.                            |
-| [`core_nrelatb__yearly_projected_cost_performance`](#pudl.transform.nrelatb.core_nrelatb__yearly_projected_cost_performance)(...)                       | Transform the yearly NREL ATB cost and performance projections.                                   |
-| [`_core_nrelatb__yearly_units`](#pudl.transform.nrelatb._core_nrelatb__yearly_units)(→ pandas.DataFrame)                                                | Transform a table of units by `core_metric_parameter`.                                            |
-| [`core_nrelatb__yearly_technology_status`](#pudl.transform.nrelatb.core_nrelatb__yearly_technology_status)(→ pandas.DataFrame)                          | Transform a small table of statuses of different technology types.                                |
-| [`null_cols_cost_performance`](#pudl.transform.nrelatb.null_cols_cost_performance)(df)                                                                  | Check for the prevalence of nulls in the core_nrelatb_\_yearly_projected_cost_performance.        |
-| [`check_technology_specific_parameters`](#pudl.transform.nrelatb.check_technology_specific_parameters)(df)                                              | Some parameters in the cost performance table only pertain to some technologies.                  |
+| [`transform_normalize`](#pudl.transform.nrelatb.transform_normalize)(nrelatb, normalizer)                                           | Normalize a subset of the NREL ATB data into a small table.                                       |
+|-------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
+| [`transform_unstack`](#pudl.transform.nrelatb.transform_unstack)(nrelatb, table_unstacker) → pandas.DataFrame                     | Generic unstacking function to convert ATB data from a skinny to wider format.                    |
+| [`_core_nrelatb__transform_start`](#pudl.transform.nrelatb._core_nrelatb__transform_start)(raw_nrelatb_\_data)                                 | Transform raw NREL ATB data into semi-clean but still very skinny table.                          |
+| [`core_nrelatb__yearly_projected_financial_cases`](#pudl.transform.nrelatb.core_nrelatb__yearly_projected_financial_cases)(...) → pandas.DataFrame             | Transform the data defining the assumptions for the ATB financial cases.                          |
+| [`core_nrelatb__yearly_projected_financial_cases_by_scenario`](#pudl.transform.nrelatb.core_nrelatb__yearly_projected_financial_cases_by_scenario)(...) → pandas.DataFrame | Transform the data defining the assumptions for the ATB financial cases which vary by scenario.   |
+| [`broadcast_fixed_charge_rate_across_tech_detail`](#pudl.transform.nrelatb.broadcast_fixed_charge_rate_across_tech_detail)(...) → pandas.DataFrame             | For older years, broadcast the `fixed_charge_rate` parameter across the technical detail columns. |
+| [`broadcast_asterisk_cost_recovery_period_years`](#pudl.transform.nrelatb.broadcast_asterisk_cost_recovery_period_years)(...)                                 | Broadcast the asterisk (wildcard) `cost_recovery_period_years`.                                   |
+| [`_broadcast_core_metric_parameters`](#pudl.transform.nrelatb._broadcast_core_metric_parameters)(nrelatb_unstacked, ...) → pandas.DataFrame       | Broadcast a section of a table and fillna with the broadcasted values.                            |
+| [`core_nrelatb__yearly_projected_cost_performance`](#pudl.transform.nrelatb.core_nrelatb__yearly_projected_cost_performance)(...) → pandas.DataFrame            | Transform the yearly NREL ATB cost and performance projections.                                   |
+| [`_core_nrelatb__yearly_units`](#pudl.transform.nrelatb._core_nrelatb__yearly_units)(_core_nrelatb_\_transform_start) → pandas.DataFrame    | Transform a table of units by `core_metric_parameter`.                                            |
+| [`core_nrelatb__yearly_technology_status`](#pudl.transform.nrelatb.core_nrelatb__yearly_technology_status)(...) → pandas.DataFrame                     | Transform a small table of statuses of different technology types.                                |
+| [`null_cols_cost_performance`](#pudl.transform.nrelatb.null_cols_cost_performance)(df)                                                     | Check for the prevalence of nulls in the core_nrelatb_\_yearly_projected_cost_performance.        |
+| [`check_technology_specific_parameters`](#pudl.transform.nrelatb.check_technology_specific_parameters)(df)                                           | Some parameters in the cost performance table only pertain to some technologies.                  |
 
 ## Module Contents
 
@@ -51,11 +51,11 @@ Bases: [`pydantic.BaseModel`](https://pydantic.dev/docs/validation/latest/api/py
 
 Info needed to convert a selection of the raw NREL table into a normalized table.
 
-#### idx *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### idx *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Primary key columns of normalized subset table.
 
-#### columns *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### columns *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Columns reported in raw NREL table that are unique to the [`idx`](#pudl.transform.nrelatb.TableNormalizer.idx).
 
@@ -92,17 +92,17 @@ Info needed to unstack a portion of the NREL ATB table.
 This class defines a portion of the raw ATB table to get the [`transform_unstack()`](#pudl.transform.nrelatb.transform_unstack)
 treatment. The set of tables which get this treatment are defined in [`Unstacker`](#pudl.transform.nrelatb.Unstacker).
 
-#### idx *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### idx *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
-#### core_metric_parameters *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### core_metric_parameters *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Values from the `core_metric_parameter` column to be included in this unstack.
 
-#### *classmethod* idx_are_same_or_subset_of_idx_all(idx: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)])
+#### *classmethod* idx_are_same_or_subset_of_idx_all(idx: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)])
 
 Are the [`idx`](#pudl.transform.nrelatb.TableUnstacker.idx) columns either the same as or a subset of [`IDX_ALL`](#pudl.transform.nrelatb.IDX_ALL)?
 
-#### *property* idx_unstacked *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### *property* idx_unstacked *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Primary key columns after the table is unstacked.
 
@@ -151,7 +151,7 @@ This class defines all of the tables in the ATB data that get the
 
 #### tech_detail_table *: [TableUnstacker](#pudl.transform.nrelatb.TableUnstacker)*
 
-#### *property* core_metric_parameters_all *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### *property* core_metric_parameters_all *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Compilation of all of the parameter values from each of the tables.
 
@@ -174,7 +174,7 @@ Transform the data defining the assumptions for the ATB financial cases which va
 
 Right now, this unstacks the table and applies [`broadcast_fixed_charge_rate_across_tech_detail()`](#pudl.transform.nrelatb.broadcast_fixed_charge_rate_across_tech_detail).
 
-### pudl.transform.nrelatb.broadcast_fixed_charge_rate_across_tech_detail(nrelatb_unstacked: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), idx_broadcast: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.transform.nrelatb.broadcast_fixed_charge_rate_across_tech_detail(nrelatb_unstacked: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), idx_broadcast: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 For older years, broadcast the `fixed_charge_rate` parameter across the technical detail columns.
 
@@ -190,17 +190,20 @@ Broadcast the asterisk (wildcard) `cost_recovery_period_years`.
 
 Most of the records in this unstacked table have values in the
 `cost_recovery_period_years` column, but before broadcasting, about 15% of the
-table has an `*` in this column. This is a part of the tables primary key and
-because we know `*` in a primary key effectively means wildcard, we want to
-broadcast the records with an asterisk across the rest of the data. Unfortunately,
-there are still ~5% of records w/ `*` that don’t have associated records in the
-rest of the data (the are left_only records in [`_broadcast_core_metric_parameters()`](#pudl.transform.nrelatb._broadcast_core_metric_parameters))
-so they end up with nulls in the `cost_recovery_period_years` column.
+table has a null in this column, standing in for the `*` wildcard NREL uses in
+the raw data (already converted to null upstream, in
+[`_core_nrelatb__transform_start()`](#pudl.transform.nrelatb._core_nrelatb__transform_start)). This is a part of the tables primary key
+and because we know a wildcard in a primary key effectively means “applies to
+everything”, we want to broadcast these records across the rest of the data.
+Unfortunately, there are still ~5% of records w/ a wildcard that don’t have
+associated records in the rest of the data (the are left_only records in
+[`_broadcast_core_metric_parameters()`](#pudl.transform.nrelatb._broadcast_core_metric_parameters)) so they end up with nulls in the
+`cost_recovery_period_years` column.
 
 Probably we could treat `cost_recovery_period_years` as a categorical column and/or
 figure out ways to fill in these nulls with the right set of merge keys.
 
-### pudl.transform.nrelatb.\_broadcast_core_metric_parameters(nrelatb_unstacked: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), mask_broadcast: [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series), core_metric_parameters: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)], idx_broadcast: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.transform.nrelatb.\_broadcast_core_metric_parameters(nrelatb_unstacked: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), mask_broadcast: [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series), core_metric_parameters: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)], idx_broadcast: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Broadcast a section of a table and fillna with the broadcasted values.
 

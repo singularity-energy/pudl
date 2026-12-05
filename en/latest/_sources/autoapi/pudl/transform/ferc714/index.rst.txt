@@ -80,7 +80,7 @@ Module Contents
 .. py:data:: DUPLICATED_DATETIMES
 
    Identified duplicated UTC datetimes resulting from changes to a planning area's
-   reporting timezone.
+   reporting timezone or duplicated reporting on Jan 1st in two report years.
 
 .. py:data:: BAD_RESPONDENTS
    :value: [2, 319, 99991, 99992, 99993, 99994, 99995]
@@ -148,7 +148,7 @@ Module Contents
              the natively reported respondent ID with the PUDL-assigned respondent ID.
 
 
-.. py:function:: _filter_for_freshest_data_xbrl(raw_xbrl: pandas.DataFrame, table_name: str, instant_or_duration: Literal['instant', 'duration'], pudl_paths: pudl.workspace.setup.PudlPaths | None = None)
+.. py:function:: _filter_for_freshest_data_xbrl(raw_xbrl: pandas.DataFrame, table_name: str, instant_or_duration: Literal['instant', 'duration'], pudl_paths: pudl.workspace.setup.PudlPaths)
 
    Wrapper around filter_for_freshest_data_xbrl.
 
@@ -409,7 +409,8 @@ Module Contents
       confirmation from FERC staff that this is always the case, but it seems like a
       decent assumption.
 
-      So, this step converts all of the hour 24 records to be hour 00 of the next day.
+      So, this step converts all of the hour 24 records to be hour 00 of the next day,
+      and converts the ``report_date`` strings to datetimes.
 
 
 

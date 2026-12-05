@@ -12,12 +12,12 @@ The data validation tests run on the Parquet outputs that are in your
 testing are actually the result of the code on your current branch, otherwise you may
 be surprised when the data test passes locally but fails in CI or the nightly builds.
 
-We have a script, [`pudl.scripts.dbt_helper`](../autoapi/pudl/scripts/dbt_helper/index.md#module-pudl.scripts.dbt_helper), to help with some common workflows.
+We have a script, [`pudl.scripts.dbt_helper`](../autoapi/pudl/scripts/dbt_helper/index.html.md#module-pudl.scripts.dbt_helper), to help with some common workflows.
 
 ## Running the data validation tests
 
 `dbt_helper validate` runs the data validation tests.
-It’s a wrapper around the official dbt tool, `dbt build` - see [Running dbt directly](data_validation_reference.md#dbt-build).
+It’s a wrapper around the official dbt tool, `dbt build` - see [Running dbt directly](data_validation_reference.html.md#dbt-build).
 
 `dbt_helper validate` provides rich output when a test fails,
 and allows us to use the [Dagster asset selection syntax](https://docs.dagster.io/guides/build/assets/asset-selection-syntax/reference).
@@ -25,8 +25,12 @@ and allows us to use the [Dagster asset selection syntax](https://docs.dagster.i
 Example usage:
 
 ```bash
-# for *all* assets
+# for all of the main PUDL tables (the default source), plus the dbt macro unit tests
 dbt_helper validate
+# for the FERC EQR tables (large, so only validated on request and before deploys)
+dbt_helper validate --source ferceqr
+# for every source
+dbt_helper validate --source "*"
 # for just a single asset
 dbt_helper validate --asset-select "key:out_eia__yearly_generators"
 # for this asset as well as all upstream assets
@@ -37,6 +41,42 @@ dbt_helper validate --asset-select "+key:out_eia__yearly_generators" --exclude "
 
 See `dbt_helper validate --help` for usage details.
 
+#### TIP
+You may want to run the validation tests against multiple sets of Parquet files.
+
+By default `dbt_helper validate` reads the Parquet files in `$PUDL_OUTPUT/parquet`.
+To validate Parquet files somewhere else, pass their location with the
+`--parquet-base-path` option. For example, to run validation tests on the nightly
+builds:
+
+```bash
+dbt_helper validate --asset-select "+key:out_eia__yearly_generators" \
+    --parquet-base-path s3://pudl.catalyst.coop/nightly
+```
+
+The path can be a remote URL or a local directory containing the Parquet files, so
+you can also use outputs you have downloaded, like those from a branch build:
+
+```bash
+dbt_helper validate --asset-select "+key:out_eia__yearly_generators" \
+    --parquet-base-path /absolute/path/to/parquet
+```
+
+Some examples of useful Parquet outputs and where to find them (point
+`--parquet-base-path` at the directory that holds the Parquet files, usually the
+`parquet/` directory inside a `PUDL_OUTPUT`):
+
+* [the most recent nightly builds](https://s3.us-west-2.amazonaws.com/pudl.catalyst.coop/nightly/pudl_parquet.zip)
+* the fast ETL outputs from your integration tests:
+  these are in a temporary directory created by `pytest`.
+  Since these are already on your computer you don’t need to download them.
+  The path is printed out at the beginning of the `pytest` run and will look like:
+  `2025-07-25 16:05:49 [    INFO] test.conftest:386 Using temporary PUDL_OUTPUT:
+  /path/to/your/temp/dir`
+* Any [Branch builds](data_validation_reference.html.md#branch-builds) outputs: if you have access to the internal build bucket,
+  [builds.catalyst.coop](https://console.cloud.google.com/storage/browser/builds.catalyst.coop),
+  you can also use the Parquet files you find there.
+
 <a id="update-dbt-schema"></a>
 
 ## Updating table schemas
@@ -46,15 +86,22 @@ YAML file that you need to keep up to date.
 
 We generate that file automatically by combining the existing metadata in
 `pudl.metadata.resources.RESOURCE_METADATA` with human-generated data tests
-defined in `pudl/dbt/schema_inputs/<data_source>/<table_name>/schemahuman.yml`.
+defined in
+`pudl/dbt/schema_inputs/<dbt_source>/<data_source>/<table_name>/schema.human.yml`.
 
 The final generated file lives in
-`pudl/dbt/models/<data_source>/<table_name>/schema.yml`.
+`pudl/dbt/models/<dbt_source>/<data_source>/<table_name>/schema.yml`.
+
+`dbt_source` can be either `pudl` or `ferceqr`. This distinction exists
+because `ferceqr` data is processed in a separate dagster job and the outputs
+are partitioned, meaning that each table contains a directory of parquet files
+rather than just one parquet file. `dbt` needs to know about this distinction
+so `duckdb` can be configured to query the parquet file(s).
 
 When you change a table’s schema or update the data tests, you need to
 regenerate the dbt schema:
 
-For more details on adding data tests, see [Adding new tables](data_validation_reference.md#adding-new-tables).
+For more details on adding data tests, see [Adding new tables](data_validation_reference.html.md#adding-new-tables).
 
 ```bash
 dbt_helper update-tables --schema table_to_update
@@ -109,3 +156,21 @@ overwrite existing row counts:
 ```bash
 dbt_helper update-tables --row-counts --clobber new_table_name
 ```
+
+#### TIP
+If you want to update a larger subset of tables (e.g.: all EIA 860 tables),
+you can use this dagster hack to avoid manually copy and pasting tons of table
+names. (For the time being, you cannot use the same `--asset-select` feature
+as the `validate` command.)
+
+- Launch dagster and go to `http://localhost:3000/assets`.
+- Use the search bar to find the group of assets you’d like to update. Use the select
+  all checkbox at the top to grab all assets.
+- Shift+click the “Materialize Selected” button.
+- In the search bar at the top left of the Launchpad, triple click to select all
+  table names.
+- Copy and paste the list of tables into a text editor of your choice and replace
+  remove commas so that table names are separated by a single space (as shown
+  in the codeblock above).
+- Put that list at the end of the `dbt_helper update-tables --row-counts`
+  command to update the row counts for all desired tables at once.

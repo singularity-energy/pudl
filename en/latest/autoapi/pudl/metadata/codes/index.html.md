@@ -18,12 +18,12 @@ The table-specific dictionaries contain the following keys:
 
 ## Attributes
 
-| [`CODE_METADATA`](#pudl.metadata.codes.CODE_METADATA)                   |    |
+| [`CODE_METADATA`](#pudl.metadata.codes.CODE_METADATA)          |    |
 |-------------------------------------------------------------------------|----|
 | [`DISABLED_CODE_METADATA`](#pudl.metadata.codes.DISABLED_CODE_METADATA) |    |
 
 ## Module Contents
 
-### pudl.metadata.codes.CODE_METADATA *: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]*
+### pudl.metadata.codes.CODE_METADATA *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]*
 
 ### pudl.metadata.codes.DISABLED_CODE_METADATA

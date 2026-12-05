@@ -19,9 +19,10 @@ Attributes
 
    pudl.transform.eia861.logger
    pudl.transform.eia861.BA_ID_NAME_FIXES
-   pudl.transform.eia861.EIA_FIPS_COUNTY_FIXES
    pudl.transform.eia861.BA_NAME_FIXES
    pudl.transform.eia861.NERC_SPELLCHECK
+   pudl.transform.eia861.NERC_NUMERIC_CODES
+   pudl.transform.eia861._YN_TO_BOOL
 
 
 Functions
@@ -35,6 +36,7 @@ Functions
    pudl.transform.eia861._filter_non_class_cols
    pudl.transform.eia861.add_backfilled_ba_code_column
    pudl.transform.eia861.backfill_ba_codes_by_ba_id
+   pudl.transform.eia861._dedupe_cols_agg
    pudl.transform.eia861._tidy_class_dfs
    pudl.transform.eia861._drop_dupes
    pudl.transform.eia861._check_for_dupes
@@ -45,6 +47,7 @@ Functions
    pudl.transform.eia861._make_yn_bool
    pudl.transform.eia861._thousand_to_one
    pudl.transform.eia861._harvest_associations
+   pudl.transform.eia861._is_numeric_valued
    pudl.transform.eia861._combine_88888_values
    pudl.transform.eia861.core_eia861__yearly_service_territory
    pudl.transform.eia861._core_eia861__balancing_authority
@@ -77,14 +80,14 @@ Module Contents
 .. py:data:: BA_ID_NAME_FIXES
    :type:  pandas.DataFrame
 
-.. py:data:: EIA_FIPS_COUNTY_FIXES
-   :type:  pandas.DataFrame
-
 .. py:data:: BA_NAME_FIXES
    :type:  pandas.DataFrame
 
 .. py:data:: NERC_SPELLCHECK
    :type:  dict[str, str]
+
+.. py:data:: NERC_NUMERIC_CODES
+   :type:  dict[int, str]
 
 .. py:function:: _pre_process(df: pandas.DataFrame, idx_cols: list[str]) -> pandas.DataFrame
 
@@ -138,7 +141,12 @@ Module Contents
    :rtype: pandas.DataFrame
 
 
-.. py:function:: _tidy_class_dfs(df: pandas.DataFrame, df_name: str, idx_cols: list[str], class_list: list[str], class_type: str, keep_totals: bool = False) -> pandas.DataFrame
+.. py:function:: _dedupe_cols_agg(data_dupes: pandas.DataFrame, df_name: str, idx_cols: list[str], class_type: str) -> dict
+
+   Sum numeric duplicates and keep non-null value for non-numeric columns.
+
+
+.. py:function:: _tidy_class_dfs(df: pandas.DataFrame, df_name: str, idx_cols: list[str], class_list: list[str], class_type: str, keep_totals: bool = False) -> tuple[pandas.DataFrame, list[str]]
 
    Stack multiple data columns and create a categorical column for filtering.
 
@@ -172,7 +180,8 @@ Module Contents
                        either case the totals are checked using :func:`_compare_totals` and logging
                        output is generated at the DEBUG level.
 
-   :returns: A tidier long-form version of the input dataframe.
+   :returns: A tuple of a tidier long-form version of the input dataframe, and the primary
+             key columns of that dataframe (``idx_cols`` plus ``class_type``).
 
 
 .. py:function:: _drop_dupes(df, df_name, subset)
@@ -239,9 +248,17 @@ Module Contents
    Turn pct col into mw capacity using total capacity col.
 
 
-.. py:function:: _make_yn_bool(df_object)
+.. py:data:: _YN_TO_BOOL
 
-   Turn Y/N reporting into True or False boolean statements for df or series.
+.. py:function:: _make_yn_bool(col: pandas.Series) -> pandas.Series
+
+   Turn Y/N reporting in a series into nullable booleans.
+
+   Codes are matched case-insensitively. ``Y`` and ``X`` (a checked box) are ``True``
+   and ``N`` is ``False``. Existing booleans are kept and nulls stay null. To convert
+   a dataframe, use ``df.apply(_make_yn_bool)``.
+
+   :raises AssertionError: if there are non-null values that are not Y, X, N or a boolean.
 
 
 .. py:function:: _thousand_to_one(df_object)
@@ -266,21 +283,38 @@ Module Contents
              ``cols``.
 
 
+.. py:function:: _is_numeric_valued(col: pandas.Series) -> bool
+
+   Whether a column holds numbers (or nothing but nulls), whatever its dtype.
+
+   The raw EIA-861 spreadsheets mark missing values with placeholders like ``"."``, so
+   columns of numbers are often read as ``object``. Pandas 2 happened to downcast many
+   of them to ``float64`` when the placeholders were replaced, but pandas 3 does not, so
+   the dtype alone can't be trusted to say whether a column should be summed.
+   Booleans (numpy and nullable) are not numeric.
+
+
 .. py:function:: _combine_88888_values(df: pandas.DataFrame, idx_cols: list[str]) -> pandas.DataFrame
 
-   Combine 88888 utility_id_values.
+   Combine the data associated with 88888 utility_id_values.
 
-   This function sums rows with a utility_id_eia of 88888 into a single row by
-   primary key. It drops rows with a utility_id_eia of 88888 if there are non-numeric
-   columns with different values that are impossible to combine. E.g.: boolean
-   columns where one value is Y and the other is N. This results in a small loss of
-   data, but is necessary to ensure that the primary key remains unique.
+   This function sums the numeric columns (see :func:`_is_numeric_valued`) of rows with
+   a utility_id_eia of 88888 into a single row per primary key. Null values are treated
+   as compatible with non-null values: they are ignored when summing numeric columns
+   (a column that is null in every row of a group stays null rather than becoming
+   zero), and they don't conflict with the single non-null value of a non-numeric
+   column (which includes booleans).
+   If a non-numeric column has more than one distinct non-null value within a primary
+   key, the rows are impossible to combine. E.g.: boolean columns where one value is
+   Y and the other is N. In that case only the first row (after sorting) is kept and
+   its numeric values are not summed. This results in a small loss of data, but is
+   necessary to ensure that the primary key remains unique.
 
-   There's a similar de-duplication process happening in the ``_tidy_class_dfs`` function,
-   but the procedure for 88888 has been abstracted out here to avoid confusion and the
-   ability to treat these cases differently as we see fit. The 88888 utility_id_eia
-   values are known withholdings whereas the duplicate primary key rows are unknown data
-   quality issues.
+   There's a similar de-duplication process happening in the ``_tidy_class_dfs``
+   function, but the procedure for 88888 has been abstracted out here to avoid
+   confusion and the ability to treat these cases differently. The 88888 utility_id_eia
+   values are known withholdings whereas the duplicate primary key rows are unknown
+   data quality issues.
 
    :param df: The dataframe to process.
    :param idx_cols: The index (primary key) columns of the input dataframe. They must
@@ -520,12 +554,12 @@ Module Contents
      _pre_process for details.
 
 
-.. py:function:: core_eia861__assn_utility(**data_dfs: dict[str, pandas.DataFrame]) -> pandas.DataFrame
+.. py:function:: core_eia861__assn_utility(**data_dfs: pandas.DataFrame) -> pandas.DataFrame
 
    Harvest a Utility-Date-State Association Table.
 
 
-.. py:function:: core_eia861__assn_balancing_authority(**dfs: dict[str, pandas.DataFrame]) -> pandas.DataFrame
+.. py:function:: core_eia861__assn_balancing_authority(**dfs: pandas.DataFrame) -> pandas.DataFrame
 
    Compile a balancing authority, utility, state association table.
 

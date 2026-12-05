@@ -5,9 +5,9 @@ Definitions of data tables primarily coming from EIA-861.
 ## Attributes
 
 | [`DISTRIBUTED_GENERATION_NON_NET_METERING_TRANSITION`](#pudl.metadata.resources.eia861.DISTRIBUTED_GENERATION_NON_NET_METERING_TRANSITION)   |    |
-|----------------------------------------------------------------------------------------------------------------------------------------------|----|
-| [`EIA861_88888`](#pudl.metadata.resources.eia861.EIA861_88888)                                                                               |    |
-| [`RESOURCE_METADATA`](#pudl.metadata.resources.eia861.RESOURCE_METADATA)                                                                     |    |
+|-------------------------------------------------------------------------------------------------------|----|
+| [`EIA861_88888`](#pudl.metadata.resources.eia861.EIA861_88888)                                         |    |
+| [`RESOURCE_METADATA`](#pudl.metadata.resources.eia861.RESOURCE_METADATA)                                    |    |
 
 ## Module Contents
 
@@ -35,4 +35,4 @@ see :ref:`EIA-861 Notable Irregularities <eia861-notable-irregularities>`."""
 
 </details>
 
-### pudl.metadata.resources.eia861.RESOURCE_METADATA *: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]*
+### pudl.metadata.resources.eia861.RESOURCE_METADATA *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]*

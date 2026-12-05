@@ -4,28 +4,29 @@ A module with functions to aid generating MCOE.
 
 ## Attributes
 
-| [`DEFAULT_GENS_COLS`](#pudl.analysis.mcoe.DEFAULT_GENS_COLS)           | default list of columns from the EIA 860 generators table that will be included   |
-|------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
-| [`mcoe_assets`](#pudl.analysis.mcoe.mcoe_assets)                       |                                                                                   |
+| [`DEFAULT_GENS_COLS`](#pudl.analysis.mcoe.DEFAULT_GENS_COLS)      | default list of columns from the EIA 860 generators table that will be included   |
+|-------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
+| [`_MCOE_FREQS`](#pudl.analysis.mcoe._MCOE_FREQS)            |                                                                                   |
+| [`mcoe_assets`](#pudl.analysis.mcoe.mcoe_assets)            |                                                                                   |
 | [`mcoe_asset_check_specs`](#pudl.analysis.mcoe.mcoe_asset_check_specs) |                                                                                   |
-| [`mcoe_asset_checks`](#pudl.analysis.mcoe.mcoe_asset_checks)           |                                                                                   |
+| [`mcoe_asset_checks`](#pudl.analysis.mcoe.mcoe_asset_checks)      |                                                                                   |
 
 ## Classes
 
 | [`McoeCheckSpec`](#pudl.analysis.mcoe.McoeCheckSpec)   | A dataclass to hold the specification for a MCOE check.   |
-|--------------------------------------------------------|-----------------------------------------------------------|
+|------------------------------------------------------------------|-----------------------------------------------------------|
 
 ## Functions
 
-| [`mcoe_asset_factory`](#pudl.analysis.mcoe.mcoe_asset_factory)(→ list[dagster.AssetsDefinition])            | Build MCOE related assets at yearly and monthly frequencies.            |
-|-------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
-| [`mcoe_asset_check_factory`](#pudl.analysis.mcoe.mcoe_asset_check_factory)(→ dagster.AssetChecksDefinition) | Turn a MCOE check spec into an AssetChecksDefinition.                   |
-| [`heat_rate_by_unit`](#pudl.analysis.mcoe.heat_rate_by_unit)(gen_fuel_by_energy_source, bga)                | Calculate heat rates (mmBTU/MWh) within separable generation units.     |
-| [`heat_rate_by_gen`](#pudl.analysis.mcoe.heat_rate_by_gen)(→ pandas.DataFrame)                              | Convert per-unit heat rate to by-generator, adding fuel type & count.   |
-| [`fuel_cost`](#pudl.analysis.mcoe.fuel_cost)(→ pandas.DataFrame)                                            | Calculate fuel costs per MWh on a per generator basis for MCOE.         |
-| [`capacity_factor`](#pudl.analysis.mcoe.capacity_factor)(→ pandas.DataFrame)                                | Calculate the capacity factor for each generator.                       |
-| [`mcoe`](#pudl.analysis.mcoe.mcoe)(→ pandas.DataFrame)                                                      | Compile marginal cost of electricity (MCOE) at the generator level.     |
-| [`mcoe_generators`](#pudl.analysis.mcoe.mcoe_generators)(→ pandas.DataFrame)                                | Merge generator attributes onto the marginal cost of electricity table. |
+| [`mcoe_asset_factory`](#pudl.analysis.mcoe.mcoe_asset_factory)(freq[, op_tags]) → list[dagster.AssetsDefinition]      | Build MCOE related assets at yearly and monthly frequencies.            |
+|----------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
+| [`mcoe_asset_check_factory`](#pudl.analysis.mcoe.mcoe_asset_check_factory)(spec) → dagster.AssetChecksDefinition            | Turn a MCOE check spec into an AssetChecksDefinition.                   |
+| [`heat_rate_by_unit`](#pudl.analysis.mcoe.heat_rate_by_unit)(gen_fuel_by_energy_source, bga)                         | Calculate heat rates (mmBTU/MWh) within separable generation units.     |
+| [`heat_rate_by_gen`](#pudl.analysis.mcoe.heat_rate_by_gen)(bga, hr_by_unit, gens) → pandas.DataFrame                | Convert per-unit heat rate to by-generator, adding fuel type & count.   |
+| [`fuel_cost`](#pudl.analysis.mcoe.fuel_cost)(hr_by_gen, gens, frc) → pandas.DataFrame                        | Calculate fuel costs per MWh on a per generator basis for MCOE.         |
+| [`capacity_factor`](#pudl.analysis.mcoe.capacity_factor)(gens, gen, freq[, min_cap_fact, ...]) → pandas.DataFrame  | Calculate the capacity factor for each generator.                       |
+| [`mcoe`](#pudl.analysis.mcoe.mcoe)(fuel_cost, capacity_factor[, min_heat_rate, ...]) → pandas.DataFrame | Compile marginal cost of electricity (MCOE) at the generator level.     |
+| [`mcoe_generators`](#pudl.analysis.mcoe.mcoe_generators)(mcoe, gens, freq[, all_gens, ...]) → pandas.DataFrame     | Merge generator attributes onto the marginal cost of electricity table. |
 
 ## Module Contents
 
@@ -44,9 +45,11 @@ the final table.
 * **Type:**
   List
 
-### pudl.analysis.mcoe.mcoe_asset_factory(freq: Literal['YS', 'MS'], op_tags: [dict](https://docs.python.org/3/library/stdtypes.html#dict) | [None](https://docs.python.org/3/library/constants.html#None) = None) → [list](https://docs.python.org/3/library/stdtypes.html#list)[[dagster.AssetsDefinition](https://docs.dagster.io/api/dagster/assets/#dagster.AssetsDefinition)]
+### pudl.analysis.mcoe.mcoe_asset_factory(freq: [pudl.helpers.AggregationFreq](../../helpers/index.html.md#pudl.helpers.AggregationFreq), op_tags: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict) | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dagster.AssetsDefinition](https://dagster.io/docs/api/dagster/assets/#dagster.AssetsDefinition)]
 
 Build MCOE related assets at yearly and monthly frequencies.
+
+### pudl.analysis.mcoe.\_MCOE_FREQS *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[pudl.helpers.AggregationFreq](../../helpers/index.html.md#pudl.helpers.AggregationFreq), [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)]]*
 
 ### pudl.analysis.mcoe.mcoe_assets
 
@@ -54,15 +57,15 @@ Build MCOE related assets at yearly and monthly frequencies.
 
 A dataclass to hold the specification for a MCOE check.
 
-#### asset *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### asset *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
-#### max_null_fraction *: [float](https://docs.python.org/3/library/functions.html#float)* *= 0.8*
+#### max_null_fraction *: [float](https://docs.python.org/3/builtins/functions.html#float)* *= 0.8*
 
-#### blocking *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= True*
+#### blocking *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= True*
 
 ### pudl.analysis.mcoe.mcoe_asset_check_specs
 
-### pudl.analysis.mcoe.mcoe_asset_check_factory(spec: [McoeCheckSpec](#pudl.analysis.mcoe.McoeCheckSpec)) → [dagster.AssetChecksDefinition](https://docs.dagster.io/api/dagster/asset-checks/#dagster.AssetChecksDefinition)
+### pudl.analysis.mcoe.mcoe_asset_check_factory(spec: [McoeCheckSpec](#pudl.analysis.mcoe.McoeCheckSpec)) → [dagster.AssetChecksDefinition](https://dagster.io/docs/api/dagster/asset-checks/#dagster.AssetChecksDefinition)
 
 Turn a MCOE check spec into an AssetChecksDefinition.
 
@@ -139,15 +142,15 @@ the fuel costs according to fuel type – so the gas fuel costs are associated w
 generators that have energy_source_code gas, and the coal fuel costs are associated
 with the generators that have energy_source_code coal.
 
-### pudl.analysis.mcoe.capacity_factor(gens: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), gen: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), freq: Literal['YS', 'MS'], min_cap_fact: [float](https://docs.python.org/3/library/functions.html#float) | [None](https://docs.python.org/3/library/constants.html#None) = None, max_cap_fact: [float](https://docs.python.org/3/library/functions.html#float) | [None](https://docs.python.org/3/library/constants.html#None) = None) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.analysis.mcoe.capacity_factor(gens: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), gen: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), freq: [pudl.helpers.AggregationFreq](../../helpers/index.html.md#pudl.helpers.AggregationFreq), min_cap_fact: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, max_cap_fact: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Calculate the capacity factor for each generator.
 
 Capacity Factor is calculated by using the net generation from eia923 and the
 nameplate capacity from eia860. The net gen and capacity are pulled into one
-dataframe and then run through [`pudl.helpers.calc_capacity_factor()`](../../helpers/index.md#pudl.helpers.calc_capacity_factor).
+dataframe and then run through [`pudl.helpers.calc_capacity_factor()`](../../helpers/index.html.md#pudl.helpers.calc_capacity_factor).
 
-### pudl.analysis.mcoe.mcoe(fuel_cost: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), capacity_factor: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), min_heat_rate: [float](https://docs.python.org/3/library/functions.html#float) = 5.5, min_fuel_cost_per_mwh: [float](https://docs.python.org/3/library/functions.html#float) = 0.0, min_cap_fact: [float](https://docs.python.org/3/library/functions.html#float) = 0.0, max_cap_fact: [float](https://docs.python.org/3/library/functions.html#float) = 1.5) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.analysis.mcoe.mcoe(fuel_cost: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), capacity_factor: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), min_heat_rate: [float](https://docs.python.org/3/builtins/functions.html#float) = 5.5, min_fuel_cost_per_mwh: [float](https://docs.python.org/3/builtins/functions.html#float) = 0.0, min_cap_fact: [float](https://docs.python.org/3/builtins/functions.html#float) = 0.0, max_cap_fact: [float](https://docs.python.org/3/builtins/functions.html#float) = 1.5) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Compile marginal cost of electricity (MCOE) at the generator level.
 
@@ -175,7 +178,7 @@ the MCOE of individual generating units.
   about the generators – including fuel cost on a per MWh and MMBTU basis, heat
   rates, and net generation.
 
-### pudl.analysis.mcoe.mcoe_generators(mcoe: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), gens: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), freq: Literal['YS', 'MS'], all_gens: [bool](https://docs.python.org/3/library/functions.html#bool) = True, timeseries_fillin: [bool](https://docs.python.org/3/library/functions.html#bool) = False) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.analysis.mcoe.mcoe_generators(mcoe: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), gens: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), freq: [pudl.helpers.AggregationFreq](../../helpers/index.html.md#pudl.helpers.AggregationFreq), all_gens: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, timeseries_fillin: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Merge generator attributes onto the marginal cost of electricity table.
 
@@ -186,7 +189,7 @@ fill in the timeseries for each generator.
   * **mcoe** – The MCOE dataframe outputted from the mcoe analysis function.
   * **gens** – The denormalized dataframe of all EIA generators.
   * **all_gens** – if True, include attributes of all generators in the
-    [core_eia860_\_scd_generators](../../../../data_dictionaries/pudl_db.md#core-eia860-scd-generators) table, rather than just the generators
+    [core_eia860_\_scd_generators](../../../../data_dictionaries/pudl_db.html.md#core-eia860-scd-generators) table, rather than just the generators
     which have records in the derived MCOE values. True by default.
   * **timeseries_fillin** – if True, fill in the full timeseries for each generator in
     the output dataframe. The data in the timeseries will be filled

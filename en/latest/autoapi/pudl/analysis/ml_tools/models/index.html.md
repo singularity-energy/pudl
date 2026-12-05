@@ -20,13 +20,13 @@ converts it into a `graph_asset`. Applying it to a `@graph` function does
 three things:
 
 1. **Collects configuration.** It walks the graph’s op tree, harvesting default
-   config values from each op’s [`Config`](https://docs.dagster.io/api/dagster/config/#dagster.Config) subclass. If
+   config values from each op’s [`Config`](https://dagster.io/docs/api/dagster/config/#dagster.Config) subclass. If
    `config_from_yaml=True`, it also merges overrides from
-   `pudl.package_data.settings.pudl_models.yml`. The merged config is stored
+   `src/pudl/package_data/settings/pudl_models.yml`. The merged config is stored
    in the module-level `MODEL_CONFIGURATION` dict, which
    `get_ml_models_config()` later folds into the
    default job config so Dagster knows the defaults at launch time.
-2. **Injects an ExperimentTracker.** An [`ExperimentTracker`](../experiment_tracking/index.md#pudl.analysis.ml_tools.experiment_tracking.ExperimentTracker)
+2. **Injects an ExperimentTracker.** An [`ExperimentTracker`](../experiment_tracking/index.html.md#pudl.analysis.ml_tools.experiment_tracking.ExperimentTracker)
    op is synthesized and called first inside the `graph_asset`, then passed as
    the first argument to the wrapped graph. Ops that want to log metrics receive
    it as an input parameter named `experiment_tracker`. The tracker input is
@@ -44,16 +44,16 @@ Configuration precedence (lowest → highest):
 
 ## Attributes
 
-| [`logger`](#pudl.analysis.ml_tools.models.logger)                           |    |
-|-----------------------------------------------------------------------------|----|
+| [`logger`](#pudl.analysis.ml_tools.models.logger)              |    |
+|----------------------------------------------------------------------|----|
 | [`MODEL_CONFIGURATION`](#pudl.analysis.ml_tools.models.MODEL_CONFIGURATION) |    |
 
 ## Functions
 
-| [`get_yml_config`](#pudl.analysis.ml_tools.models.get_yml_config)(→ dict)             | Load model configuration from yaml file.                                       |
-|---------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
-| [`get_default_config`](#pudl.analysis.ml_tools.models.get_default_config)(→ dict)     | Get default config values for model.                                           |
-| [`pudl_model`](#pudl.analysis.ml_tools.models.pudl_model)(→ dagster.AssetsDefinition) | Decorator for an ML model that will handle providing configuration to dagster. |
+| [`get_yml_config`](#pudl.analysis.ml_tools.models.get_yml_config)(experiment_name) → dict                                                                                     | Load model configuration from yaml file.                                       |
+|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
+| [`get_default_config`](#pudl.analysis.ml_tools.models.get_default_config)(model_graph) → dict                                                                                     | Get default config values for model.                                           |
+| [`pudl_model`](#pudl.analysis.ml_tools.models.pudl_model)(asset_name[, config_from_yaml]) → collections.abc.Callable[[dagster.GraphDefinition], dagster.AssetsDefinition] | Decorator for an ML model that will handle providing configuration to dagster. |
 
 ## Module Contents
 
@@ -61,14 +61,14 @@ Configuration precedence (lowest → highest):
 
 ### pudl.analysis.ml_tools.models.MODEL_CONFIGURATION
 
-### pudl.analysis.ml_tools.models.get_yml_config(experiment_name: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [dict](https://docs.python.org/3/library/stdtypes.html#dict)
+### pudl.analysis.ml_tools.models.get_yml_config(experiment_name: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
 Load model configuration from yaml file.
 
-### pudl.analysis.ml_tools.models.get_default_config(model_graph: [dagster.GraphDefinition](https://docs.dagster.io/api/dagster/graphs/#dagster.GraphDefinition)) → [dict](https://docs.python.org/3/library/stdtypes.html#dict)
+### pudl.analysis.ml_tools.models.get_default_config(model_graph: [dagster.GraphDefinition](https://dagster.io/docs/api/dagster/graphs/#dagster.GraphDefinition)) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
 Get default config values for model.
 
-### pudl.analysis.ml_tools.models.pudl_model(asset_name: [str](https://docs.python.org/3/library/stdtypes.html#str), config_from_yaml: [bool](https://docs.python.org/3/library/functions.html#bool) = False) → [dagster.AssetsDefinition](https://docs.dagster.io/api/dagster/assets/#dagster.AssetsDefinition)
+### pudl.analysis.ml_tools.models.pudl_model(asset_name: [str](https://docs.python.org/3/builtins/stdtypes.html#str), config_from_yaml: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False) → [collections.abc.Callable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[dagster.GraphDefinition](https://dagster.io/docs/api/dagster/graphs/#dagster.GraphDefinition)], [dagster.AssetsDefinition](https://dagster.io/docs/api/dagster/assets/#dagster.AssetsDefinition)]
 
 Decorator for an ML model that will handle providing configuration to dagster.

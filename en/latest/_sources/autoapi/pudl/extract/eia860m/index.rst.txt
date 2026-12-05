@@ -52,7 +52,7 @@ Module Contents
 
 .. py:data:: logger
 
-.. py:class:: Extractor(*args, **kwargs)
+.. py:class:: Extractor(ds: pudl.workspace.datastore.Datastore)
 
    Bases: :py:obj:`pudl.extract.excel.ExcelExtractor`
 
@@ -60,27 +60,9 @@ Module Contents
    Extractor for the excel dataset EIA860M.
 
 
-   .. py:attribute:: METADATA
-
-      Instance of metadata object to use with this extractor.
-
-
-   .. py:attribute:: cols_added
-      :value: []
-
-
-
    .. py:method:: process_raw(df, page, **partition)
 
       Adds source column and report_year column if missing.
-
-
-
-   .. py:method:: get_dtypes(page, **partition)
-      :staticmethod:
-
-
-      Returns dtypes for plant id columns.
 
 
 

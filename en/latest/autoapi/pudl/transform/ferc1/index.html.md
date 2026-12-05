@@ -3,131 +3,132 @@
 Classes & functions to process FERC Form 1 data before loading into the PUDL DB.
 
 Note that many of the classes/objects here inherit from/are instances of classes defined
-in [`pudl.transform.classes`](../classes/index.md#module-pudl.transform.classes). Their design and relationships to each other are
+in [`pudl.transform.classes`](../classes/index.html.md#module-pudl.transform.classes). Their design and relationships to each other are
 documented in that module.
 
-See [`pudl.transform.params.ferc1`](../params/ferc1/index.md#module-pudl.transform.params.ferc1) for the values that parameterize many of these
+See [`pudl.transform.params.ferc1`](../params/ferc1/index.html.md#module-pudl.transform.params.ferc1) for the values that parameterize many of these
 transformations.
 
 ## Attributes
 
-| [`logger`](#pudl.transform.ferc1.logger)                           |    |
-|--------------------------------------------------------------------|----|
-| [`FERC1_TFR_CLASSES`](#pudl.transform.ferc1.FERC1_TFR_CLASSES)     |    |
+| [`logger`](#pudl.transform.ferc1.logger)              |    |
+|----------------------------------------------------------------------|----|
+| [`FERC1_TFR_CLASSES`](#pudl.transform.ferc1.FERC1_TFR_CLASSES)   |    |
 | [`_FERC1_PLANT_TABLES`](#pudl.transform.ferc1._FERC1_PLANT_TABLES) |    |
-| [`ferc1_assets`](#pudl.transform.ferc1.ferc1_assets)               |    |
+| [`ferc1_assets`](#pudl.transform.ferc1.ferc1_assets)        |    |
 
 ## Classes
 
-| [`SourceFerc1`](#pudl.transform.ferc1.SourceFerc1)                                                                 | Enumeration of allowed FERC 1 raw data sources.                                                                                                                                            |
-|--------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [`TableIdFerc1`](#pudl.transform.ferc1.TableIdFerc1)                                                               | Enumeration of the allowed FERC 1 table IDs.                                                                                                                                               |
-| [`RenameColumnsFerc1`](#pudl.transform.ferc1.RenameColumnsFerc1)                                                   | Dictionaries for renaming either XBRL or DBF derived FERC 1 columns.                                                                                                                       |
-| [`WideToTidy`](#pudl.transform.ferc1.WideToTidy)                                                                   | Parameters for converting a wide table to a tidy table with value types.                                                                                                                   |
-| [`WideToTidySourceFerc1`](#pudl.transform.ferc1.WideToTidySourceFerc1)                                             | Parameters for converting either or both XBRL and DBF table from wide to tidy.                                                                                                             |
-| [`MergeXbrlMetadata`](#pudl.transform.ferc1.MergeXbrlMetadata)                                                     | Parameters for merging in XBRL metadata.                                                                                                                                                   |
-| [`DropDuplicateRowsDbf`](#pudl.transform.ferc1.DropDuplicateRowsDbf)                                               | Parameter for dropping duplicate DBF rows.                                                                                                                                                 |
-| [`AlignRowNumbersDbf`](#pudl.transform.ferc1.AlignRowNumbersDbf)                                                   | Parameters for aligning DBF row numbers with metadata from manual maps.                                                                                                                    |
-| [`SelectDbfRowsByCategory`](#pudl.transform.ferc1.SelectDbfRowsByCategory)                                         | Parameters for [`select_dbf_rows_by_category()`](#pudl.transform.ferc1.select_dbf_rows_by_category).                                                                                       |
-| [`UnstackBalancesToReportYearInstantXbrl`](#pudl.transform.ferc1.UnstackBalancesToReportYearInstantXbrl)           | Parameters for [`unstack_balances_to_report_year_instant_xbrl()`](#pudl.transform.ferc1.unstack_balances_to_report_year_instant_xbrl).                                                     |
-| [`CombineAxisColumnsXbrl`](#pudl.transform.ferc1.CombineAxisColumnsXbrl)                                           | Parameters for [`combine_axis_columns_xbrl()`](#pudl.transform.ferc1.combine_axis_columns_xbrl).                                                                                           |
-| [`AssignQuarterlyDataToYearlyDbf`](#pudl.transform.ferc1.AssignQuarterlyDataToYearlyDbf)                           | Parameters for transferring quarterly reported data to annual columns.                                                                                                                     |
-| [`AddColumnWithUniformValue`](#pudl.transform.ferc1.AddColumnWithUniformValue)                                     | Parameters for adding a column to a table with a single value.                                                                                                                             |
-| [`AddColumnsWithUniformValues`](#pudl.transform.ferc1.AddColumnsWithUniformValues)                                 | Parameters for adding columns to a table with a single value.                                                                                                                              |
-| [`IsCloseTolerance`](#pudl.transform.ferc1.IsCloseTolerance)                                                       | Info for testing a particular check.                                                                                                                                                       |
-| [`CalculationIsCloseTolerance`](#pudl.transform.ferc1.CalculationIsCloseTolerance)                                 | Calc params organized by check type.                                                                                                                                                       |
-| [`MetricTolerances`](#pudl.transform.ferc1.MetricTolerances)                                                       | Tolerances for all data checks to be preformed within a grouped df.                                                                                                                        |
-| [`GroupMetricTolerances`](#pudl.transform.ferc1.GroupMetricTolerances)                                             | Data quality expectations related to FERC 1 calculations.                                                                                                                                  |
-| [`GroupMetricChecks`](#pudl.transform.ferc1.GroupMetricChecks)                                                     | Input for checking calculations organized by group and test.                                                                                                                               |
-| [`ReconcileTableCalculations`](#pudl.transform.ferc1.ReconcileTableCalculations)                                   | Parameters for reconciling xbrl-metadata based calculations within a table.                                                                                                                |
-| [`ErrorMetric`](#pudl.transform.ferc1.ErrorMetric)                                                                 | Base class for checking a particular metric within a group.                                                                                                                                |
-| [`ErrorFrequency`](#pudl.transform.ferc1.ErrorFrequency)                                                           | Check error frequency in XBRL calculations.                                                                                                                                                |
-| [`RelativeErrorMagnitude`](#pudl.transform.ferc1.RelativeErrorMagnitude)                                           | Check relative magnitude of errors in XBRL calculations.                                                                                                                                   |
-| [`AbsoluteErrorMagnitude`](#pudl.transform.ferc1.AbsoluteErrorMagnitude)                                           | Check absolute magnitude of errors in XBRL calculations.                                                                                                                                   |
-| [`NullCalculatedValueFrequency`](#pudl.transform.ferc1.NullCalculatedValueFrequency)                               | Check the frequency of null calculated values.                                                                                                                                             |
-| [`NullReportedValueFrequency`](#pudl.transform.ferc1.NullReportedValueFrequency)                                   | Check the frequency of null reported values.                                                                                                                                               |
-| [`Ferc1TableTransformParams`](#pudl.transform.ferc1.Ferc1TableTransformParams)                                     | A model defining what TransformParams are allowed for FERC Form 1.                                                                                                                         |
-| [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)                             | An abstract class defining methods common to many FERC Form 1 tables.                                                                                                                      |
-| [`IdentificationCertificationTableTransformer`](#pudl.transform.ferc1.IdentificationCertificationTableTransformer) | Transformer class for the [core_ferc1_\_yearly_identification_certification](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-identification-certification) table.               |
-| [`SteamPlantsFuelTableTransformer`](#pudl.transform.ferc1.SteamPlantsFuelTableTransformer)                         | A table transformer specific to the [core_ferc1_\_yearly_steam_plants_fuel_sched402](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-steam-plants-fuel-sched402) table.         |
-| [`SteamPlantsTableTransformer`](#pudl.transform.ferc1.SteamPlantsTableTransformer)                                 | Transformer class for the [core_ferc1_\_yearly_steam_plants_sched402](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-steam-plants-sched402) table.                             |
-| [`HydroelectricPlantsTableTransformer`](#pudl.transform.ferc1.HydroelectricPlantsTableTransformer)                 | A table transformer specific to the [core_ferc1_\_yearly_hydroelectric_plants_sched406](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-hydroelectric-plants-sched406) table.   |
-| [`PumpedStoragePlantsTableTransformer`](#pudl.transform.ferc1.PumpedStoragePlantsTableTransformer)                 | Transformer class for [core_ferc1_\_yearly_pumped_storage_plants_sched408](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-pumped-storage-plants-sched408) table.               |
-| [`PurchasedPowerAndExchangesTableTransformer`](#pudl.transform.ferc1.PurchasedPowerAndExchangesTableTransformer)   | Transformer class for [core_ferc1_\_yearly_purchased_power_and_exchanges_sched326](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-purchased-power-and-exchanges-sched326).     |
-| [`PlantInServiceTableTransformer`](#pudl.transform.ferc1.PlantInServiceTableTransformer)                           | A transformer for the [core_ferc1_\_yearly_plant_in_service_sched204](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-plant-in-service-sched204) table.                         |
-| [`SmallPlantsTableTransformer`](#pudl.transform.ferc1.SmallPlantsTableTransformer)                                 | A table transformer specific to the [core_ferc1_\_yearly_small_plants_sched410](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-small-plants-sched410) table.                   |
-| [`TransmissionLinesTableTransformer`](#pudl.transform.ferc1.TransmissionLinesTableTransformer)                     | A table transformer for the [core_ferc1_\_yearly_transmission_lines_sched422](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-transmission-lines-sched422) table.               |
-| [`EnergySourcesTableTransformer`](#pudl.transform.ferc1.EnergySourcesTableTransformer)                             | Transformer class for [core_ferc1_\_yearly_energy_sources_sched401](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-energy-sources-sched401) table.                             |
-| [`EnergyDispositionsTableTransformer`](#pudl.transform.ferc1.EnergyDispositionsTableTransformer)                   | Transformer class for [core_ferc1_\_yearly_energy_dispositions_sched401](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-energy-dispositions-sched401) table.                   |
-| [`UtilityPlantSummaryTableTransformer`](#pudl.transform.ferc1.UtilityPlantSummaryTableTransformer)                 | Transformer class for [core_ferc1_\_yearly_utility_plant_summary_sched200](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-utility-plant-summary-sched200) table.               |
-| [`BalanceSheetLiabilitiesTableTransformer`](#pudl.transform.ferc1.BalanceSheetLiabilitiesTableTransformer)         | Transformer class for [core_ferc1_\_yearly_balance_sheet_liabilities_sched110](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-balance-sheet-liabilities-sched110) table.       |
-| [`BalanceSheetAssetsTableTransformer`](#pudl.transform.ferc1.BalanceSheetAssetsTableTransformer)                   | Transformer class for [core_ferc1_\_yearly_balance_sheet_assets_sched110](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-balance-sheet-assets-sched110) table.                 |
-| [`IncomeStatementsTableTransformer`](#pudl.transform.ferc1.IncomeStatementsTableTransformer)                       | Transformer class for the [core_ferc1_\_yearly_income_statements_sched114](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-income-statements-sched114) table.                   |
-| [`RetainedEarningsTableTransformer`](#pudl.transform.ferc1.RetainedEarningsTableTransformer)                       | Transformer class for [core_ferc1_\_yearly_retained_earnings_sched118](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-retained-earnings-sched118) table.                       |
-| [`DepreciationSummaryTableTransformer`](#pudl.transform.ferc1.DepreciationSummaryTableTransformer)                 | Transformer class for [core_ferc1_\_yearly_depreciation_summary_sched336](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-depreciation-summary-sched336) table.                 |
-| [`DepreciationFactorsTransformer`](#pudl.transform.ferc1.DepreciationFactorsTransformer)                           | Transformer class for [core_ferc1_\_yearly_depreciation_factors_sched336](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-depreciation-factors-sched336) table.                 |
-| [`DepreciationChangesTableTransformer`](#pudl.transform.ferc1.DepreciationChangesTableTransformer)                 | Transformer class for [core_ferc1_\_yearly_depreciation_changes_sched219](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-depreciation-changes-sched219) table.                 |
-| [`DepreciationByFunctionTableTransformer`](#pudl.transform.ferc1.DepreciationByFunctionTableTransformer)           | Transformer for [core_ferc1_\_yearly_depreciation_by_function_sched219](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-depreciation-by-function-sched219) table.               |
-| [`OperatingExpensesTableTransformer`](#pudl.transform.ferc1.OperatingExpensesTableTransformer)                     | Transformer class for [core_ferc1_\_yearly_operating_expenses_sched320](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-operating-expenses-sched320) table.                     |
-| [`OperatingRevenuesTableTransformer`](#pudl.transform.ferc1.OperatingRevenuesTableTransformer)                     | Transformer class for [core_ferc1_\_yearly_operating_revenues_sched300](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-operating-revenues-sched300) table.                     |
-| [`CashFlowsTableTransformer`](#pudl.transform.ferc1.CashFlowsTableTransformer)                                     | Transform class for [core_ferc1_\_yearly_cash_flows_sched120](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-cash-flows-sched120) table.                                       |
-| [`SalesByRateSchedulesTableTransformer`](#pudl.transform.ferc1.SalesByRateSchedulesTableTransformer)               | Transform class for [core_ferc1_\_yearly_sales_by_rate_schedules_sched304](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-sales-by-rate-schedules-sched304) table.             |
-| [`OtherRegulatoryLiabilitiesTableTransformer`](#pudl.transform.ferc1.OtherRegulatoryLiabilitiesTableTransformer)   | Transformer class for [core_ferc1_\_yearly_other_regulatory_liabilities_sched278](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-other-regulatory-liabilities-sched278) table. |
-| [`OtherRegulatoryAssetsTableTransformer`](#pudl.transform.ferc1.OtherRegulatoryAssetsTableTransformer)             | Transformer class for [core_ferc1_\_yearly_other_regulatory_assets_sched232](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-other-regulatory-assets-sched232) table.           |
+| [`SourceFerc1`](#pudl.transform.ferc1.SourceFerc1)                                 | Enumeration of allowed FERC 1 raw data sources.                                                                                                                                               |
+|----------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`TableIdFerc1`](#pudl.transform.ferc1.TableIdFerc1)                                | Enumeration of the allowed FERC 1 table IDs.                                                                                                                                                  |
+| [`RenameColumnsFerc1`](#pudl.transform.ferc1.RenameColumnsFerc1)                          | Dictionaries for renaming either XBRL or DBF derived FERC 1 columns.                                                                                                                          |
+| [`WideToTidy`](#pudl.transform.ferc1.WideToTidy)                                  | Parameters for converting a wide table to a tidy table with value types.                                                                                                                      |
+| [`WideToTidySourceFerc1`](#pudl.transform.ferc1.WideToTidySourceFerc1)                       | Parameters for converting either or both XBRL and DBF table from wide to tidy.                                                                                                                |
+| [`MergeXbrlMetadata`](#pudl.transform.ferc1.MergeXbrlMetadata)                           | Parameters for merging in XBRL metadata.                                                                                                                                                      |
+| [`DropDuplicateRowsDbf`](#pudl.transform.ferc1.DropDuplicateRowsDbf)                        | Parameter for dropping duplicate DBF rows.                                                                                                                                                    |
+| [`AlignRowNumbersDbf`](#pudl.transform.ferc1.AlignRowNumbersDbf)                          | Parameters for aligning DBF row numbers with metadata from manual maps.                                                                                                                       |
+| [`SelectDbfRowsByCategory`](#pudl.transform.ferc1.SelectDbfRowsByCategory)                     | Parameters for [`select_dbf_rows_by_category()`](#pudl.transform.ferc1.select_dbf_rows_by_category).                                                                                                |
+| [`UnstackBalancesToReportYearInstantXbrl`](#pudl.transform.ferc1.UnstackBalancesToReportYearInstantXbrl)      | Parameters for [`unstack_balances_to_report_year_instant_xbrl()`](#pudl.transform.ferc1.unstack_balances_to_report_year_instant_xbrl).                                                                               |
+| [`CombineAxisColumnsXbrl`](#pudl.transform.ferc1.CombineAxisColumnsXbrl)                      | Parameters for [`combine_axis_columns_xbrl()`](#pudl.transform.ferc1.combine_axis_columns_xbrl).                                                                                                  |
+| [`AssignQuarterlyDataToYearlyDbf`](#pudl.transform.ferc1.AssignQuarterlyDataToYearlyDbf)              | Parameters for transferring quarterly reported data to annual columns.                                                                                                                        |
+| [`AddColumnWithUniformValue`](#pudl.transform.ferc1.AddColumnWithUniformValue)                   | Parameters for adding a column to a table with a single value.                                                                                                                                |
+| [`AddColumnsWithUniformValues`](#pudl.transform.ferc1.AddColumnsWithUniformValues)                 | Parameters for adding columns to a table with a single value.                                                                                                                                 |
+| [`IsCloseTolerance`](#pudl.transform.ferc1.IsCloseTolerance)                            | Info for testing a particular check.                                                                                                                                                          |
+| [`CalculationIsCloseTolerance`](#pudl.transform.ferc1.CalculationIsCloseTolerance)                 | Calc params organized by check type.                                                                                                                                                          |
+| [`MetricTolerances`](#pudl.transform.ferc1.MetricTolerances)                            | Tolerances for all data checks to be preformed within a grouped df.                                                                                                                           |
+| [`GroupMetricTolerances`](#pudl.transform.ferc1.GroupMetricTolerances)                       | Data quality expectations related to FERC 1 calculations.                                                                                                                                     |
+| [`GroupMetricChecks`](#pudl.transform.ferc1.GroupMetricChecks)                           | Input for checking calculations organized by group and test.                                                                                                                                  |
+| [`ReconcileTableCalculations`](#pudl.transform.ferc1.ReconcileTableCalculations)                  | Parameters for reconciling xbrl-metadata based calculations within a table.                                                                                                                   |
+| [`ErrorMetric`](#pudl.transform.ferc1.ErrorMetric)                                 | Base class for checking a particular metric within a group.                                                                                                                                   |
+| [`ErrorFrequency`](#pudl.transform.ferc1.ErrorFrequency)                              | Check error frequency in XBRL calculations.                                                                                                                                                   |
+| [`RelativeErrorMagnitude`](#pudl.transform.ferc1.RelativeErrorMagnitude)                      | Check relative magnitude of errors in XBRL calculations.                                                                                                                                      |
+| [`AbsoluteErrorMagnitude`](#pudl.transform.ferc1.AbsoluteErrorMagnitude)                      | Check absolute magnitude of errors in XBRL calculations.                                                                                                                                      |
+| [`NullCalculatedValueFrequency`](#pudl.transform.ferc1.NullCalculatedValueFrequency)                | Check the frequency of null calculated values.                                                                                                                                                |
+| [`NullReportedValueFrequency`](#pudl.transform.ferc1.NullReportedValueFrequency)                  | Check the frequency of null reported values.                                                                                                                                                  |
+| [`Ferc1TableTransformParams`](#pudl.transform.ferc1.Ferc1TableTransformParams)                   | A model defining what TransformParams are allowed for FERC Form 1.                                                                                                                            |
+| [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)               | An abstract class defining methods common to many FERC Form 1 tables.                                                                                                                         |
+| [`IdentificationCertificationTableTransformer`](#pudl.transform.ferc1.IdentificationCertificationTableTransformer) | Transformer class for the [core_ferc1_\_yearly_identification_certification](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-identification-certification) table.               |
+| [`SteamPlantsFuelTableTransformer`](#pudl.transform.ferc1.SteamPlantsFuelTableTransformer)             | A table transformer specific to the [core_ferc1_\_yearly_steam_plants_fuel_sched402](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-steam-plants-fuel-sched402) table.         |
+| [`SteamPlantsTableTransformer`](#pudl.transform.ferc1.SteamPlantsTableTransformer)                 | Transformer class for the [core_ferc1_\_yearly_steam_plants_sched402](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-steam-plants-sched402) table.                             |
+| [`HydroelectricPlantsTableTransformer`](#pudl.transform.ferc1.HydroelectricPlantsTableTransformer)         | A table transformer specific to the [core_ferc1_\_yearly_hydroelectric_plants_sched406](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-hydroelectric-plants-sched406) table.   |
+| [`PumpedStoragePlantsTableTransformer`](#pudl.transform.ferc1.PumpedStoragePlantsTableTransformer)         | Transformer class for [core_ferc1_\_yearly_pumped_storage_plants_sched408](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-pumped-storage-plants-sched408) table.               |
+| [`PurchasedPowerAndExchangesTableTransformer`](#pudl.transform.ferc1.PurchasedPowerAndExchangesTableTransformer)  | Transformer class for [core_ferc1_\_yearly_purchased_power_and_exchanges_sched326](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-purchased-power-and-exchanges-sched326).     |
+| [`PlantInServiceTableTransformer`](#pudl.transform.ferc1.PlantInServiceTableTransformer)              | A transformer for the [core_ferc1_\_yearly_plant_in_service_sched204](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-plant-in-service-sched204) table.                         |
+| [`SmallPlantsTableTransformer`](#pudl.transform.ferc1.SmallPlantsTableTransformer)                 | A table transformer specific to the [core_ferc1_\_yearly_small_plants_sched410](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-small-plants-sched410) table.                   |
+| [`TransmissionLinesTableTransformer`](#pudl.transform.ferc1.TransmissionLinesTableTransformer)           | A table transformer for the [core_ferc1_\_yearly_transmission_lines_sched422](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-transmission-lines-sched422) table.               |
+| [`EnergySourcesTableTransformer`](#pudl.transform.ferc1.EnergySourcesTableTransformer)               | Transformer class for [core_ferc1_\_yearly_energy_sources_sched401](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-energy-sources-sched401) table.                             |
+| [`EnergyDispositionsTableTransformer`](#pudl.transform.ferc1.EnergyDispositionsTableTransformer)          | Transformer class for [core_ferc1_\_yearly_energy_dispositions_sched401](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-energy-dispositions-sched401) table.                   |
+| [`UtilityPlantSummaryTableTransformer`](#pudl.transform.ferc1.UtilityPlantSummaryTableTransformer)         | Transformer class for [core_ferc1_\_yearly_utility_plant_summary_sched200](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-utility-plant-summary-sched200) table.               |
+| [`BalanceSheetLiabilitiesTableTransformer`](#pudl.transform.ferc1.BalanceSheetLiabilitiesTableTransformer)     | Transformer class for [core_ferc1_\_yearly_balance_sheet_liabilities_sched110](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-balance-sheet-liabilities-sched110) table.       |
+| [`BalanceSheetAssetsTableTransformer`](#pudl.transform.ferc1.BalanceSheetAssetsTableTransformer)          | Transformer class for [core_ferc1_\_yearly_balance_sheet_assets_sched110](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-balance-sheet-assets-sched110) table.                 |
+| [`IncomeStatementsTableTransformer`](#pudl.transform.ferc1.IncomeStatementsTableTransformer)            | Transformer class for the [core_ferc1_\_yearly_income_statements_sched114](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-income-statements-sched114) table.                   |
+| [`RetainedEarningsTableTransformer`](#pudl.transform.ferc1.RetainedEarningsTableTransformer)            | Transformer class for [core_ferc1_\_yearly_retained_earnings_sched118](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-retained-earnings-sched118) table.                       |
+| [`DepreciationSummaryTableTransformer`](#pudl.transform.ferc1.DepreciationSummaryTableTransformer)         | Transformer class for [core_ferc1_\_yearly_depreciation_summary_sched336](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-depreciation-summary-sched336) table.                 |
+| [`DepreciationFactorsTransformer`](#pudl.transform.ferc1.DepreciationFactorsTransformer)              | Transformer class for [core_ferc1_\_yearly_depreciation_factors_sched336](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-depreciation-factors-sched336) table.                 |
+| [`DepreciationChangesTableTransformer`](#pudl.transform.ferc1.DepreciationChangesTableTransformer)         | Transformer class for [core_ferc1_\_yearly_depreciation_changes_sched219](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-depreciation-changes-sched219) table.                 |
+| [`DepreciationByFunctionTableTransformer`](#pudl.transform.ferc1.DepreciationByFunctionTableTransformer)      | Transformer for [core_ferc1_\_yearly_depreciation_by_function_sched219](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-depreciation-by-function-sched219) table.               |
+| [`OperatingExpensesTableTransformer`](#pudl.transform.ferc1.OperatingExpensesTableTransformer)           | Transformer class for [core_ferc1_\_yearly_operating_expenses_sched320](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-operating-expenses-sched320) table.                     |
+| [`OperatingRevenuesTableTransformer`](#pudl.transform.ferc1.OperatingRevenuesTableTransformer)           | Transformer class for [core_ferc1_\_yearly_operating_revenues_sched300](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-operating-revenues-sched300) table.                     |
+| [`CashFlowsTableTransformer`](#pudl.transform.ferc1.CashFlowsTableTransformer)                   | Transform class for [core_ferc1_\_yearly_cash_flows_sched120](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-cash-flows-sched120) table.                                       |
+| [`SalesByRateSchedulesTableTransformer`](#pudl.transform.ferc1.SalesByRateSchedulesTableTransformer)        | Transform class for [core_ferc1_\_yearly_sales_by_rate_schedules_sched304](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-sales-by-rate-schedules-sched304) table.             |
+| [`OtherRegulatoryLiabilitiesTableTransformer`](#pudl.transform.ferc1.OtherRegulatoryLiabilitiesTableTransformer)  | Transformer class for [core_ferc1_\_yearly_other_regulatory_liabilities_sched278](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-other-regulatory-liabilities-sched278) table. |
+| [`OtherRegulatoryAssetsTableTransformer`](#pudl.transform.ferc1.OtherRegulatoryAssetsTableTransformer)       | Transformer class for [core_ferc1_\_yearly_other_regulatory_assets_sched232](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-other-regulatory-assets-sched232) table.           |
 
 ## Functions
 
-| [`_core_ferc1_xbrl__metadata_json`](#pudl.transform.ferc1._core_ferc1_xbrl__metadata_json)(→ dict[str, dict[str, ...)                 | Generate cleaned json xbrl metadata.                                                                                                        |
-|---------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
-| [`add_missing_factoid`](#pudl.transform.ferc1.add_missing_factoid)(raw_ferc1_xbrl_\_metadata_json)                                    | Add one missing factoid from core_ferc1_\_yearly_operating_expenses_sched320.                                                               |
-| [`add_source_tables_to_xbrl_metadata`](#pudl.transform.ferc1.add_source_tables_to_xbrl_metadata)(→ dict[str, ...)                     | Add a `source_tables` field into metadata calculation components.                                                                           |
-| [`wide_to_tidy`](#pudl.transform.ferc1.wide_to_tidy)(→ pandas.DataFrame)                                                              | Reshape wide tables with FERC account columns to tidy format.                                                                               |
-| [`merge_xbrl_metadata`](#pudl.transform.ferc1.merge_xbrl_metadata)(→ pandas.DataFrame)                                                | Merge metadata based on params.                                                                                                             |
-| [`drop_duplicate_rows_dbf`](#pudl.transform.ferc1.drop_duplicate_rows_dbf)(→ pandas.DataFrame)                                        | Drop duplicate DBF rows if duplicates have identical data or one row has nulls.                                                             |
-| [`align_row_numbers_dbf`](#pudl.transform.ferc1.align_row_numbers_dbf)(→ pandas.DataFrame)                                            | Rename the xbrl_factoid column after [`align_row_numbers_dbf()`](#pudl.transform.ferc1.align_row_numbers_dbf).                              |
-| [`select_dbf_rows_by_category`](#pudl.transform.ferc1.select_dbf_rows_by_category)(→ pandas.DataFrame)                                | Select DBF rows with values listed or found in XBRL in a categorical-like column.                                                           |
-| [`unstack_balances_to_report_year_instant_xbrl`](#pudl.transform.ferc1.unstack_balances_to_report_year_instant_xbrl)(...)             | Turn start year end year rows into columns for each value type.                                                                             |
-| [`combine_axis_columns_xbrl`](#pudl.transform.ferc1.combine_axis_columns_xbrl)(→ pandas.DataFrame)                                    | Combine axis columns from squished XBRL tables into one column with no NAs.                                                                 |
-| [`assign_quarterly_data_to_yearly_dbf`](#pudl.transform.ferc1.assign_quarterly_data_to_yearly_dbf)(→ pandas.DataFrame)                | Transfer 4th quarter reported data to the annual columns.                                                                                   |
-| [`add_columns_with_uniform_values`](#pudl.transform.ferc1.add_columns_with_uniform_values)(→ pandas.DataFrame)                        | Add a column to a table with a single value.                                                                                                |
-| [`reconcile_table_calculations`](#pudl.transform.ferc1.reconcile_table_calculations)(→ pandas.DataFrame)                              | Ensure intra-table calculated values match reported values within a tolerance.                                                              |
-| [`reconcile_one_type_of_table_calculations`](#pudl.transform.ferc1.reconcile_one_type_of_table_calculations)(...)                     | Calculate vales, run metric checks and add corrections.                                                                                     |
-| [`_calculation_components_subdimension_calculations`](#pudl.transform.ferc1._calculation_components_subdimension_calculations)(...)   | Add total to subdimension calculations into calculation components.                                                                         |
-| [`_add_intra_table_calculation_dimensions`](#pudl.transform.ferc1._add_intra_table_calculation_dimensions)(→ pandas.DataFrame)        | Add all observed subdimensions into the calculation components.                                                                             |
-| [`calculate_values_from_components`](#pudl.transform.ferc1.calculate_values_from_components)(→ pandas.DataFrame)                      | Apply calculations derived from XBRL metadata to reported XBRL data.                                                                        |
-| [`check_calculation_metrics_by_group`](#pudl.transform.ferc1.check_calculation_metrics_by_group)(→ pandas.DataFrame)                  | Tabulate the results of the calculation checks by group.                                                                                    |
-| [`check_calculation_metrics`](#pudl.transform.ferc1.check_calculation_metrics)(→ pandas.DataFrame)                                    | Run the calculation metrics and determine if calculations are within tolerance.                                                             |
-| [`add_corrections`](#pudl.transform.ferc1.add_corrections)(→ pandas.DataFrame)                                                        | Add corrections to discrepancies between reported & calculated values.                                                                      |
-| [`select_current_year_annual_records_duration_xbrl`](#pudl.transform.ferc1.select_current_year_annual_records_duration_xbrl)(df, ...) | Select for annual records within their report_year.                                                                                         |
-| [`get_ferc1_dbf_rows_to_map`](#pudl.transform.ferc1.get_ferc1_dbf_rows_to_map)(→ pandas.DataFrame)                                    | Identify DBF rows that need to be mapped to XBRL columns.                                                                                   |
-| [`update_dbf_to_xbrl_map`](#pudl.transform.ferc1.update_dbf_to_xbrl_map)(→ pandas.DataFrame)                                          | Regenerate the FERC 1 DBF+XBRL glue while retaining existing mappings.                                                                      |
-| [`read_dbf_to_xbrl_map`](#pudl.transform.ferc1.read_dbf_to_xbrl_map)(→ pandas.DataFrame)                                              | Read the manually compiled DBF row to XBRL column mapping for a given table.                                                                |
-| [`fill_dbf_to_xbrl_map`](#pudl.transform.ferc1.fill_dbf_to_xbrl_map)(→ pandas.DataFrame)                                              | Forward-fill missing years in the minimal, manually compiled DBF to XBRL mapping.                                                           |
-| [`get_data_cols_raw_xbrl`](#pudl.transform.ferc1.get_data_cols_raw_xbrl)(→ list[str])                                                 | Get a list of all XBRL data columns appearing in a given XBRL table.                                                                        |
-| [`read_xbrl_calculation_fixes`](#pudl.transform.ferc1.read_xbrl_calculation_fixes)(→ pandas.DataFrame)                                | Read in the table of calculation fixes.                                                                                                     |
-| [`convert_pnynmndtnhnmns_to_years`](#pudl.transform.ferc1.convert_pnynmndtnhnmns_to_years)(dep_factors, life_col)                     | Convert the XBRL-based PnYnMnDTnHnMnS time period into years.                                                                               |
-| [`ferc1_transform_asset_factory`](#pudl.transform.ferc1.ferc1_transform_asset_factory)(→ dagster.AssetsDefinition)                    | Create an asset that pulls in raw ferc Form 1 assets and applies transformations.                                                           |
-| [`create_ferc1_transform_assets`](#pudl.transform.ferc1.create_ferc1_transform_assets)(...)                                           | Create a list of transformed FERC Form 1 assets.                                                                                            |
-| [`other_dimensions`](#pudl.transform.ferc1.other_dimensions)(→ list[str])                                                             | Get a list of the other dimension columns across all of the transformers.                                                                   |
-| [`table_to_xbrl_factoid_name`](#pudl.transform.ferc1.table_to_xbrl_factoid_name)(→ dict[str, str])                                    | Build a dictionary of table name (keys) to `xbrl_factoid` column name.                                                                      |
-| [`table_to_column_to_check`](#pudl.transform.ferc1.table_to_column_to_check)(→ dict[str, list[str]])                                  | Build a dictionary of table name (keys) to column_to_check from reconcile_table_calculations.                                               |
-| [`remove_rare_utility_type_subdimensions_rows`](#pudl.transform.ferc1.remove_rare_utility_type_subdimensions_rows)(...)               | Remove the rare, non-total utility types when all values are duplicated.                                                                    |
-| [`_core_ferc1__table_dimensions`](#pudl.transform.ferc1._core_ferc1__table_dimensions)(→ pandas.DataFrame)                            | Build a table of values of dimensions observed in the transformed data tables.                                                              |
-| [`_core_ferc1_xbrl__metadata`](#pudl.transform.ferc1._core_ferc1_xbrl__metadata)(→ pandas.DataFrame)                                  | Build a table of all of the tables' XBRL metadata.                                                                                          |
-| [`_core_ferc1_xbrl__calculation_components`](#pudl.transform.ferc1._core_ferc1_xbrl__calculation_components)(...)                     | Create calculation-component table from table-level metadata.                                                                               |
-| [`unexpected_total_components`](#pudl.transform.ferc1.unexpected_total_components)(→ pandas.DataFrame)                                | Find unexpected components in within-fact total calculations.                                                                               |
-| [`check_for_calc_components_duplicates`](#pudl.transform.ferc1.check_for_calc_components_duplicates)(→ None)                          | Check for duplicates calculation records.                                                                                                   |
-| [`make_xbrl_factoid_dimensions_explicit`](#pudl.transform.ferc1.make_xbrl_factoid_dimensions_explicit)(→ pandas.DataFrame)            | Fill in null dimensions w/ the values observed in [`_core_ferc1__table_dimensions()`](#pudl.transform.ferc1._core_ferc1__table_dimensions). |
-| [`assign_parent_dimensions`](#pudl.transform.ferc1.assign_parent_dimensions)(→ pandas.DataFrame)                                      | Add dimensions to calculation parents.                                                                                                      |
-| [`infer_intra_factoid_totals`](#pudl.transform.ferc1.infer_intra_factoid_totals)(→ pandas.DataFrame)                                  | Define dimension total calculations.                                                                                                        |
-| [`add_calculation_component_corrections`](#pudl.transform.ferc1.add_calculation_component_corrections)(→ pandas.DataFrame)            | Add records into the calculation components table.                                                                                          |
-| [`_core_ferc1__calculation_metric_checks`](#pudl.transform.ferc1._core_ferc1__calculation_metric_checks)(\*\*kwargs)                  | Check calculation metrics for all transformed tables which have reconciled calcs.                                                           |
+| [`_core_ferc1_xbrl__metadata_json`](#pudl.transform.ferc1._core_ferc1_xbrl__metadata_json)(...) → dict[str, dict[str, list[dict[str, Any]]]]      | Generate cleaned json xbrl metadata.                                                                                                |
+|-----------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
+| [`add_missing_factoid`](#pudl.transform.ferc1.add_missing_factoid)(raw_ferc1_xbrl_\_metadata_json)                                    | Add one missing factoid from core_ferc1_\_yearly_operating_expenses_sched320.                                                       |
+| [`add_source_tables_to_xbrl_metadata`](#pudl.transform.ferc1.add_source_tables_to_xbrl_metadata)(...) → dict[str, dict[str, list[dict[str, Any]]]]   | Add a `source_tables` field into metadata calculation components.                                                                   |
+| [`wide_to_tidy`](#pudl.transform.ferc1.wide_to_tidy)(df, params) → pandas.DataFrame                                            | Reshape wide tables with FERC account columns to tidy format.                                                                       |
+| [`merge_xbrl_metadata`](#pudl.transform.ferc1.merge_xbrl_metadata)(df, xbrl_metadata, params) → pandas.DataFrame                      | Merge metadata based on params.                                                                                                     |
+| [`drop_duplicate_rows_dbf`](#pudl.transform.ferc1.drop_duplicate_rows_dbf)(df, params[, ...]) → pandas.DataFrame                          | Drop duplicate DBF rows if duplicates have identical data or one row has nulls.                                                     |
+| [`align_row_numbers_dbf`](#pudl.transform.ferc1.align_row_numbers_dbf)(df, params) → pandas.DataFrame                                   | Rename the xbrl_factoid column after [`align_row_numbers_dbf()`](#pudl.transform.ferc1.align_row_numbers_dbf).                      |
+| [`select_dbf_rows_by_category`](#pudl.transform.ferc1.select_dbf_rows_by_category)(processed_dbf, ...) → pandas.DataFrame                     | Select DBF rows with values listed or found in XBRL in a categorical-like column.                                                   |
+| [`unstack_balances_to_report_year_instant_xbrl`](#pudl.transform.ferc1.unstack_balances_to_report_year_instant_xbrl)(df, ...) → pandas.DataFrame               | Turn start year end year rows into columns for each value type.                                                                     |
+| [`combine_axis_columns_xbrl`](#pudl.transform.ferc1.combine_axis_columns_xbrl)(df, params) → pandas.DataFrame                               | Combine axis columns from squished XBRL tables into one column with no NAs.                                                         |
+| [`assign_quarterly_data_to_yearly_dbf`](#pudl.transform.ferc1.assign_quarterly_data_to_yearly_dbf)(df, params) → pandas.DataFrame                     | Transfer 4th quarter reported data to the annual columns.                                                                           |
+| [`add_columns_with_uniform_values`](#pudl.transform.ferc1.add_columns_with_uniform_values)(df, params) → pandas.DataFrame                         | Add a column to a table with a single value.                                                                                        |
+| [`reconcile_table_calculations`](#pudl.transform.ferc1.reconcile_table_calculations)(df, ...) → pandas.DataFrame                               | Ensure intra-table calculated values match reported values within a tolerance.                                                      |
+| [`reconcile_one_type_of_table_calculations`](#pudl.transform.ferc1.reconcile_one_type_of_table_calculations)(data, ...[, ...]) → pandas.DataFrame          | Calculate vales, run metric checks and add corrections.                                                                             |
+| [`_calculation_components_subdimension_calculations`](#pudl.transform.ferc1._calculation_components_subdimension_calculations)(...) → pandas.DataFrame              | Add total to subdimension calculations into calculation components.                                                                 |
+| [`_add_intra_table_calculation_dimensions`](#pudl.transform.ferc1._add_intra_table_calculation_dimensions)(...) → pandas.DataFrame                        | Add all observed subdimensions into the calculation components.                                                                     |
+| [`calculate_values_from_components`](#pudl.transform.ferc1.calculate_values_from_components)(...[, ...]) → pandas.DataFrame                        | Apply calculations derived from XBRL metadata to reported XBRL data.                                                                |
+| [`check_calculation_metrics_by_group`](#pudl.transform.ferc1.check_calculation_metrics_by_group)(calculated_df, ...) → pandas.DataFrame              | Tabulate the results of the calculation checks by group.                                                                            |
+| [`check_calculation_metrics`](#pudl.transform.ferc1.check_calculation_metrics)(calculated_df, ...) → pandas.DataFrame                       | Run the calculation metrics and determine if calculations are within tolerance.                                                     |
+| [`add_corrections`](#pudl.transform.ferc1.add_corrections)(calculated_df, value_col, ...) → pandas.DataFrame                      | Add corrections to discrepancies between reported & calculated values.                                                              |
+| [`select_current_year_annual_records_duration_xbrl`](#pudl.transform.ferc1.select_current_year_annual_records_duration_xbrl)(df, ...)                              | Select for annual records within their report_year.                                                                                 |
+| [`sort_xbrl_rows_by_order_number`](#pudl.transform.ferc1.sort_xbrl_rows_by_order_number)(df) → pandas.DataFrame                                  | Put the rows of each XBRL filing in the order the utility reported them.                                                            |
+| [`get_ferc1_dbf_rows_to_map`](#pudl.transform.ferc1.get_ferc1_dbf_rows_to_map)(ferc1_engine) → pandas.DataFrame                             | Identify DBF rows that need to be mapped to XBRL columns.                                                                           |
+| [`update_dbf_to_xbrl_map`](#pudl.transform.ferc1.update_dbf_to_xbrl_map)(ferc1_engine) → pandas.DataFrame                                | Regenerate the FERC 1 DBF+XBRL glue while retaining existing mappings.                                                              |
+| [`read_dbf_to_xbrl_map`](#pudl.transform.ferc1.read_dbf_to_xbrl_map)(dbf_table_names) → pandas.DataFrame                               | Read the manually compiled DBF row to XBRL column mapping for a given table.                                                        |
+| [`fill_dbf_to_xbrl_map`](#pudl.transform.ferc1.fill_dbf_to_xbrl_map)(df[, dbf_years]) → pandas.DataFrame                               | Forward-fill missing years in the minimal, manually compiled DBF to XBRL mapping.                                                   |
+| [`get_data_cols_raw_xbrl`](#pudl.transform.ferc1.get_data_cols_raw_xbrl)(raw_xbrl_instant, raw_xbrl_duration) → list[str]                | Get a list of all XBRL data columns appearing in a given XBRL table.                                                                |
+| [`read_xbrl_calculation_fixes`](#pudl.transform.ferc1.read_xbrl_calculation_fixes)() → pandas.DataFrame                                       | Read in the table of calculation fixes.                                                                                             |
+| [`convert_pnynmndtnhnmns_to_years`](#pudl.transform.ferc1.convert_pnynmndtnhnmns_to_years)(dep_factors, life_col)                                 | Convert the XBRL-based PnYnMnDTnHnMnS time period into years.                                                                       |
+| [`ferc1_transform_asset_factory`](#pudl.transform.ferc1.ferc1_transform_asset_factory)(table_name, tfr_class[, ...]) → dagster.AssetsDefinition | Create an asset that pulls in raw ferc Form 1 assets and applies transformations.                                                   |
+| [`create_ferc1_transform_assets`](#pudl.transform.ferc1.create_ferc1_transform_assets)() → list[dagster.AssetsDefinition]                       | Create a list of transformed FERC Form 1 assets.                                                                                    |
+| [`other_dimensions`](#pudl.transform.ferc1.other_dimensions)(table_names) → list[str]                                              | Get a list of the other dimension columns across all of the transformers.                                                           |
+| [`table_to_xbrl_factoid_name`](#pudl.transform.ferc1.table_to_xbrl_factoid_name)() → dict[str, str]                                          | Build a dictionary of table name (keys) to `xbrl_factoid` column name.                                                              |
+| [`table_to_column_to_check`](#pudl.transform.ferc1.table_to_column_to_check)() → dict[str, str]                                            | Build a dictionary of table name (keys) to column_to_check from reconcile_table_calculations.                                       |
+| [`remove_rare_utility_type_subdimensions_rows`](#pudl.transform.ferc1.remove_rare_utility_type_subdimensions_rows)(df) → pandas.DataFrame                     | Remove the rare, non-total utility types when all values are duplicated.                                                            |
+| [`_core_ferc1__table_dimensions`](#pudl.transform.ferc1._core_ferc1__table_dimensions)(\*\*kwargs) → pandas.DataFrame                           | Build a table of values of dimensions observed in the transformed data tables.                                                      |
+| [`_core_ferc1_xbrl__metadata`](#pudl.transform.ferc1._core_ferc1_xbrl__metadata)(\*\*kwargs) → pandas.DataFrame                              | Build a table of all of the tables' XBRL metadata.                                                                                  |
+| [`_core_ferc1_xbrl__calculation_components`](#pudl.transform.ferc1._core_ferc1_xbrl__calculation_components)(\*\*kwargs) → pandas.DataFrame                | Create calculation-component table from table-level metadata.                                                                       |
+| [`unexpected_total_components`](#pudl.transform.ferc1.unexpected_total_components)(calc_comps, dimensions) → pandas.DataFrame                 | Find unexpected components in within-fact total calculations.                                                                       |
+| [`check_for_calc_components_duplicates`](#pudl.transform.ferc1.check_for_calc_components_duplicates)(calc_components, ...) → None                      | Check for duplicates calculation records.                                                                                           |
+| [`make_xbrl_factoid_dimensions_explicit`](#pudl.transform.ferc1.make_xbrl_factoid_dimensions_explicit)(...[, parent]) → pandas.DataFrame                | Fill in null dimensions w/ the values observed in [`_core_ferc1__table_dimensions()`](#pudl.transform.ferc1._core_ferc1__table_dimensions). |
+| [`assign_parent_dimensions`](#pudl.transform.ferc1.assign_parent_dimensions)(calc_components, ...) → pandas.DataFrame                      | Add dimensions to calculation parents.                                                                                              |
+| [`infer_intra_factoid_totals`](#pudl.transform.ferc1.infer_intra_factoid_totals)(calc_components, ...) → pandas.DataFrame                    | Define dimension total calculations.                                                                                                |
+| [`add_calculation_component_corrections`](#pudl.transform.ferc1.add_calculation_component_corrections)(calc_components) → pandas.DataFrame              | Add records into the calculation components table.                                                                                  |
+| [`_core_ferc1__calculation_metric_checks`](#pudl.transform.ferc1._core_ferc1__calculation_metric_checks)(\*\*kwargs)                                     | Check calculation metrics for all transformed tables which have reconciled calcs.                                                   |
 
 ## Module Contents
 
 ### pudl.transform.ferc1.logger
 
-### pudl.transform.ferc1.\_core_ferc1_xbrl_\_metadata_json(raw_ferc1_xbrl_\_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]]]) → [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]]]
+### pudl.transform.ferc1.\_core_ferc1_xbrl_\_metadata_json(raw_ferc1_xbrl_\_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]]]) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]]]
 
 Generate cleaned json xbrl metadata.
 
@@ -144,14 +145,14 @@ factoid is a calculation component in its table.
 calculation components and because this factoid was missing from the metadata,
 it was not being assigned a source table which caused several downstream impacts.
 
-### pudl.transform.ferc1.add_source_tables_to_xbrl_metadata(raw_ferc1_xbrl_\_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]]]) → [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]]]
+### pudl.transform.ferc1.add_source_tables_to_xbrl_metadata(raw_ferc1_xbrl_\_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]]]) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]]]
 
 Add a `source_tables` field into metadata calculation components.
 
 When a particular component of a calculation does not originate from the table in
 which the calculated field is being reported, label the source table.
 
-### *class* pudl.transform.ferc1.SourceFerc1(\*args, \*\*kwds)
+### *class* pudl.transform.ferc1.SourceFerc1
 
 Bases: [`enum.Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
 
@@ -161,7 +162,7 @@ Enumeration of allowed FERC 1 raw data sources.
 
 #### DBF *= 'dbf'*
 
-### *class* pudl.transform.ferc1.TableIdFerc1(\*args, \*\*kwds)
+### *class* pudl.transform.ferc1.TableIdFerc1
 
 Bases: [`enum.Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
 
@@ -228,13 +229,13 @@ Package. But this works for now.
 
 ### *class* pudl.transform.ferc1.RenameColumnsFerc1(/, \*\*data: Any)
 
-Bases: [`pudl.transform.classes.TransformParams`](../classes/index.md#pudl.transform.classes.TransformParams)
+Bases: [`pudl.transform.classes.TransformParams`](../classes/index.html.md#pudl.transform.classes.TransformParams)
 
 Dictionaries for renaming either XBRL or DBF derived FERC 1 columns.
 
 This is FERC 1 specific, because we need to store both DBF and XBRL rename
 dictionaries separately. Note that this parameter model does not have its own unique
-transform function. Like the generic [`pudl.transform.classes.RenameColumns`](../classes/index.md#pudl.transform.classes.RenameColumns)
+transform function. Like the generic [`pudl.transform.classes.RenameColumns`](../classes/index.html.md#pudl.transform.classes.RenameColumns)
 it depends on the build in `pd.rename()` method, which is called with the values
 DBF or XBRL parameters depending on the context.
 
@@ -249,13 +250,13 @@ Potential parameters validations that could be implemented
   because there will be cases in which the original column gets dropped or modified,
   e.g. in the case of unit conversions with a column rename.
 
-#### dbf *: [pudl.transform.classes.RenameColumns](../classes/index.md#pudl.transform.classes.RenameColumns)*
+#### dbf *: [pudl.transform.classes.RenameColumns](../classes/index.html.md#pudl.transform.classes.RenameColumns)*
 
-#### xbrl *: [pudl.transform.classes.RenameColumns](../classes/index.md#pudl.transform.classes.RenameColumns)*
+#### xbrl *: [pudl.transform.classes.RenameColumns](../classes/index.html.md#pudl.transform.classes.RenameColumns)*
 
-#### duration_xbrl *: [pudl.transform.classes.RenameColumns](../classes/index.md#pudl.transform.classes.RenameColumns)*
+#### duration_xbrl *: [pudl.transform.classes.RenameColumns](../classes/index.html.md#pudl.transform.classes.RenameColumns)*
 
-#### instant_xbrl *: [pudl.transform.classes.RenameColumns](../classes/index.md#pudl.transform.classes.RenameColumns)*
+#### instant_xbrl *: [pudl.transform.classes.RenameColumns](../classes/index.html.md#pudl.transform.classes.RenameColumns)*
 
 #### *property* rename_dicts_xbrl
 
@@ -263,19 +264,19 @@ Compile all of the XBRL rename dictionaries into an ordered list.
 
 ### *class* pudl.transform.ferc1.WideToTidy(/, \*\*data: Any)
 
-Bases: [`pudl.transform.classes.TransformParams`](../classes/index.md#pudl.transform.classes.TransformParams)
+Bases: [`pudl.transform.classes.TransformParams`](../classes/index.html.md#pudl.transform.classes.TransformParams)
 
 Parameters for converting a wide table to a tidy table with value types.
 
-#### idx_cols *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)] | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### idx_cols *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)] | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 List of column names to treat as the table index.
 
-#### stacked_column_name *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### stacked_column_name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Name of column that will contain the stacked categories.
 
-#### value_types *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)] | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### value_types *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)] | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 List of names of value types that will end up being the column names.
 
@@ -287,7 +288,7 @@ pattern of “{to-be stacked category}_{value_type}”, rename the columns using
 `rename_columns.dbf` parameter which will be employed in
 `process_duration_xbrl()`, `process_instant_xbrl()` or `process_dbf()`.
 
-#### expected_drop_cols *: [int](https://docs.python.org/3/library/functions.html#int)* *= 0*
+#### expected_drop_cols *: [int](https://docs.python.org/3/builtins/functions.html#int)* *= 0*
 
 The number of columns that are expected to be dropped.
 
@@ -303,15 +304,15 @@ raised.
 
 ### *class* pudl.transform.ferc1.WideToTidySourceFerc1(/, \*\*data: Any)
 
-Bases: [`pudl.transform.classes.TransformParams`](../classes/index.md#pudl.transform.classes.TransformParams)
+Bases: [`pudl.transform.classes.TransformParams`](../classes/index.html.md#pudl.transform.classes.TransformParams)
 
 Parameters for converting either or both XBRL and DBF table from wide to tidy.
 
-#### xbrl *: [WideToTidy](#pudl.transform.ferc1.WideToTidy) | [list](https://docs.python.org/3/library/stdtypes.html#list)[[WideToTidy](#pudl.transform.ferc1.WideToTidy)]*
+#### xbrl *: [WideToTidy](#pudl.transform.ferc1.WideToTidy) | [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[WideToTidy](#pudl.transform.ferc1.WideToTidy)]*
 
-#### dbf *: [WideToTidy](#pudl.transform.ferc1.WideToTidy) | [list](https://docs.python.org/3/library/stdtypes.html#list)[[WideToTidy](#pudl.transform.ferc1.WideToTidy)]*
+#### dbf *: [WideToTidy](#pudl.transform.ferc1.WideToTidy) | [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[WideToTidy](#pudl.transform.ferc1.WideToTidy)]*
 
-#### *property* value_types *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### *property* value_types *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Compile a list of all of the `value_types` from `wide_to_tidy`.
 
@@ -335,23 +336,23 @@ production plant -> all electric utility plant) though the categorical columns
 required for that aggregation are added later.
 
 For table that have a internal relationship between the values in the
-`params.value_types`, such as the [core_ferc1_\_yearly_plant_in_service_sched204](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-plant-in-service-sched204) table, this also
+`params.value_types`, such as the [core_ferc1_\_yearly_plant_in_service_sched204](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-plant-in-service-sched204) table, this also
 enables aggregation across columns to calculate the ending balance based on the
 starting balance and all of the reported changes.
 
 ### *class* pudl.transform.ferc1.MergeXbrlMetadata(/, \*\*data: Any)
 
-Bases: [`pudl.transform.classes.TransformParams`](../classes/index.md#pudl.transform.classes.TransformParams)
+Bases: [`pudl.transform.classes.TransformParams`](../classes/index.html.md#pudl.transform.classes.TransformParams)
 
 Parameters for merging in XBRL metadata.
 
-#### rename_columns *: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### rename_columns *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Dictionary to rename columns in the normalized metadata before merging.
 
 This dictionary will be passed as `pd.DataFrame.rename()` `columns` parameter.
 
-#### on *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### on *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Column name to merge on in [`merge_xbrl_metadata()`](#pudl.transform.ferc1.merge_xbrl_metadata).
 
@@ -361,19 +362,19 @@ Merge metadata based on params.
 
 ### *class* pudl.transform.ferc1.DropDuplicateRowsDbf(/, \*\*data: Any)
 
-Bases: [`pudl.transform.classes.TransformParams`](../classes/index.md#pudl.transform.classes.TransformParams)
+Bases: [`pudl.transform.classes.TransformParams`](../classes/index.html.md#pudl.transform.classes.TransformParams)
 
 Parameter for dropping duplicate DBF rows.
 
-#### table_name *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### table_name *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Name of table used to grab primary keys of PUDL table to check for duplicates.
 
-#### data_columns *: [list](https://docs.python.org/3/library/stdtypes.html#list)* *= []*
+#### data_columns *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)* *= []*
 
 List of data column names to ensure primary key duplicates have the same data.
 
-### pudl.transform.ferc1.drop_duplicate_rows_dbf(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), params: [DropDuplicateRowsDbf](#pudl.transform.ferc1.DropDuplicateRowsDbf), return_dupes_w_unique_data: [bool](https://docs.python.org/3/library/functions.html#bool) = False) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.transform.ferc1.drop_duplicate_rows_dbf(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), params: [DropDuplicateRowsDbf](#pudl.transform.ferc1.DropDuplicateRowsDbf), return_dupes_w_unique_data: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Drop duplicate DBF rows if duplicates have identical data or one row has nulls.
 
@@ -393,11 +394,11 @@ not contain the same data or half null data, an assertion will be raised.
 
 ### *class* pudl.transform.ferc1.AlignRowNumbersDbf(/, \*\*data: Any)
 
-Bases: [`pudl.transform.classes.TransformParams`](../classes/index.md#pudl.transform.classes.TransformParams)
+Bases: [`pudl.transform.classes.TransformParams`](../classes/index.html.md#pudl.transform.classes.TransformParams)
 
 Parameters for aligning DBF row numbers with metadata from manual maps.
 
-#### dbf_table_names *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)] | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### dbf_table_names *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)] | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 DBF table to use to grab the row map in [`align_row_numbers_dbf()`](#pudl.transform.ferc1.align_row_numbers_dbf).
 
@@ -409,22 +410,22 @@ Rename the xbrl_factoid column after [`align_row_numbers_dbf()`](#pudl.transform
 
 ### *class* pudl.transform.ferc1.SelectDbfRowsByCategory(/, \*\*data: Any)
 
-Bases: [`pudl.transform.classes.TransformParams`](../classes/index.md#pudl.transform.classes.TransformParams)
+Bases: [`pudl.transform.classes.TransformParams`](../classes/index.html.md#pudl.transform.classes.TransformParams)
 
 Parameters for [`select_dbf_rows_by_category()`](#pudl.transform.ferc1.select_dbf_rows_by_category).
 
-#### column_name *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### column_name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 The column name containing categories to select by.
 
-#### select_by_xbrl_categories *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### select_by_xbrl_categories *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 Boolean flag to indicate whether or not to use the categories in the XBRL table.
 
 If True, [`select_dbf_rows_by_category()`](#pudl.transform.ferc1.select_dbf_rows_by_category) will find the list of categories that
 exist in the passed in `processed_xbrl` to select by.
 
-#### additional_categories *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= []*
+#### additional_categories *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= []*
 
 List of additional categories to select by.
 
@@ -433,7 +434,7 @@ XBRL categories and both will be used to select rows from the DBF data. If
 `select_by_xbrl_categories` is `False`, only the “additional” categories will be
 the used to select rows from the DBF data.
 
-#### len_expected_categories_to_drop *: [int](https://docs.python.org/3/library/functions.html#int)* *= 0*
+#### len_expected_categories_to_drop *: [int](https://docs.python.org/3/builtins/functions.html#int)* *= 0*
 
 Number of categories that are expected to be dropped from the DBF data.
 
@@ -469,15 +470,15 @@ parameter.
 
 ### *class* pudl.transform.ferc1.UnstackBalancesToReportYearInstantXbrl(/, \*\*data: Any)
 
-Bases: [`pudl.transform.classes.TransformParams`](../classes/index.md#pudl.transform.classes.TransformParams)
+Bases: [`pudl.transform.classes.TransformParams`](../classes/index.html.md#pudl.transform.classes.TransformParams)
 
 Parameters for [`unstack_balances_to_report_year_instant_xbrl()`](#pudl.transform.ferc1.unstack_balances_to_report_year_instant_xbrl).
 
-#### unstack_balances_to_report_year *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### unstack_balances_to_report_year *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 If True unstack balances to a single year (the report year).
 
-### pudl.transform.ferc1.unstack_balances_to_report_year_instant_xbrl(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), params: [UnstackBalancesToReportYearInstantXbrl](#pudl.transform.ferc1.UnstackBalancesToReportYearInstantXbrl), primary_key_cols: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.transform.ferc1.unstack_balances_to_report_year_instant_xbrl(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), params: [UnstackBalancesToReportYearInstantXbrl](#pudl.transform.ferc1.UnstackBalancesToReportYearInstantXbrl), primary_key_cols: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Turn start year end year rows into columns for each value type.
 
@@ -511,15 +512,15 @@ Params:
 
 ### *class* pudl.transform.ferc1.CombineAxisColumnsXbrl(/, \*\*data: Any)
 
-Bases: [`pudl.transform.classes.TransformParams`](../classes/index.md#pudl.transform.classes.TransformParams)
+Bases: [`pudl.transform.classes.TransformParams`](../classes/index.html.md#pudl.transform.classes.TransformParams)
 
 Parameters for [`combine_axis_columns_xbrl()`](#pudl.transform.ferc1.combine_axis_columns_xbrl).
 
-#### axis_columns_to_combine *: [list](https://docs.python.org/3/library/stdtypes.html#list) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### axis_columns_to_combine *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)] | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 List of axis columns to combine.
 
-#### new_axis_column_name *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### new_axis_column_name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 The name of the combined axis column – must end with the suffix `_axis`!.
 
@@ -564,13 +565,13 @@ vs. this:
 
 ### *class* pudl.transform.ferc1.AssignQuarterlyDataToYearlyDbf(/, \*\*data: Any)
 
-Bases: [`pudl.transform.classes.TransformParams`](../classes/index.md#pudl.transform.classes.TransformParams)
+Bases: [`pudl.transform.classes.TransformParams`](../classes/index.html.md#pudl.transform.classes.TransformParams)
 
 Parameters for transferring quarterly reported data to annual columns.
 
-#### quarterly_to_yearly_column_map *: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### quarterly_to_yearly_column_map *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
-#### quarterly_filed_years *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[int](https://docs.python.org/3/library/functions.html#int)]* *= []*
+#### quarterly_filed_years *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[int](https://docs.python.org/3/builtins/functions.html#int)]* *= []*
 
 ### pudl.transform.ferc1.assign_quarterly_data_to_yearly_dbf(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), params: [AssignQuarterlyDataToYearlyDbf](#pudl.transform.ferc1.AssignQuarterlyDataToYearlyDbf)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
@@ -584,25 +585,25 @@ to the 4th quarter.
 
 ### *class* pudl.transform.ferc1.AddColumnWithUniformValue(/, \*\*data: Any)
 
-Bases: [`pudl.transform.classes.TransformParams`](../classes/index.md#pudl.transform.classes.TransformParams)
+Bases: [`pudl.transform.classes.TransformParams`](../classes/index.html.md#pudl.transform.classes.TransformParams)
 
 Parameters for adding a column to a table with a single value.
 
 #### column_value *: Any* *= None*
 
-#### is_dimension *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### is_dimension *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 ### *class* pudl.transform.ferc1.AddColumnsWithUniformValues(/, \*\*data: Any)
 
-Bases: [`pudl.transform.classes.TransformParams`](../classes/index.md#pudl.transform.classes.TransformParams)
+Bases: [`pudl.transform.classes.TransformParams`](../classes/index.html.md#pudl.transform.classes.TransformParams)
 
 Parameters for adding columns to a table with a single value.
 
-#### columns_to_add *: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [AddColumnWithUniformValue](#pudl.transform.ferc1.AddColumnWithUniformValue)]*
+#### columns_to_add *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [AddColumnWithUniformValue](#pudl.transform.ferc1.AddColumnWithUniformValue)]*
 
 Dictionary of column names (keys) with [`AddColumnWithUniformValue`](#pudl.transform.ferc1.AddColumnWithUniformValue) (values)
 
-#### *property* assign_cols *: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### *property* assign_cols *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Dictionary of column_name (key) to uniform value (value) to use with pd.assign.
 
@@ -612,21 +613,21 @@ Add a column to a table with a single value.
 
 ### *class* pudl.transform.ferc1.IsCloseTolerance(/, \*\*data: Any)
 
-Bases: [`pudl.transform.classes.TransformParams`](../classes/index.md#pudl.transform.classes.TransformParams)
+Bases: [`pudl.transform.classes.TransformParams`](../classes/index.html.md#pudl.transform.classes.TransformParams)
 
 Info for testing a particular check.
 
-#### isclose_rtol *: Annotated[[float](https://docs.python.org/3/library/functions.html#float), [Field](../../metadata/classes/index.md#pudl.metadata.classes.Field)(ge=0.0)]* *= 1e-05*
+#### isclose_rtol *: Annotated[[float](https://docs.python.org/3/builtins/functions.html#float), [Field](../../metadata/classes/index.html.md#pudl.metadata.classes.Field)(ge=0.0)]* *= 1e-05*
 
 Relative tolerance to use in `np.isclose()` for determining equality.
 
-#### isclose_atol *: Annotated[[float](https://docs.python.org/3/library/functions.html#float), [Field](../../metadata/classes/index.md#pudl.metadata.classes.Field)(ge=0.0, le=0.01)]* *= 1e-08*
+#### isclose_atol *: Annotated[[float](https://docs.python.org/3/builtins/functions.html#float), [Field](../../metadata/classes/index.html.md#pudl.metadata.classes.Field)(ge=0.0, le=0.01)]* *= 1e-08*
 
 Absolute tolerance to use in `np.isclose()` for determining equality.
 
 ### *class* pudl.transform.ferc1.CalculationIsCloseTolerance(/, \*\*data: Any)
 
-Bases: [`pudl.transform.classes.TransformParams`](../classes/index.md#pudl.transform.classes.TransformParams)
+Bases: [`pudl.transform.classes.TransformParams`](../classes/index.html.md#pudl.transform.classes.TransformParams)
 
 Calc params organized by check type.
 
@@ -642,25 +643,25 @@ Calc params organized by check type.
 
 ### *class* pudl.transform.ferc1.MetricTolerances(/, \*\*data: Any)
 
-Bases: [`pudl.transform.classes.TransformParams`](../classes/index.md#pudl.transform.classes.TransformParams)
+Bases: [`pudl.transform.classes.TransformParams`](../classes/index.html.md#pudl.transform.classes.TransformParams)
 
 Tolerances for all data checks to be preformed within a grouped df.
 
-#### error_frequency *: Annotated[[float](https://docs.python.org/3/library/functions.html#float), [Field](../../metadata/classes/index.md#pudl.metadata.classes.Field)(ge=0.0, le=1.0)]* *= 0.01*
+#### error_frequency *: Annotated[[float](https://docs.python.org/3/builtins/functions.html#float), [Field](../../metadata/classes/index.html.md#pudl.metadata.classes.Field)(ge=0.0, le=1.0)]* *= 0.01*
 
-#### relative_error_magnitude *: Annotated[[float](https://docs.python.org/3/library/functions.html#float), [Field](../../metadata/classes/index.md#pudl.metadata.classes.Field)(ge=0.0)]* *= 0.2*
+#### relative_error_magnitude *: Annotated[[float](https://docs.python.org/3/builtins/functions.html#float), [Field](../../metadata/classes/index.html.md#pudl.metadata.classes.Field)(ge=0.0)]* *= 0.2*
 
-#### null_calculated_value_frequency *: Annotated[[float](https://docs.python.org/3/library/functions.html#float), [Field](../../metadata/classes/index.md#pudl.metadata.classes.Field)(ge=0.0, le=1.0)]* *= 0.7*
+#### null_calculated_value_frequency *: Annotated[[float](https://docs.python.org/3/builtins/functions.html#float), [Field](../../metadata/classes/index.html.md#pudl.metadata.classes.Field)(ge=0.0, le=1.0)]* *= 0.7*
 
 Fraction of records with non-null reported values and null calculated values.
 
-#### absolute_error_magnitude *: Annotated[[float](https://docs.python.org/3/library/functions.html#float), [Field](../../metadata/classes/index.md#pudl.metadata.classes.Field)(ge=0.0)]*
+#### absolute_error_magnitude *: Annotated[[float](https://docs.python.org/3/builtins/functions.html#float), [Field](../../metadata/classes/index.html.md#pudl.metadata.classes.Field)(ge=0.0)]*
 
-#### null_reported_value_frequency *: Annotated[[float](https://docs.python.org/3/library/functions.html#float), [Field](../../metadata/classes/index.md#pudl.metadata.classes.Field)(ge=0.0, le=1.0)]* *= 1.0*
+#### null_reported_value_frequency *: Annotated[[float](https://docs.python.org/3/builtins/functions.html#float), [Field](../../metadata/classes/index.html.md#pudl.metadata.classes.Field)(ge=0.0, le=1.0)]* *= 1.0*
 
 ### *class* pudl.transform.ferc1.GroupMetricTolerances(/, \*\*data: Any)
 
-Bases: [`pudl.transform.classes.TransformParams`](../classes/index.md#pudl.transform.classes.TransformParams)
+Bases: [`pudl.transform.classes.TransformParams`](../classes/index.html.md#pudl.transform.classes.TransformParams)
 
 Data quality expectations related to FERC 1 calculations.
 
@@ -688,13 +689,13 @@ version of Form 1 when filing.
 
 ### *class* pudl.transform.ferc1.GroupMetricChecks(/, \*\*data: Any)
 
-Bases: [`pudl.transform.classes.TransformParams`](../classes/index.md#pudl.transform.classes.TransformParams)
+Bases: [`pudl.transform.classes.TransformParams`](../classes/index.html.md#pudl.transform.classes.TransformParams)
 
 Input for checking calculations organized by group and test.
 
-#### groups_to_check *: [list](https://docs.python.org/3/library/stdtypes.html#list)[Literal['ungrouped', 'table_name', 'xbrl_factoid', 'utility_id_ferc1', 'report_year']]* *= ['ungrouped', 'report_year', 'xbrl_factoid', 'utility_id_ferc1']*
+#### groups_to_check *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[Literal['ungrouped', 'table_name', 'xbrl_factoid', 'utility_id_ferc1', 'report_year']]* *= ['ungrouped', 'report_year', 'xbrl_factoid', 'utility_id_ferc1']*
 
-#### metrics_to_check *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= ['error_frequency', 'relative_error_magnitude', 'null_calculated_value_frequency',...*
+#### metrics_to_check *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= ['error_frequency', 'relative_error_magnitude', 'null_calculated_value_frequency',...*
 
 #### group_metric_tolerances *: [GroupMetricTolerances](#pudl.transform.ferc1.GroupMetricTolerances)*
 
@@ -706,11 +707,11 @@ Grouped tolerance should always be greater than or equal to ungrouped.
 
 ### *class* pudl.transform.ferc1.ReconcileTableCalculations(/, \*\*data: Any)
 
-Bases: [`pudl.transform.classes.TransformParams`](../classes/index.md#pudl.transform.classes.TransformParams)
+Bases: [`pudl.transform.classes.TransformParams`](../classes/index.html.md#pudl.transform.classes.TransformParams)
 
 Parameters for reconciling xbrl-metadata based calculations within a table.
 
-#### column_to_check *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### column_to_check *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Name of data column to check.
 
@@ -721,12 +722,12 @@ statement and the balance sheet tables.
 
 Fraction of calculated values which we allow not to match reported values.
 
-#### subdimension_column *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### subdimension_column *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Sub-dimension column name (e.g. utility type) to compare calculations against in
 [`reconcile_table_calculations()`](#pudl.transform.ferc1.reconcile_table_calculations).
 
-#### subdimension_calculation_tolerance *: [float](https://docs.python.org/3/library/functions.html#float)* *= 0.05*
+#### subdimension_calculation_tolerance *: [float](https://docs.python.org/3/builtins/functions.html#float)* *= 0.05*
 
 Fraction of calculated subdimensions allowed not to match reported values.
 
@@ -735,7 +736,7 @@ Fraction of calculated subdimensions allowed not to match reported values.
 For the subdimension calculations, how to merge validate when merging the data
 (left) onto the calculation components (right).
 
-### pudl.transform.ferc1.reconcile_table_calculations(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), calculation_components: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), xbrl_metadata: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), xbrl_factoid_name: [str](https://docs.python.org/3/library/stdtypes.html#str), table_name: [str](https://docs.python.org/3/library/stdtypes.html#str), params: [ReconcileTableCalculations](#pudl.transform.ferc1.ReconcileTableCalculations)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.transform.ferc1.reconcile_table_calculations(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), calculation_components: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), xbrl_metadata: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), xbrl_factoid_name: [str](https://docs.python.org/3/builtins/stdtypes.html#str), table_name: [str](https://docs.python.org/3/builtins/stdtypes.html#str), params: [ReconcileTableCalculations](#pudl.transform.ferc1.ReconcileTableCalculations)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Ensure intra-table calculated values match reported values within a tolerance.
 
@@ -769,7 +770,7 @@ do not fail the [`numpy.isclose()`](https://numpy.org/doc/stable/reference/gener
   contain columns created by the calculation checking process like `abs_diff`
   and `rel_diff`.
 
-### pudl.transform.ferc1.reconcile_one_type_of_table_calculations(data: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), calculation_components: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), calc_idx: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)], value_col: [str](https://docs.python.org/3/library/stdtypes.html#str), group_metric_checks: [GroupMetricChecks](#pudl.transform.ferc1.GroupMetricChecks), table_name: [str](https://docs.python.org/3/library/stdtypes.html#str), is_subdimension: [bool](https://docs.python.org/3/library/functions.html#bool), calc_to_data_merge_validation: Literal['one_to_many', 'many_to_many'] = 'one_to_many') → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.transform.ferc1.reconcile_one_type_of_table_calculations(data: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), calculation_components: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), calc_idx: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)], value_col: [str](https://docs.python.org/3/builtins/stdtypes.html#str), group_metric_checks: [GroupMetricChecks](#pudl.transform.ferc1.GroupMetricChecks), table_name: [str](https://docs.python.org/3/builtins/stdtypes.html#str), is_subdimension: [bool](https://docs.python.org/3/builtins/functions.html#bool), calc_to_data_merge_validation: Literal['one_to_many', 'many_to_many'] = 'one_to_many') → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Calculate vales, run metric checks and add corrections.
 
@@ -786,15 +787,15 @@ Calculate vales, run metric checks and add corrections.
   * **value_col** – label of the column in `data` that contains the values to apply the
     calculations to (typically `dollar_value` or `ending_balance`).
 
-### pudl.transform.ferc1.\_calculation_components_subdimension_calculations(intra_table_calcs: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), table_dims: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), xbrl_metadata: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), dim_cols: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)], table_name: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.transform.ferc1.\_calculation_components_subdimension_calculations(intra_table_calcs: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), table_dims: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), xbrl_metadata: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), dim_cols: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)], table_name: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Add total to subdimension calculations into calculation components.
 
-### pudl.transform.ferc1.\_add_intra_table_calculation_dimensions(intra_table_calcs: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), table_dims: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), dim_cols: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.transform.ferc1.\_add_intra_table_calculation_dimensions(intra_table_calcs: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), table_dims: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), dim_cols: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Add all observed subdimensions into the calculation components.
 
-### pudl.transform.ferc1.calculate_values_from_components(calculation_components: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), data: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), calc_idx: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)], value_col: [str](https://docs.python.org/3/library/stdtypes.html#str), calc_to_data_merge_validation: Literal['one_to_many', 'many_to_many'] = 'one_to_many') → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.transform.ferc1.calculate_values_from_components(calculation_components: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), data: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), calc_idx: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)], value_col: [str](https://docs.python.org/3/builtins/stdtypes.html#str), calc_to_data_merge_validation: Literal['one_to_many', 'many_to_many'] = 'one_to_many') → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Apply calculations derived from XBRL metadata to reported XBRL data.
 
@@ -848,17 +849,17 @@ same infrastructure for applying the metrics to grouped and ungrouped data.
 
 Inputs for the metric to determine [`is_not_close()`](#pudl.transform.ferc1.ErrorMetric.is_not_close). Instance of [`IsCloseTolerance`](#pudl.transform.ferc1.IsCloseTolerance).
 
-#### metric_tolerance *: [float](https://docs.python.org/3/library/functions.html#float)*
+#### metric_tolerance *: [float](https://docs.python.org/3/builtins/functions.html#float)*
 
 Tolerance for checking the metric within the `by` group.
 
-#### required_cols *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= ['table_name', 'xbrl_factoid', 'report_year', 'utility_id_ferc1', 'reported_value',...*
+#### required_cols *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= ['table_name', 'xbrl_factoid', 'report_year', 'utility_id_ferc1', 'reported_value',...*
 
 #### has_required_cols(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame))
 
 Check that the input dataframe has all required columns.
 
-#### *abstractmethod* metric(gb: pandas.core.groupby.DataFrameGroupBy) → [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series)
+#### *abstractmethod* metric(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)) → [float](https://docs.python.org/3/builtins/functions.html#float)
 
 Metric function that will be applied to each group of values being checked.
 
@@ -870,7 +871,7 @@ We only want to check this metric when there is a non-null `abs_diff` because
 we want to avoid the instances in which there are either null reported or
 calculated values.
 
-#### groupby_cols() → [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+#### groupby_cols() → [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 The list of columns to group by.
 
@@ -884,7 +885,7 @@ Generate the metric values within each group through an apply method.
 This method adds a column `is_not_close` into the df before the groupby
 because that column is used in many of the [`metric()`](#pudl.transform.ferc1.ErrorMetric.metric).
 
-#### \_snake_case_metric_name() → [str](https://docs.python.org/3/library/stdtypes.html#str)
+#### \_snake_case_metric_name() → [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 Convert the TitleCase class name to a snake_case string.
 
@@ -898,7 +899,7 @@ Bases: [`ErrorMetric`](#pudl.transform.ferc1.ErrorMetric)
 
 Check error frequency in XBRL calculations.
 
-#### metric(gb: pandas.core.groupby.DataFrameGroupBy) → [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series)
+#### metric(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)) → [float](https://docs.python.org/3/builtins/functions.html#float)
 
 Calculate the frequency with which records are tagged as errors.
 
@@ -908,7 +909,7 @@ Bases: [`ErrorMetric`](#pudl.transform.ferc1.ErrorMetric)
 
 Check relative magnitude of errors in XBRL calculations.
 
-#### metric(gb: pandas.core.groupby.DataFrameGroupBy) → [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series)
+#### metric(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)) → [float](https://docs.python.org/3/builtins/functions.html#float)
 
 Calculate the magnitude of the errors relative to total reported value.
 
@@ -921,7 +922,7 @@ Check absolute magnitude of errors in XBRL calculations.
 These numbers may vary wildly from table to table so no default values for the
 expected errors are provided here…
 
-#### metric(gb: pandas.core.groupby.DataFrameGroupBy) → [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series)
+#### metric(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)) → [float](https://docs.python.org/3/builtins/functions.html#float)
 
 Calculate the absolute magnitude of XBRL calculation errors.
 
@@ -935,7 +936,7 @@ Check the frequency of null calculated values.
 
 Only apply metric to rows that contain calculated values.
 
-#### metric(gb: pandas.core.groupby.DataFrameGroupBy) → [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series)
+#### metric(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)) → [float](https://docs.python.org/3/builtins/functions.html#float)
 
 Fraction of non-null reported values that have null corresponding calculated values.
 
@@ -945,11 +946,11 @@ Bases: [`ErrorMetric`](#pudl.transform.ferc1.ErrorMetric)
 
 Check the frequency of null reported values.
 
-#### metric(gb: pandas.core.groupby.DataFrameGroupBy) → [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series)
+#### metric(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)) → [float](https://docs.python.org/3/builtins/functions.html#float)
 
 Frequency with which the reported values are Null.
 
-### pudl.transform.ferc1.add_corrections(calculated_df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), value_col: [str](https://docs.python.org/3/library/stdtypes.html#str), is_close_tolerance: [IsCloseTolerance](#pudl.transform.ferc1.IsCloseTolerance), table_name: [str](https://docs.python.org/3/library/stdtypes.html#str), is_subdimension: [bool](https://docs.python.org/3/library/functions.html#bool)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.transform.ferc1.add_corrections(calculated_df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), value_col: [str](https://docs.python.org/3/builtins/stdtypes.html#str), is_close_tolerance: [IsCloseTolerance](#pudl.transform.ferc1.IsCloseTolerance), table_name: [str](https://docs.python.org/3/builtins/stdtypes.html#str), is_subdimension: [bool](https://docs.python.org/3/builtins/functions.html#bool)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Add corrections to discrepancies between reported & calculated values.
 
@@ -970,12 +971,12 @@ calculation components during the metadata processing.
 
 ### *class* pudl.transform.ferc1.Ferc1TableTransformParams(/, \*\*data: Any)
 
-Bases: [`pudl.transform.classes.TableTransformParams`](../classes/index.md#pudl.transform.classes.TableTransformParams)
+Bases: [`pudl.transform.classes.TableTransformParams`](../classes/index.html.md#pudl.transform.classes.TableTransformParams)
 
 A model defining what TransformParams are allowed for FERC Form 1.
 
 This adds additional parameter models beyond the ones inherited from the
-[`pudl.transform.classes.AbstractTableTransformer`](../classes/index.md#pudl.transform.classes.AbstractTableTransformer) class.
+[`pudl.transform.classes.AbstractTableTransformer`](../classes/index.html.md#pudl.transform.classes.AbstractTableTransformer) class.
 
 #### rename_columns_ferc1 *: [RenameColumnsFerc1](#pudl.transform.ferc1.RenameColumnsFerc1)*
 
@@ -999,7 +1000,7 @@ This adds additional parameter models beyond the ones inherited from the
 
 #### add_columns_with_uniform_values *: [AddColumnsWithUniformValues](#pudl.transform.ferc1.AddColumnsWithUniformValues)*
 
-#### *property* xbrl_factoid_name *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### *property* xbrl_factoid_name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Access the column name of the `xbrl_factoid`.
 
@@ -1007,24 +1008,44 @@ Access the column name of the `xbrl_factoid`.
 
 Compile all of the XBRL rename dictionaries into an ordered list.
 
-#### *property* wide_to_tidy_value_types *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### *property* wide_to_tidy_value_types *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Compile a list of all of the `value_types` from `wide_to_tidy`.
 
-#### *property* aligned_dbf_table_names *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### *property* aligned_dbf_table_names *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 The list of DBF tables aligned by row number in this transform.
 
-#### *property* dimension_columns *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### *property* dimension_columns *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 List of column names of dimensions.
 
-### pudl.transform.ferc1.select_current_year_annual_records_duration_xbrl(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), table_name: [str](https://docs.python.org/3/library/stdtypes.html#str))
+### pudl.transform.ferc1.select_current_year_annual_records_duration_xbrl(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), table_name: [str](https://docs.python.org/3/builtins/stdtypes.html#str))
 
 Select for annual records within their report_year.
 
 Select only records that have a start_date at beginning of the report_year and
 have an end_date at the end of the report_year.
+
+### pudl.transform.ferc1.sort_xbrl_rows_by_order_number(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+
+Put the rows of each XBRL filing in the order the utility reported them.
+
+The XBRL extractor does not preserve the order of the rows in a filing, e.g. the
+rows of the small plants table come out alphabetized by plant name. Some tables
+identify header, note and total rows, and the rows that belong together, by their
+position, so they need the order recorded in the `order_number` column. The total
+row of a filing goes last, because its `order_number` can repeat that of the first
+row, which would put it between a header and the plants below it. Rows with the same
+`order_number` keep their relative order, and rows without one go last, in their
+original order.
+
+* **Parameters:**
+  **df** – XBRL data with `utility_id_ferc1_xbrl`, `report_year`, `order_number`
+  and `generating_plant_statistics` columns.
+* **Returns:**
+  The rows sorted by utility, year, total row and `order_number`, with a new
+  index.
 
 ### pudl.transform.ferc1.get_ferc1_dbf_rows_to_map(ferc1_engine: sqlalchemy.Engine) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
@@ -1043,7 +1064,7 @@ Regenerate the FERC 1 DBF+XBRL glue while retaining existing mappings.
 Reads all rows that need to be mapped out of the `f1_row_lit_tbl` and appends
 columns containing any previously mapped values, returning the resulting dataframe.
 
-### pudl.transform.ferc1.read_dbf_to_xbrl_map(dbf_table_names: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.transform.ferc1.read_dbf_to_xbrl_map(dbf_table_names: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Read the manually compiled DBF row to XBRL column mapping for a given table.
 
@@ -1054,7 +1075,7 @@ Read the manually compiled DBF row to XBRL column mapping for a given table.
 * **Returns:**
   DataFrame with columns `[sched_table_name, report_year, row_number, row_type, xbrl_factoid]`
 
-### pudl.transform.ferc1.fill_dbf_to_xbrl_map(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), dbf_years: [list](https://docs.python.org/3/library/stdtypes.html#list)[[int](https://docs.python.org/3/library/functions.html#int)] | [None](https://docs.python.org/3/library/constants.html#None) = None) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.transform.ferc1.fill_dbf_to_xbrl_map(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), dbf_years: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[int](https://docs.python.org/3/builtins/functions.html#int)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Forward-fill missing years in the minimal, manually compiled DBF to XBRL mapping.
 
@@ -1091,7 +1112,7 @@ distinguish between two different reasons that we might find NULL values in the
   within a single FERC 1 DBF table. Has columns of
   `[report_year, row_number, xbrl_factoid]`
 
-### pudl.transform.ferc1.get_data_cols_raw_xbrl(raw_xbrl_instant: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), raw_xbrl_duration: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)) → [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+### pudl.transform.ferc1.get_data_cols_raw_xbrl(raw_xbrl_instant: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), raw_xbrl_duration: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)) → [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 Get a list of all XBRL data columns appearing in a given XBRL table.
 
@@ -1104,9 +1125,9 @@ Get a list of all XBRL data columns appearing in a given XBRL table.
 
 Read in the table of calculation fixes.
 
-### *class* pudl.transform.ferc1.Ferc1AbstractTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.Ferc1AbstractTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
-Bases: [`pudl.transform.classes.AbstractTableTransformer`](../classes/index.md#pudl.transform.classes.AbstractTableTransformer)
+Bases: [`pudl.transform.classes.AbstractTableTransformer`](../classes/index.html.md#pudl.transform.classes.AbstractTableTransformer)[[`TableIdFerc1`](#pudl.transform.ferc1.TableIdFerc1), [`Ferc1TableTransformParams`](#pudl.transform.ferc1.Ferc1TableTransformParams)]
 
 An abstract class defining methods common to many FERC Form 1 tables.
 
@@ -1116,30 +1137,14 @@ is always going to be table-specific.
 * Methods that only apply to XBRL data should end with \_xbrl
 * Methods that only apply to DBF data should end with \_dbf
 
-#### table_id *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1)*
-
-Name of the PUDL database table that this table transformer produces.
-
-Must be defined in the database schema / metadata. This ID is used to instantiate
-the appropriate `TableTransformParams` object.
-
 #### parameter_model
 
 The `pydantic` model that is used to contain & instantiate parameters.
 
-In child classes this should be replaced with the data source-specific
-`TableTransformParams` class, if it has been defined.
+Child classes must set this to the data source-specific `TableTransformParams`
+class that they are generic over.
 
-#### params *: [Ferc1AbstractTableTransformer.parameter_model](#pudl.transform.ferc1.Ferc1AbstractTableTransformer.parameter_model)*
-
-The parameters that will be used to control the transformation functions.
-
-This attribute is of type `parameter_model` which is defined above. This type
-varies across datasets and is used to construct and validate the parameters based,
-so it needs to be set separately in child classes. See
-[`pudl.transform.ferc1.Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer) for an example.
-
-#### has_unique_record_ids *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= True*
+#### has_unique_record_ids *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= True*
 
 True if each record in the transformed table corresponds to one input record.
 
@@ -1153,16 +1158,18 @@ the transformed data.
 
 Dataframe combining XBRL metadata for both instant and duration table columns.
 
-#### xbrl_calculations *: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### xbrl_calculations *: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Dataframe of calculation components.
 
 If `None`, the calculations have not been instantiated. If the table has been
 instantiated but is an empty table, then there are no calculations for that table.
 
-#### pudl_paths *= None*
+#### pudl_paths *: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### transform_start(raw_dbf_dfs: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)], raw_xbrl_dfs: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+Object providing access to PUDL input/output directory paths.
+
+#### transform_start(raw_dbf_dfs: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)], raw_xbrl_dfs: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Process the raw data until the XBRL and DBF inputs have been unified.
 
@@ -1184,11 +1191,11 @@ Standardized final cleanup after the transformations are done.
 Checks calculations. Enforces dataframe schema. Checks for empty dataframes and
 null columns.
 
-#### select_dbf_rows_by_category(processed_dbf: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), processed_xbrl: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), params: [SelectDbfRowsByCategory](#pudl.transform.ferc1.SelectDbfRowsByCategory) | [None](https://docs.python.org/3/library/constants.html#None) = None) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### select_dbf_rows_by_category(processed_dbf: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), processed_xbrl: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), params: [SelectDbfRowsByCategory](#pudl.transform.ferc1.SelectDbfRowsByCategory) | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Wrapper method for [`select_dbf_rows_by_category()`](#pudl.transform.ferc1.select_dbf_rows_by_category).
 
-#### convert_xbrl_metadata_json_to_df(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### convert_xbrl_metadata_json_to_df(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Normalize the XBRL JSON metadata, turning it into a dataframe.
 
@@ -1218,7 +1225,7 @@ Default is to do nothing besides check for duplicate values because almost all
 tables have no deduping. Deduplication needs to be applied before the
 [`apply_xbrl_calculation_fixes()`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer.apply_xbrl_calculation_fixes) inside of [`process_xbrl_metadata()`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer.process_xbrl_metadata).
 
-#### raw_xbrl_factoid_to_pudl_name(col_name_xbrl: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [str](https://docs.python.org/3/library/stdtypes.html#str)
+#### raw_xbrl_factoid_to_pudl_name(col_name_xbrl: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 Rename a column name from original XBRL name to the transformed PUDL name.
 
@@ -1313,11 +1320,11 @@ This method also adds fixes to the calculations via
   **xbrl_metadata_converted** – Dataframe of relatively unprocessed metadata.
   Result of [`convert_xbrl_metadata_json_to_df()`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer.convert_xbrl_metadata_json_to_df).
 
-#### add_columns_with_uniform_values(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), params: [AddColumnsWithUniformValues](#pudl.transform.ferc1.AddColumnsWithUniformValues) | [None](https://docs.python.org/3/library/constants.html#None) = None) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### add_columns_with_uniform_values(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), params: [AddColumnsWithUniformValues](#pudl.transform.ferc1.AddColumnsWithUniformValues) | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Add a column with a uniform value.
 
-#### merge_xbrl_metadata(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), params: [MergeXbrlMetadata](#pudl.transform.ferc1.MergeXbrlMetadata) | [None](https://docs.python.org/3/library/constants.html#None) = None) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### merge_xbrl_metadata(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), params: [MergeXbrlMetadata](#pudl.transform.ferc1.MergeXbrlMetadata) | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Combine XBRL-derived metadata with the data it pertains to.
 
@@ -1325,24 +1332,24 @@ While the metadata we’re using to annotate the data comes from the more recent
 XBRL data, it applies generally to all the historical DBF data as well! This
 method reads the normalized metadata out of an attribute.
 
-#### align_row_numbers_dbf(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), params: [AlignRowNumbersDbf](#pudl.transform.ferc1.AlignRowNumbersDbf) | [None](https://docs.python.org/3/library/constants.html#None) = None) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### align_row_numbers_dbf(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), params: [AlignRowNumbersDbf](#pudl.transform.ferc1.AlignRowNumbersDbf) | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Align historical FERC1 DBF row numbers with XBRL account IDs.
 
 Additional Parameterization TBD with additional experience. See:
 [https://github.com/catalyst-cooperative/pudl/issues/2012](https://github.com/catalyst-cooperative/pudl/issues/2012)
 
-#### drop_duplicate_rows_dbf(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), params: [DropDuplicateRowsDbf](#pudl.transform.ferc1.DropDuplicateRowsDbf) | [None](https://docs.python.org/3/library/constants.html#None) = None) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### drop_duplicate_rows_dbf(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), params: [DropDuplicateRowsDbf](#pudl.transform.ferc1.DropDuplicateRowsDbf) | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Drop the DBF rows where the PKs and data columns are duplicated.
 
 Wrapper function for [`drop_duplicate_rows_dbf()`](#pudl.transform.ferc1.drop_duplicate_rows_dbf).
 
-#### preprocess_dbf(raw_dbf_dfs: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### preprocess_dbf(raw_dbf_dfs: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Pre-process DBF inputs into one dataframe. Concats by default.
 
-#### preprocess_xbrl(raw_xbrl_dfs: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### preprocess_xbrl(raw_xbrl_dfs: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)]) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)]
 
 Pre-process XBRL inputs into one dataframe. Grab freshest data and concat by default.
 
@@ -1354,15 +1361,15 @@ DBF-specific transformations that take place before concatenation.
 
 XBRL-specific transformations that take place before concatenation.
 
-#### rename_columns(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), rename_stage: Literal['dbf', 'xbrl', 'xbrl_instant', 'xbrl_duration'] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.RenameColumns](../classes/index.md#pudl.transform.classes.RenameColumns) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+#### rename_columns(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), params: [pudl.transform.classes.RenameColumns](../classes/index.html.md#pudl.transform.classes.RenameColumns) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, , rename_stage: Literal['dbf', 'xbrl', 'instant_xbrl', 'duration_xbrl'] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, \*\*kwargs) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Grab the params based on the rename stage and run default rename_columns.
 
 * **Parameters:**
   * **df** – Table to be renamed.
+  * **params** – Rename column parameters.
   * **rename_stage** – Name of stage in the transform process. Used to get specific
     stage’s parameters if None have been passed.
-  * **params** – Rename column parameters.
 
 #### select_annual_rows_dbf(df)
 
@@ -1371,15 +1378,15 @@ Select only annually reported DBF Rows.
 There are some DBF tables that include a mix of reporting frequencies. For now,
 the default for PUDL tables is to have only the annual records.
 
-#### assign_quarterly_data_to_yearly_dbf(df, params: [AssignQuarterlyDataToYearlyDbf](#pudl.transform.ferc1.AssignQuarterlyDataToYearlyDbf) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+#### assign_quarterly_data_to_yearly_dbf(df, params: [AssignQuarterlyDataToYearlyDbf](#pudl.transform.ferc1.AssignQuarterlyDataToYearlyDbf) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Transfer quarterly filed data to annual columns.
 
-#### unstack_balances_to_report_year_instant_xbrl(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), params: [UnstackBalancesToReportYearInstantXbrl](#pudl.transform.ferc1.UnstackBalancesToReportYearInstantXbrl) | [None](https://docs.python.org/3/library/constants.html#None) = None) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### unstack_balances_to_report_year_instant_xbrl(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), params: [UnstackBalancesToReportYearInstantXbrl](#pudl.transform.ferc1.UnstackBalancesToReportYearInstantXbrl) | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Turn start year end year rows into columns for each value type.
 
-#### wide_to_tidy(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), source_ferc1: [SourceFerc1](#pudl.transform.ferc1.SourceFerc1), params: [WideToTidy](#pudl.transform.ferc1.WideToTidy) | [None](https://docs.python.org/3/library/constants.html#None) = None) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### wide_to_tidy(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), source_ferc1: [SourceFerc1](#pudl.transform.ferc1.SourceFerc1), params: [WideToTidy](#pudl.transform.ferc1.WideToTidy) | [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[WideToTidy](#pudl.transform.ferc1.WideToTidy)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Reshape wide tables with FERC account columns to tidy format.
 
@@ -1397,7 +1404,7 @@ hydraulic production plant -> all  production plant -> all electric utility
 plant) though the categorical columns required for that aggregation are added
 later.
 
-#### combine_axis_columns_xbrl(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), params: [CombineAxisColumnsXbrl](#pudl.transform.ferc1.CombineAxisColumnsXbrl) | [None](https://docs.python.org/3/library/constants.html#None) = None) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### combine_axis_columns_xbrl(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), params: [CombineAxisColumnsXbrl](#pudl.transform.ferc1.CombineAxisColumnsXbrl) | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Combine axis columns from squished XBRL tables into one column with no NA.
 
@@ -1450,11 +1457,11 @@ reshaping and concatenating these tables together.
 
 Drop DBF footnote reference columns, which all end with \_f.
 
-#### source_table_primary_key(source_ferc1: [SourceFerc1](#pudl.transform.ferc1.SourceFerc1)) → [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+#### source_table_primary_key(source_ferc1: [SourceFerc1](#pudl.transform.ferc1.SourceFerc1)) → [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 Look up the pre-renaming source table primary key columns.
 
-#### renamed_table_primary_key(source_ferc1: [SourceFerc1](#pudl.transform.ferc1.SourceFerc1)) → [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+#### renamed_table_primary_key(source_ferc1: [SourceFerc1](#pudl.transform.ferc1.SourceFerc1)) → [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 Look up the post-renaming primary key columns.
 
@@ -1481,10 +1488,10 @@ report_year, utility_id_ferc1_xbrl, and the primary key columns of the XBRL tabl
   * **df** – table to assign `record_id` to
   * **source_ferc1** – data source of raw ferc1 database.
 * **Raises:**
-  * [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – If any of the primary key columns are missing from the DataFrame
+  * [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If any of the primary key columns are missing from the DataFrame
     being processed.
-  * [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – If there are any null values in the primary key columns.
-  * [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – If the resulting `record_id` column is non-unique.
+  * [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If there are any null values in the primary key columns.
+  * [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If the resulting `record_id` column is non-unique.
 
 #### assign_utility_id_ferc1(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), source_ferc1: [SourceFerc1](#pudl.transform.ferc1.SourceFerc1)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
@@ -1502,15 +1509,15 @@ these PUDL-assigned ID’s can be accessed in the database tables
   an augemented version of the input `df` with a new column that replaces
   the natively reported utility ID with the PUDL-assigned utility ID.
 
-#### reconcile_table_calculations(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), params: [ReconcileTableCalculations](#pudl.transform.ferc1.ReconcileTableCalculations) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+#### reconcile_table_calculations(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), params: [ReconcileTableCalculations](#pudl.transform.ferc1.ReconcileTableCalculations) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Check how well a table’s calculated values match reported values.
 
-### *class* pudl.transform.ferc1.IdentificationCertificationTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.IdentificationCertificationTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-Transformer class for the [core_ferc1_\_yearly_identification_certification](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-identification-certification) table.
+Transformer class for the [core_ferc1_\_yearly_identification_certification](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-identification-certification) table.
 
 #### table_id *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1)*
 
@@ -1519,11 +1526,11 @@ Name of the PUDL database table that this table transformer produces.
 Must be defined in the database schema / metadata. This ID is used to instantiate
 the appropriate `TableTransformParams` object.
 
-#### preprocess_xbrl(raw_xbrl_dfs: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### preprocess_xbrl(raw_xbrl_dfs: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)]) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)]
 
 Pre-process XBRL inputs into one dataframe. Grab freshest data and concat by default.
 
-#### source_table_primary_key(source_ferc1: [SourceFerc1](#pudl.transform.ferc1.SourceFerc1)) → [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+#### source_table_primary_key(source_ferc1: [SourceFerc1](#pudl.transform.ferc1.SourceFerc1)) → [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 Look up the pre-renaming source table primary key columns.
 
@@ -1541,14 +1548,14 @@ Standard transform_main plus address normalization and string cleaning.
 Transformations include phone number normalization, address parsing using
 usaddress, null normalization, and converting names and titles to title case.
 
-### *class* pudl.transform.ferc1.SteamPlantsFuelTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.SteamPlantsFuelTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-A table transformer specific to the [core_ferc1_\_yearly_steam_plants_fuel_sched402](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-steam-plants-fuel-sched402) table.
+A table transformer specific to the [core_ferc1_\_yearly_steam_plants_fuel_sched402](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-steam-plants-fuel-sched402) table.
 
-The [core_ferc1_\_yearly_steam_plants_fuel_sched402](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-steam-plants-fuel-sched402) table reports data about fuel consumed by large thermal power
-plants in the [core_ferc1_\_yearly_steam_plants_sched402](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-steam-plants-sched402) table. Each record in the steam table is
+The [core_ferc1_\_yearly_steam_plants_fuel_sched402](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-steam-plants-fuel-sched402) table reports data about fuel consumed by large thermal power
+plants in the [core_ferc1_\_yearly_steam_plants_sched402](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-steam-plants-sched402) table. Each record in the steam table is
 typically associated with several records in the fuel table, with each fuel record
 reporting data for a particular type of fuel consumed by that plant over the course
 of a year. The fuel table presents several challenges.
@@ -1626,7 +1633,7 @@ extensively modified in the cleaning process.
 
 #### process_xbrl(raw_xbrl_instant: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), raw_xbrl_duration: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
-Special pre-concat treatment of the [core_ferc1_\_yearly_steam_plants_fuel_sched402](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-steam-plants-fuel-sched402) table.
+Special pre-concat treatment of the [core_ferc1_\_yearly_steam_plants_fuel_sched402](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-steam-plants-fuel-sched402) table.
 
 We have to do most of the transformation before the DBF and XBRL data have been
 concatenated because the fuel type column is part of the primary key and it is
@@ -1696,7 +1703,7 @@ are null AND there’s a non-null value in the `fuel_mmbtu_per_mwh` column, as
 it typically indicates a “total” row for a plant. We also require a null value
 for the fuel_units and an “other” value for the fuel type.
 
-#### drop_invalid_rows(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), params: [pudl.transform.classes.InvalidRows](../classes/index.md#pudl.transform.classes.InvalidRows) | [None](https://docs.python.org/3/library/constants.html#None) = None) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### drop_invalid_rows(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), params: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[pudl.transform.classes.InvalidRows](../classes/index.html.md#pudl.transform.classes.InvalidRows)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Drop invalid rows from the fuel table.
 
@@ -1704,11 +1711,11 @@ This method both drops rows in which all required data columns are null (using
 the inherited parameterized method) and then also drops those rows we believe
 represent plant totals. See [`SteamPlantsFuelTableTransformer.drop_total_rows()`](#pudl.transform.ferc1.SteamPlantsFuelTableTransformer.drop_total_rows).
 
-### *class* pudl.transform.ferc1.SteamPlantsTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.SteamPlantsTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-Transformer class for the [core_ferc1_\_yearly_steam_plants_sched402](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-steam-plants-sched402) table.
+Transformer class for the [core_ferc1_\_yearly_steam_plants_sched402](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-steam-plants-sched402) table.
 
 #### table_id *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1)*
 
@@ -1717,11 +1724,11 @@ Name of the PUDL database table that this table transformer produces.
 Must be defined in the database schema / metadata. This ID is used to instantiate
 the appropriate `TableTransformParams` object.
 
-### *class* pudl.transform.ferc1.HydroelectricPlantsTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.HydroelectricPlantsTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-A table transformer specific to the [core_ferc1_\_yearly_hydroelectric_plants_sched406](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-hydroelectric-plants-sched406) table.
+A table transformer specific to the [core_ferc1_\_yearly_hydroelectric_plants_sched406](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-hydroelectric-plants-sched406) table.
 
 #### table_id *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1)*
 
@@ -1743,11 +1750,11 @@ There are two records in 2019 with a `utility_id_ferc1` of 200 and a
 eachother, except one have nulls in the capex columns. Surgically remove the
 record with the nulls.
 
-### *class* pudl.transform.ferc1.PumpedStoragePlantsTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.PumpedStoragePlantsTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-Transformer class for [core_ferc1_\_yearly_pumped_storage_plants_sched408](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-pumped-storage-plants-sched408) table.
+Transformer class for [core_ferc1_\_yearly_pumped_storage_plants_sched408](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-pumped-storage-plants-sched408) table.
 
 #### table_id *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1)*
 
@@ -1756,11 +1763,11 @@ Name of the PUDL database table that this table transformer produces.
 Must be defined in the database schema / metadata. This ID is used to instantiate
 the appropriate `TableTransformParams` object.
 
-### *class* pudl.transform.ferc1.PurchasedPowerAndExchangesTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.PurchasedPowerAndExchangesTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-Transformer class for [core_ferc1_\_yearly_purchased_power_and_exchanges_sched326](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-purchased-power-and-exchanges-sched326).
+Transformer class for [core_ferc1_\_yearly_purchased_power_and_exchanges_sched326](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-purchased-power-and-exchanges-sched326).
 
 This table has data about inter-utility power purchases into the PUDL DB. This
 includes how much electricity was purchased, how much it cost, and who it was
@@ -1776,11 +1783,11 @@ Name of the PUDL database table that this table transformer produces.
 Must be defined in the database schema / metadata. This ID is used to instantiate
 the appropriate `TableTransformParams` object.
 
-### *class* pudl.transform.ferc1.PlantInServiceTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.PlantInServiceTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-A transformer for the [core_ferc1_\_yearly_plant_in_service_sched204](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-plant-in-service-sched204) table.
+A transformer for the [core_ferc1_\_yearly_plant_in_service_sched204](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-plant-in-service-sched204) table.
 
 #### table_id *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1)*
 
@@ -1789,7 +1796,7 @@ Name of the PUDL database table that this table transformer produces.
 Must be defined in the database schema / metadata. This ID is used to instantiate
 the appropriate `TableTransformParams` object.
 
-#### has_unique_record_ids *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### has_unique_record_ids *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 True if each record in the transformed table corresponds to one input record.
 
@@ -1863,11 +1870,11 @@ Annotates and alters data based on information from the XBRL taxonomy metadata.
 Also assigns utility type, plant status & function for use in table explosions.
 Make all electric_plant_sold balances positive.
 
-### *class* pudl.transform.ferc1.SmallPlantsTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.SmallPlantsTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-A table transformer specific to the [core_ferc1_\_yearly_small_plants_sched410](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-small-plants-sched410) table.
+A table transformer specific to the [core_ferc1_\_yearly_small_plants_sched410](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-small-plants-sched410) table.
 
 #### table_id *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1)*
 
@@ -1886,6 +1893,14 @@ Params:
 * **Returns:**
   A single transformed table concatenating multiple years of cleaned data
   derived from the raw DBF and/or XBRL inputs.
+
+#### process_xbrl(raw_xbrl_instant: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), raw_xbrl_duration: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+
+Process the XBRL data, then restore the order of the rows in each filing.
+
+The header, note and total rows, and the multi-row plant records, of this table
+are identified by their position in the filing. See
+[`sort_xbrl_rows_by_order_number()`](#pudl.transform.ferc1.sort_xbrl_rows_by_order_number).
 
 #### remove_messy_plant_name_duplicates(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
@@ -1951,7 +1966,7 @@ Params:
   `possible_header_or_note` that flags rows that might contain useful header
   or note information.
 
-#### \_find_note_clumps(group: pandas.core.groupby.DataFrameGroupBy) → [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[pandas.core.groupby.DataFrameGroupBy, [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)]
+#### \_find_note_clumps(group: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[pandas.core.groupby.DataFrameGroupBy, [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)]
 
 Find groups of rows likely to be notes.
 
@@ -2037,7 +2052,7 @@ Params:
   The same input DataFrame but with likely headers rows containing the string
   `header` in the `row_type` column.
 
-#### \_label_note_rows_group(util_year_group: pandas.core.groupby.DataFrameGroupBy) → pandas.core.groupby.DataFrameGroupBy
+#### \_label_note_rows_group(util_year_group: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Label note rows by adding `note` to `row_type` column.
 
@@ -2062,7 +2077,7 @@ and therefore be categorized as a note clump. I haven’t built a work around, b
 hopefully there aren’t very many of these.
 
 Params:
-: util_year_group: A groupby object that contains a single year and utility.
+: util_year_group: A DataFrame containing a single year and utility.
 
 * **Returns:**
   The same input but with likely note rows containing the string `note` in
@@ -2186,9 +2201,9 @@ We trust the values originally reported in the `fuel_type` and `plant_type`
 columns more than the extracted and forward filled header values, so we only
 want to replace `fuel_type` and `plant_type` values that are labeled as
 `pd.NA` or `other`. The values reported to those columns are extremely messy
-and must be cleaned via [`pudl.transform.classes.categorize_strings()`](../classes/index.md#pudl.transform.classes.categorize_strings) in
+and must be cleaned via [`pudl.transform.classes.categorize_strings()`](../classes/index.html.md#pudl.transform.classes.categorize_strings) in
 order for us to know which are truly `pd.NA` or `other`. Because we also
-use [`pudl.transform.classes.categorize_strings()`](../classes/index.md#pudl.transform.classes.categorize_strings) to map the headers to fuel
+use [`pudl.transform.classes.categorize_strings()`](../classes/index.html.md#pudl.transform.classes.categorize_strings) to map the headers to fuel
 and plant types, it makes sense to clean all four columns at once and then
 combine them.
 
@@ -2348,11 +2363,11 @@ Params:
 * **Returns:**
   The same input DataFrame but with some spot fixes corrected.
 
-### *class* pudl.transform.ferc1.TransmissionLinesTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.TransmissionLinesTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-A table transformer for the [core_ferc1_\_yearly_transmission_lines_sched422](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-transmission-lines-sched422) table.
+A table transformer for the [core_ferc1_\_yearly_transmission_lines_sched422](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-transmission-lines-sched422) table.
 
 #### table_id *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1)*
 
@@ -2361,7 +2376,7 @@ Name of the PUDL database table that this table transformer produces.
 Must be defined in the database schema / metadata. This ID is used to instantiate
 the appropriate `TableTransformParams` object.
 
-#### has_unique_record_ids *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### has_unique_record_ids *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 True if each record in the transformed table corresponds to one input record.
 
@@ -2375,11 +2390,11 @@ the transformed data.
 
 Do some string-to-numeric ninja moves.
 
-### *class* pudl.transform.ferc1.EnergySourcesTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.EnergySourcesTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-Transformer class for [core_ferc1_\_yearly_energy_sources_sched401](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-energy-sources-sched401) table.
+Transformer class for [core_ferc1_\_yearly_energy_sources_sched401](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-energy-sources-sched401) table.
 
 The raw DBF and XBRL table will be split up into two tables. This transformer
 generates the sources of electricity for utilities, dropping the information about
@@ -2394,7 +2409,7 @@ Name of the PUDL database table that this table transformer produces.
 Must be defined in the database schema / metadata. This ID is used to instantiate
 the appropriate `TableTransformParams` object.
 
-#### has_unique_record_ids *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### has_unique_record_ids *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 True if each record in the transformed table corresponds to one input record.
 
@@ -2404,18 +2419,18 @@ output records, and so we should not expect record IDs to be unique. In those ca
 they serve only a forensic purpose, telling us where to find the original source of
 the transformed data.
 
-#### convert_xbrl_metadata_json_to_df(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### convert_xbrl_metadata_json_to_df(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Perform default xbrl metadata processing plus adding 1 new xbrl_factoid.
 
 Note: we should probably parameterize this and add it into the standard
 `process_xbrl_metadata()`.
 
-### *class* pudl.transform.ferc1.EnergyDispositionsTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.EnergyDispositionsTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-Transformer class for [core_ferc1_\_yearly_energy_dispositions_sched401](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-energy-dispositions-sched401) table.
+Transformer class for [core_ferc1_\_yearly_energy_dispositions_sched401](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-energy-dispositions-sched401) table.
 
 #### table_id *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1)*
 
@@ -2424,7 +2439,7 @@ Name of the PUDL database table that this table transformer produces.
 Must be defined in the database schema / metadata. This ID is used to instantiate
 the appropriate `TableTransformParams` object.
 
-#### has_unique_record_ids *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### has_unique_record_ids *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 True if each record in the transformed table corresponds to one input record.
 
@@ -2434,11 +2449,11 @@ output records, and so we should not expect record IDs to be unique. In those ca
 they serve only a forensic purpose, telling us where to find the original source of
 the transformed data.
 
-### *class* pudl.transform.ferc1.UtilityPlantSummaryTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.UtilityPlantSummaryTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-Transformer class for [core_ferc1_\_yearly_utility_plant_summary_sched200](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-utility-plant-summary-sched200) table.
+Transformer class for [core_ferc1_\_yearly_utility_plant_summary_sched200](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-utility-plant-summary-sched200) table.
 
 #### table_id *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1)*
 
@@ -2447,7 +2462,7 @@ Name of the PUDL database table that this table transformer produces.
 Must be defined in the database schema / metadata. This ID is used to instantiate
 the appropriate `TableTransformParams` object.
 
-#### has_unique_record_ids *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### has_unique_record_ids *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 True if each record in the transformed table corresponds to one input record.
 
@@ -2461,7 +2476,7 @@ the transformed data.
 
 Remove the end-of-previous-year instant data.
 
-#### convert_xbrl_metadata_json_to_df(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### convert_xbrl_metadata_json_to_df(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Do the default metadata processing plus add a new factoid.
 
@@ -2474,15 +2489,15 @@ Default transforming, plus spot fixing and building aggregate xbrl_factoid.
 
 #### aggregated_xbrl_factoids(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
-Aggregate xbrl_factoids records for linking to [core_ferc1_\_yearly_plant_in_service_sched204](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-plant-in-service-sched204).
+Aggregate xbrl_factoids records for linking to [core_ferc1_\_yearly_plant_in_service_sched204](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-plant-in-service-sched204).
 
 This table has two `xbrl_factoid` which can be linked via calculations to one
-`xbrl_factoid` in the [core_ferc1_\_yearly_plant_in_service_sched204](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-plant-in-service-sched204).
+`xbrl_factoid` in the [core_ferc1_\_yearly_plant_in_service_sched204](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-plant-in-service-sched204).
 Doing this 2:1 linkage would be fine in theory. But the
-[core_ferc1_\_yearly_plant_in_service_sched204](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-plant-in-service-sched204) is in most senses
+[core_ferc1_\_yearly_plant_in_service_sched204](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-plant-in-service-sched204) is in most senses
 the table with the more details and of our desire to build tree-link
 relationships between factoids, we need to build a new factoid to link in a 1:1
-manner between this table and the [core_ferc1_\_yearly_plant_in_service_sched204](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-plant-in-service-sched204).
+manner between this table and the [core_ferc1_\_yearly_plant_in_service_sched204](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-plant-in-service-sched204).
 
 We’ll also add this factoid into the metadata via `process_xbrl_metadata()`
 and add the linking calculation via `apply_xbrl_calculation_fixes()`.
@@ -2491,11 +2506,11 @@ and add the linking calculation via `apply_xbrl_calculation_fixes()`.
 
 Spot fix depreciation_utility_plant_in_service records with bad signs.
 
-### *class* pudl.transform.ferc1.BalanceSheetLiabilitiesTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.BalanceSheetLiabilitiesTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-Transformer class for [core_ferc1_\_yearly_balance_sheet_liabilities_sched110](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-balance-sheet-liabilities-sched110) table.
+Transformer class for [core_ferc1_\_yearly_balance_sheet_liabilities_sched110](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-balance-sheet-liabilities-sched110) table.
 
 #### table_id *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1)*
 
@@ -2504,7 +2519,7 @@ Name of the PUDL database table that this table transformer produces.
 Must be defined in the database schema / metadata. This ID is used to instantiate
 the appropriate `TableTransformParams` object.
 
-#### has_unique_record_ids *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### has_unique_record_ids *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 True if each record in the transformed table corresponds to one input record.
 
@@ -2526,7 +2541,7 @@ data, the metadata, and the calculation specifications.  Here we duplicate the
 data and associated it with newly defined facts, which we will also add to
 the metadata and calculations.
 
-#### convert_xbrl_metadata_json_to_df(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### convert_xbrl_metadata_json_to_df(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Perform default xbrl metadata processing plus adding 2 new xbrl_factoids.
 
@@ -2537,11 +2552,11 @@ calculations and need to be distinguishable from each other.
 Note: we should probably parameterize this and add it into the standard
 `process_xbrl_metadata()`.
 
-### *class* pudl.transform.ferc1.BalanceSheetAssetsTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.BalanceSheetAssetsTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-Transformer class for [core_ferc1_\_yearly_balance_sheet_assets_sched110](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-balance-sheet-assets-sched110) table.
+Transformer class for [core_ferc1_\_yearly_balance_sheet_assets_sched110](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-balance-sheet-assets-sched110) table.
 
 #### table_id *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1)*
 
@@ -2550,7 +2565,7 @@ Name of the PUDL database table that this table transformer produces.
 Must be defined in the database schema / metadata. This ID is used to instantiate
 the appropriate `TableTransformParams` object.
 
-#### has_unique_record_ids *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### has_unique_record_ids *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 True if each record in the transformed table corresponds to one input record.
 
@@ -2572,7 +2587,7 @@ data, the metadata, and the calculation specifications.  Here we duplicate the
 data and associated it with newly defined facts, which we will also add to
 the metadata and calculations.
 
-#### convert_xbrl_metadata_json_to_df(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### convert_xbrl_metadata_json_to_df(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Default xbrl metadata processing plus some error correction.
 
@@ -2583,11 +2598,11 @@ calculations and need to be distinguishable from each other.
 Note: we should probably parameterize this and add it into the standard
 `process_xbrl_metadata()`.
 
-### *class* pudl.transform.ferc1.IncomeStatementsTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.IncomeStatementsTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-Transformer class for the [core_ferc1_\_yearly_income_statements_sched114](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-income-statements-sched114) table.
+Transformer class for the [core_ferc1_\_yearly_income_statements_sched114](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-income-statements-sched114) table.
 
 #### table_id *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1)*
 
@@ -2596,7 +2611,7 @@ Name of the PUDL database table that this table transformer produces.
 Must be defined in the database schema / metadata. This ID is used to instantiate
 the appropriate `TableTransformParams` object.
 
-#### has_unique_record_ids *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### has_unique_record_ids *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 True if each record in the transformed table corresponds to one input record.
 
@@ -2606,7 +2621,7 @@ output records, and so we should not expect record IDs to be unique. In those ca
 they serve only a forensic purpose, telling us where to find the original source of
 the transformed data.
 
-#### convert_xbrl_metadata_json_to_df(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### convert_xbrl_metadata_json_to_df(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Perform default xbrl metadata processing plus adding a new xbrl_factoid.
 
@@ -2640,11 +2655,11 @@ form, it ends up introducing a bunch of duplicated records, so we need to drop
 one of them. Since the value is used in the calculations that are part of the
 second page, we’ll drop it from the first page.
 
-### *class* pudl.transform.ferc1.RetainedEarningsTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.RetainedEarningsTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-Transformer class for [core_ferc1_\_yearly_retained_earnings_sched118](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-retained-earnings-sched118) table.
+Transformer class for [core_ferc1_\_yearly_retained_earnings_sched118](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-retained-earnings-sched118) table.
 
 #### table_id *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1)*
 
@@ -2653,7 +2668,7 @@ Name of the PUDL database table that this table transformer produces.
 Must be defined in the database schema / metadata. This ID is used to instantiate
 the appropriate `TableTransformParams` object.
 
-#### has_unique_record_ids *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### has_unique_record_ids *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 True if each record in the transformed table corresponds to one input record.
 
@@ -2663,11 +2678,11 @@ output records, and so we should not expect record IDs to be unique. In those ca
 they serve only a forensic purpose, telling us where to find the original source of
 the transformed data.
 
-#### current_year_types *: [set](https://docs.python.org/3/library/stdtypes.html#set)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### current_year_types *: [set](https://docs.python.org/3/builtins/stdtypes.html#set)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
-#### previous_year_types *: [set](https://docs.python.org/3/library/stdtypes.html#set)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### previous_year_types *: [set](https://docs.python.org/3/builtins/stdtypes.html#set)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
-#### convert_xbrl_metadata_json_to_df(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### convert_xbrl_metadata_json_to_df(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Transform the metadata to reflect the transformed data.
 
@@ -2735,7 +2750,7 @@ two years of data, and keep both records for each of these two earnings
 types for each utility.
 
 * **Raises:**
-  [**AssertionError**](https://docs.python.org/3/library/exceptions.html#AssertionError) – There are a very small number of instances in which the
+  [**AssertionError**](https://docs.python.org/3/builtins/exceptions.html#AssertionError) – There are a very small number of instances in which the
   ending balance from the previous year does not match the starting
   balance from the current year. The % of these non-matching instances
   should be less than 2% of the records with these date duplicative
@@ -2763,16 +2778,16 @@ calculations and ferc account #’s), for every single [`wide_to_tidy()`](#pudl.
 column.
 
 Note: This is **almost** the same as the method for
-[core_ferc1_\_yearly_operating_revenues_sched300](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-operating-revenues-sched300). If we wanted to lean into this
+[core_ferc1_\_yearly_operating_revenues_sched300](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-operating-revenues-sched300). If we wanted to lean into this
 version of deduplication more generally this might be a fine way start to an
 abstraction, but ideally we wouldn’t need to dedupe this at all and instead
 enable metadata for every value column from [`wide_to_tidy()`](#pudl.transform.ferc1.wide_to_tidy).
 
-### *class* pudl.transform.ferc1.DepreciationSummaryTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.DepreciationSummaryTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-Transformer class for [core_ferc1_\_yearly_depreciation_summary_sched336](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-depreciation-summary-sched336) table.
+Transformer class for [core_ferc1_\_yearly_depreciation_summary_sched336](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-depreciation-summary-sched336) table.
 
 #### table_id *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1)*
 
@@ -2781,7 +2796,7 @@ Name of the PUDL database table that this table transformer produces.
 Must be defined in the database schema / metadata. This ID is used to instantiate
 the appropriate `TableTransformParams` object.
 
-#### has_unique_record_ids *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### has_unique_record_ids *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 True if each record in the transformed table corresponds to one input record.
 
@@ -2798,7 +2813,7 @@ Transform the metadata to reflect the transformed data.
 Beyond the standard [`Ferc1AbstractTableTransformer.process_xbrl_metadata()`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer.process_xbrl_metadata)
 processing, add FERC account values for a few known values.
 
-### pudl.transform.ferc1.convert_pnynmndtnhnmns_to_years(dep_factors: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), life_col: [str](https://docs.python.org/3/library/stdtypes.html#str))
+### pudl.transform.ferc1.convert_pnynmndtnhnmns_to_years(dep_factors: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), life_col: [str](https://docs.python.org/3/builtins/stdtypes.html#str))
 
 Convert the XBRL-based PnYnMnDTnHnMnS time period into years.
 
@@ -2809,11 +2824,11 @@ fact of four years, seven months, and 12 days.
 As a format, its a fine standard despite not being a widely used format for
 duration of time. not super standard but is acceptable. but the DBF data is all reported - seemingly - in years.
 
-### *class* pudl.transform.ferc1.DepreciationFactorsTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.DepreciationFactorsTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-Transformer class for [core_ferc1_\_yearly_depreciation_factors_sched336](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-depreciation-factors-sched336) table.
+Transformer class for [core_ferc1_\_yearly_depreciation_factors_sched336](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-depreciation-factors-sched336) table.
 
 #### table_id *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1)*
 
@@ -2822,7 +2837,7 @@ Name of the PUDL database table that this table transformer produces.
 Must be defined in the database schema / metadata. This ID is used to instantiate
 the appropriate `TableTransformParams` object.
 
-#### has_unique_record_ids *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### has_unique_record_ids *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 True if each record in the transformed table corresponds to one input record.
 
@@ -2836,11 +2851,11 @@ the transformed data.
 
 Convert $1000s to $s & standardize life cols after standard transform_main.
 
-### *class* pudl.transform.ferc1.DepreciationChangesTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.DepreciationChangesTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-Transformer class for [core_ferc1_\_yearly_depreciation_changes_sched219](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-depreciation-changes-sched219) table.
+Transformer class for [core_ferc1_\_yearly_depreciation_changes_sched219](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-depreciation-changes-sched219) table.
 
 #### table_id *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1)*
 
@@ -2849,7 +2864,7 @@ Name of the PUDL database table that this table transformer produces.
 Must be defined in the database schema / metadata. This ID is used to instantiate
 the appropriate `TableTransformParams` object.
 
-#### has_unique_record_ids *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### has_unique_record_ids *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 True if each record in the transformed table corresponds to one input record.
 
@@ -2892,11 +2907,11 @@ starting / ending balances have been usntacked, but before the instant &
 duration tables are merged. This method just reversed the order in which these
 operations happen, compared to the inherited method.
 
-### *class* pudl.transform.ferc1.DepreciationByFunctionTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.DepreciationByFunctionTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-Transformer for [core_ferc1_\_yearly_depreciation_by_function_sched219](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-depreciation-by-function-sched219) table.
+Transformer for [core_ferc1_\_yearly_depreciation_by_function_sched219](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-depreciation-by-function-sched219) table.
 
 #### table_id *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1)*
 
@@ -2905,7 +2920,7 @@ Name of the PUDL database table that this table transformer produces.
 Must be defined in the database schema / metadata. This ID is used to instantiate
 the appropriate `TableTransformParams` object.
 
-#### has_unique_record_ids *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### has_unique_record_ids *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 True if each record in the transformed table corresponds to one input record.
 
@@ -2915,7 +2930,7 @@ output records, and so we should not expect record IDs to be unique. In those ca
 they serve only a forensic purpose, telling us where to find the original source of
 the transformed data.
 
-#### convert_xbrl_metadata_json_to_df(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### convert_xbrl_metadata_json_to_df(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Create a metadata table with the one factoid we’ve assigned to this table.
 
@@ -2924,7 +2939,7 @@ Instead of adding facts to the metadata like a lot of the other table-specific
 with one singular `xbrl_factoid`. We assign that factoid to the table in
 [`transform_main()`](#pudl.transform.ferc1.DepreciationByFunctionTableTransformer.transform_main).
 
-#### raw_xbrl_factoid_to_pudl_name(col_name_xbrl: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [str](https://docs.python.org/3/library/stdtypes.html#str)
+#### raw_xbrl_factoid_to_pudl_name(col_name_xbrl: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 Return the one fact name for this table.
 
@@ -2980,13 +2995,13 @@ sub-dimension (e.g. `plant_status == "in_service"` and `plant_function ==
 "total"`) aren’t linked to double-total parent factoids. To ensure that there
 aren’t many instances of data where most or all of the data is reported in these
 mixed-total records, we add a validation step to ward against large-scale data
-loss in [`pudl.output.ferc1.Exploder`](../../output/ferc1/index.md#pudl.output.ferc1.Exploder).
+loss in [`pudl.output.ferc1.Exploder`](../../output/ferc1/index.html.md#pudl.output.ferc1.Exploder).
 
-### *class* pudl.transform.ferc1.OperatingExpensesTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.OperatingExpensesTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-Transformer class for [core_ferc1_\_yearly_operating_expenses_sched320](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-operating-expenses-sched320) table.
+Transformer class for [core_ferc1_\_yearly_operating_expenses_sched320](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-operating-expenses-sched320) table.
 
 #### table_id *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1)*
 
@@ -2995,7 +3010,7 @@ Name of the PUDL database table that this table transformer produces.
 Must be defined in the database schema / metadata. This ID is used to instantiate
 the appropriate `TableTransformParams` object.
 
-#### has_unique_record_ids *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### has_unique_record_ids *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 True if each record in the transformed table corresponds to one input record.
 
@@ -3013,7 +3028,7 @@ In 2002, utility_id_ferc1_dbf 96 reported two values for
 administrative_and_general_operation_expense. I found the correct value by
 looking at the prev_yr_amt value in 2003. This removes the incorrect row.
 
-#### convert_xbrl_metadata_json_to_df(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### convert_xbrl_metadata_json_to_df(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Default XBRL metadata processing and add a DBF-only xblr factoid.
 
@@ -3024,11 +3039,11 @@ Note: we should probably parameterize this and add it into the standard
 
 Process DBF but drop a bad row that is flagged by drop_duplicates.
 
-### *class* pudl.transform.ferc1.OperatingRevenuesTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.OperatingRevenuesTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-Transformer class for [core_ferc1_\_yearly_operating_revenues_sched300](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-operating-revenues-sched300) table.
+Transformer class for [core_ferc1_\_yearly_operating_revenues_sched300](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-operating-revenues-sched300) table.
 
 #### table_id *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1)*
 
@@ -3037,7 +3052,7 @@ Name of the PUDL database table that this table transformer produces.
 Must be defined in the database schema / metadata. This ID is used to instantiate
 the appropriate `TableTransformParams` object.
 
-#### has_unique_record_ids *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### has_unique_record_ids *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 True if each record in the transformed table corresponds to one input record.
 
@@ -3072,11 +3087,11 @@ Add duplicate removal after standard transform_main & assign utility type.
 
 Drop one duplicate records from 2011, utility_id_ferc1 295.
 
-### *class* pudl.transform.ferc1.CashFlowsTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.CashFlowsTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-Transform class for [core_ferc1_\_yearly_cash_flows_sched120](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-cash-flows-sched120) table.
+Transform class for [core_ferc1_\_yearly_cash_flows_sched120](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-cash-flows-sched120) table.
 
 #### table_id *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1)*
 
@@ -3085,7 +3100,7 @@ Name of the PUDL database table that this table transformer produces.
 Must be defined in the database schema / metadata. This ID is used to instantiate
 the appropriate `TableTransformParams` object.
 
-#### has_unique_record_ids *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### has_unique_record_ids *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 True if each record in the transformed table corresponds to one input record.
 
@@ -3122,20 +3137,21 @@ Validate of start balance + net = end balance.
 Add a quick check to ensure the vast majority of the ending balances are
 calculable from the net change + the starting balance = the ending balance.
 
-#### convert_xbrl_metadata_json_to_df(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### convert_xbrl_metadata_json_to_df(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Transform the metadata to reflect the transformed data.
 
 Replace the name of the balance column reported in the XBRL Instant table with
 starting_balance / ending_balance since we pull those two values into their own
 separate labeled rows, each of which should get the original metadata for the
-Instant column.
+Instant column. Mirrors the process found in
+[`DepreciationChangesTableTransformer.convert_xbrl_metadata_json_to_df()`](#pudl.transform.ferc1.DepreciationChangesTableTransformer.convert_xbrl_metadata_json_to_df)
 
-### *class* pudl.transform.ferc1.SalesByRateSchedulesTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.SalesByRateSchedulesTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-Transform class for [core_ferc1_\_yearly_sales_by_rate_schedules_sched304](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-sales-by-rate-schedules-sched304) table.
+Transform class for [core_ferc1_\_yearly_sales_by_rate_schedules_sched304](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-sales-by-rate-schedules-sched304) table.
 
 #### table_id *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1)*
 
@@ -3144,7 +3160,7 @@ Name of the PUDL database table that this table transformer produces.
 Must be defined in the database schema / metadata. This ID is used to instantiate
 the appropriate `TableTransformParams` object.
 
-#### has_unique_record_ids *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### has_unique_record_ids *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 True if each record in the transformed table corresponds to one input record.
 
@@ -3180,11 +3196,11 @@ before that gets dropped.
 
 Rename columns before running wide_to_tidy.
 
-### *class* pudl.transform.ferc1.OtherRegulatoryLiabilitiesTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.OtherRegulatoryLiabilitiesTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-Transformer class for [core_ferc1_\_yearly_other_regulatory_liabilities_sched278](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-other-regulatory-liabilities-sched278) table.
+Transformer class for [core_ferc1_\_yearly_other_regulatory_liabilities_sched278](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-other-regulatory-liabilities-sched278) table.
 
 #### table_id *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1)*
 
@@ -3203,11 +3219,11 @@ output records, and so we should not expect record IDs to be unique. In those ca
 they serve only a forensic purpose, telling us where to find the original source of
 the transformed data.
 
-### *class* pudl.transform.ferc1.OtherRegulatoryAssetsTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/library/stdtypes.html#list)[[dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/library/constants.html#None) = None, params: [pudl.transform.classes.TableTransformParams](../classes/index.md#pudl.transform.classes.TableTransformParams) | [None](https://docs.python.org/3/library/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/library/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.transform.ferc1.OtherRegulatoryAssetsTableTransformer(xbrl_metadata_json: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[Literal['instant', 'duration'], [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, params: [Ferc1TableTransformParams](#pudl.transform.ferc1.Ferc1TableTransformParams) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, cache_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, clear_cached_dfs: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, pudl_paths: [pudl.workspace.setup.PudlPaths](../../workspace/setup/index.html.md#pudl.workspace.setup.PudlPaths) | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`Ferc1AbstractTableTransformer`](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)
 
-Transformer class for [core_ferc1_\_yearly_other_regulatory_assets_sched232](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-other-regulatory-assets-sched232) table.
+Transformer class for [core_ferc1_\_yearly_other_regulatory_assets_sched232](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-other-regulatory-assets-sched232) table.
 
 #### table_id *: [TableIdFerc1](#pudl.transform.ferc1.TableIdFerc1)*
 
@@ -3240,11 +3256,11 @@ labeled as `totals` instead of `total` because there are some records (~3%) from
 the `other_regulatory_assets_account_182_3_232` table that are labeled as total
 and will break the pk expectations.
 
-### pudl.transform.ferc1.FERC1_TFR_CLASSES *: [collections.abc.Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[str](https://docs.python.org/3/library/stdtypes.html#str), [type](../../metadata/classes/index.md#pudl.metadata.classes.Field.type)[[Ferc1AbstractTableTransformer](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)]]*
+### pudl.transform.ferc1.FERC1_TFR_CLASSES *: [collections.abc.Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [type](../../metadata/classes/index.html.md#pudl.metadata.classes.Field.type)[[Ferc1AbstractTableTransformer](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)]]*
 
 ### pudl.transform.ferc1.\_FERC1_PLANT_TABLES
 
-### pudl.transform.ferc1.ferc1_transform_asset_factory(table_name: [str](https://docs.python.org/3/library/stdtypes.html#str), tfr_class: [Ferc1AbstractTableTransformer](#pudl.transform.ferc1.Ferc1AbstractTableTransformer), io_manager_key: [str](https://docs.python.org/3/library/stdtypes.html#str) = 'pudl_io_manager', convert_dtypes: [bool](https://docs.python.org/3/library/functions.html#bool) = True, generic: [bool](https://docs.python.org/3/library/functions.html#bool) = False, op_tags: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any] | [None](https://docs.python.org/3/library/constants.html#None) = None) → [dagster.AssetsDefinition](https://docs.dagster.io/api/dagster/assets/#dagster.AssetsDefinition)
+### pudl.transform.ferc1.ferc1_transform_asset_factory(table_name: [str](https://docs.python.org/3/builtins/stdtypes.html#str), tfr_class: [collections.abc.Callable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[..., [Ferc1AbstractTableTransformer](#pudl.transform.ferc1.Ferc1AbstractTableTransformer)], io_manager_key: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = 'parquet_io_manager', convert_dtypes: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, op_tags: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, name: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [dagster.AssetsDefinition](https://dagster.io/docs/api/dagster/assets/#dagster.AssetsDefinition)
 
 Create an asset that pulls in raw ferc Form 1 assets and applies transformations.
 
@@ -3252,16 +3268,24 @@ This is a convenient way to create assets for tables that only depend on raw dbf
 raw xbrl instant and duration tables and xbrl metadata.
 
 * **Parameters:**
-  * **table_name** – The name of the table to create an asset for.
-  * **tfr_class** – A transformer class corresponding to the table_name.
+  * **table_name** – The name of the table to create an asset for. Also used to look
+    up the raw DBF/XBRL tables this asset depends on.
+  * **tfr_class** – A transformer class corresponding to the table_name, or another
+    callable that makes the transformer, such as a [`functools.partial()`](https://docs.python.org/3/library/functools.html#functools.partial) of
+    a class with some of its arguments set. It is called with the XBRL metadata
+    of the table and the PUDL paths.
   * **io_manager_key** – the dagster io_manager key to use. None defaults
     to the fs_io_manager.
   * **convert_dtypes** – convert dtypes of transformed dataframes.
-  * **generic** – If using GenericPlantFerc1TableTransformer pass table_id to constructor.
+  * **name** – Override for the produced asset’s name. Defaults to `table_name`.
+    Needed when creating a second, non-canonical asset (e.g. a generic
+    transform used only to compile inputs for manual ID mapping) whose
+    upstream dependencies match `table_name` but whose asset key must not
+    collide with the real `table_name` asset.
 * **Returns:**
   An asset for the clean table.
 
-### pudl.transform.ferc1.create_ferc1_transform_assets() → [list](https://docs.python.org/3/library/stdtypes.html#list)[[dagster.AssetsDefinition](https://docs.dagster.io/api/dagster/assets/#dagster.AssetsDefinition)]
+### pudl.transform.ferc1.create_ferc1_transform_assets() → [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dagster.AssetsDefinition](https://dagster.io/docs/api/dagster/assets/#dagster.AssetsDefinition)]
 
 Create a list of transformed FERC Form 1 assets.
 
@@ -3270,15 +3294,19 @@ Create a list of transformed FERC Form 1 assets.
 
 ### pudl.transform.ferc1.ferc1_assets *= []*
 
-### pudl.transform.ferc1.other_dimensions(table_names: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]) → [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+### pudl.transform.ferc1.other_dimensions(table_names: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]) → [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 Get a list of the other dimension columns across all of the transformers.
 
-### pudl.transform.ferc1.table_to_xbrl_factoid_name() → [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [str](https://docs.python.org/3/library/stdtypes.html#str)]
+### pudl.transform.ferc1.table_to_xbrl_factoid_name() → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 Build a dictionary of table name (keys) to `xbrl_factoid` column name.
 
-### pudl.transform.ferc1.table_to_column_to_check() → [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]]
+Only includes tables whose `merge_xbrl_metadata.on` param is set — not every
+FERC1 table participates in the XBRL metadata/calculation reconciliation, so
+`xbrl_factoid_name` is undefined for the rest.
+
+### pudl.transform.ferc1.table_to_column_to_check() → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 Build a dictionary of table name (keys) to column_to_check from reconcile_table_calculations.
 
@@ -3304,7 +3332,7 @@ Build a table of values of dimensions observed in the transformed data tables.
 Compile a dataframe indicating what distinct values are observed in the data for
 each dimension column in association with each unique combination of `table_name`
 and `xbrl_factoid`. E.g. for all factoids found in the
-[core_ferc1_\_yearly_depreciation_by_function_sched219](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-depreciation-by-function-sched219) table,
+[core_ferc1_\_yearly_depreciation_by_function_sched219](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-depreciation-by-function-sched219) table,
 the only value observed for `utility_type` is `electric` and the values observed
 for `plant_status` include: `future`, `in_service`, `leased` and `total`.
 
@@ -3323,7 +3351,7 @@ Build a table of all of the tables’ XBRL metadata.
 
 Create calculation-component table from table-level metadata.
 
-### pudl.transform.ferc1.unexpected_total_components(calc_comps: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), dimensions: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.transform.ferc1.unexpected_total_components(calc_comps: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), dimensions: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Find unexpected components in within-fact total calculations.
 
@@ -3343,14 +3371,14 @@ Finds calculation relationships where:
   * **calc_comps** – calculation component join table
   * **dimensions** – list of dimensions we resolved “total” values for
 
-### pudl.transform.ferc1.check_for_calc_components_duplicates(calc_components: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), table_names_known_dupes: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)], idx: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]) → [None](https://docs.python.org/3/library/constants.html#None)
+### pudl.transform.ferc1.check_for_calc_components_duplicates(calc_components: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), table_names_known_dupes: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)], idx: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]) → [None](https://docs.python.org/3/builtins/constants.html#None)
 
 Check for duplicates calculation records.
 
 We need to remove the core_ferc1_\_yearly_sales_by_rate_schedules_sched304 bc there are
 duplicate renamed factoids in that table (originally billed/unbilled).
 
-### pudl.transform.ferc1.make_xbrl_factoid_dimensions_explicit(df_w_xbrl_factoid: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), table_dimensions_ferc1: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), dimensions: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)], parent: [bool](https://docs.python.org/3/library/functions.html#bool) = False) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.transform.ferc1.make_xbrl_factoid_dimensions_explicit(df_w_xbrl_factoid: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), table_dimensions_ferc1: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), dimensions: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)], parent: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Fill in null dimensions w/ the values observed in [`_core_ferc1__table_dimensions()`](#pudl.transform.ferc1._core_ferc1__table_dimensions).
 
@@ -3362,11 +3390,11 @@ components because the same calculation is assumed to apply in all cases.
 
 We have extended this calculation system to allow independent calculations to be
 specified for different values within a given dimension. For example, the
-[core_ferc1_\_yearly_utility_plant_summary_sched200](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-utility-plant-summary-sched200) table contains records with a variety of
+[core_ferc1_\_yearly_utility_plant_summary_sched200](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-utility-plant-summary-sched200) table contains records with a variety of
 different `utility_type` values (gas, electric, etc.). For many combinations of
 fact and `utility_type`, no more detailed information about the source of the data
 is available, but for some, and only in the case of electric utilities, much more
-detail can be found in the [core_ferc1_\_yearly_plant_in_service_sched204](../../../../data_dictionaries/pudl_db.md#core-ferc1-yearly-plant-in-service-sched204) table.
+detail can be found in the [core_ferc1_\_yearly_plant_in_service_sched204](../../../../data_dictionaries/pudl_db.html.md#core-ferc1-yearly-plant-in-service-sched204) table.
 In order to use this additional information when it is available, we sometimes
 explicitly specify different calculations for different values of additional
 dimension columns.
@@ -3394,7 +3422,7 @@ remain null.
   * **parent** – boolean to indicate whether or not the dimensions to be added are
     the parental dimensions or the child dimensions.
 
-### pudl.transform.ferc1.assign_parent_dimensions(calc_components: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), table_dimensions: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), dimensions: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.transform.ferc1.assign_parent_dimensions(calc_components: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), table_dimensions: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), dimensions: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Add dimensions to calculation parents.
 
@@ -3408,7 +3436,7 @@ records using the observed dimensions.
     each `table_name` and `xbrl_factoid`.
   * **dimensions** – list of dimension columns to check.
 
-### pudl.transform.ferc1.infer_intra_factoid_totals(calc_components: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), meta_w_dims: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), table_dimensions: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), dimensions: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.transform.ferc1.infer_intra_factoid_totals(calc_components: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), meta_w_dims: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), table_dimensions: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), dimensions: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Define dimension total calculations.
 

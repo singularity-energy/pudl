@@ -14,32 +14,32 @@ metadata fields.
 ## Attributes
 
 | [`BASE_AEO_CATEGORIES`](#pudl.transform.eiaaeo.BASE_AEO_CATEGORIES)   |    |
-|-----------------------------------------------------------------------|----|
-| [`check_specs`](#pudl.transform.eiaaeo.check_specs)                   |    |
-| [`_checks`](#pudl.transform.eiaaeo._checks)                           |    |
+|------------------------------------------------------------------------|----|
+| [`check_specs`](#pudl.transform.eiaaeo.check_specs)           |    |
+| [`_checks`](#pudl.transform.eiaaeo._checks)               |    |
 
 ## Classes
 
 | [`AeoCheckSpec`](#pudl.transform.eiaaeo.AeoCheckSpec)   | Define some simple checks that can run on any AEO asset.   |
-|---------------------------------------------------------|------------------------------------------------------------|
+|-----------------------------------------------------------------|------------------------------------------------------------|
 
 ## Functions
 
-| [`__sanitize_string`](#pudl.transform.eiaaeo.__sanitize_string)(→ pandas.Series)                                                                                                     |                                                                                                           |
-|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|
-| [`get_series_info`](#pudl.transform.eiaaeo.get_series_info)(→ pandas.DataFrame)                                                                                                      | Break human-readable series name into machine-readable fields.                                            |
-| [`get_category_info`](#pudl.transform.eiaaeo.get_category_info)(→ pandas.Series)                                                                                                     | Break human-readable category name into machine-readable fields.                                          |
-| [`subtotals_match_reported_totals_ratio`](#pudl.transform.eiaaeo.subtotals_match_reported_totals_ratio)(→ float)                                                                     | When subtotals and totals are reported in the same column, check their sums.                              |
-| [`series_sum_ratio`](#pudl.transform.eiaaeo.series_sum_ratio)(→ float)                                                                                                               | Find how well multiple columns sum to another column.                                                     |
-| [`filter_enrich_sanitize`](#pudl.transform.eiaaeo.filter_enrich_sanitize)(→ pandas.DataFrame)                                                                                        | Basic cleaning steps common to all AEO tables.                                                            |
-| [`_collect_totals`](#pudl.transform.eiaaeo._collect_totals)(→ pandas.DataFrame)                                                                                                      | Various columns have different names for their "total" fact.                                              |
-| [`unstack`](#pudl.transform.eiaaeo.unstack)(df, eventual_pk)                                                                                                                         | Unstack the values by the various variable names provided.                                                |
+| [`__sanitize_string`](#pudl.transform.eiaaeo.__sanitize_string)(series) → pandas.Series                                      |                                                                                                           |
+|---------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|
+| [`get_series_info`](#pudl.transform.eiaaeo.get_series_info)(series_name) → pandas.DataFrame                                | Break human-readable series name into machine-readable fields.                                            |
+| [`get_category_info`](#pudl.transform.eiaaeo.get_category_info)(category_name) → pandas.Series                               | Break human-readable category name into machine-readable fields.                                          |
+| [`subtotals_match_reported_totals_ratio`](#pudl.transform.eiaaeo.subtotals_match_reported_totals_ratio)(df, pk, ...) → float                     | When subtotals and totals are reported in the same column, check their sums.                              |
+| [`series_sum_ratio`](#pudl.transform.eiaaeo.series_sum_ratio)(summands, total) → float                                      | Find how well multiple columns sum to another column.                                                     |
+| [`filter_enrich_sanitize`](#pudl.transform.eiaaeo.filter_enrich_sanitize)(raw_df, relevant_series_names) → pandas.DataFrame       | Basic cleaning steps common to all AEO tables.                                                            |
+| [`_collect_totals`](#pudl.transform.eiaaeo._collect_totals)(df[, total_colname]) → pandas.DataFrame                        | Various columns have different names for their "total" fact.                                              |
+| [`unstack`](#pudl.transform.eiaaeo.unstack)(df, eventual_pk)                                                       | Unstack the values by the various variable names provided.                                                |
 | [`core_eiaaeo__yearly_projected_generation_in_electric_sector_by_technology`](#pudl.transform.eiaaeo.core_eiaaeo__yearly_projected_generation_in_electric_sector_by_technology)(...) | Projected net summer generation capacity and additions/retirements.                                       |
-| [`core_eiaaeo__yearly_projected_electric_sales`](#pudl.transform.eiaaeo.core_eiaaeo__yearly_projected_electric_sales)(...)                                                           | Projected electricity sales by customer class.                                                            |
-| [`core_eiaaeo__yearly_projected_generation_in_end_use_sectors_by_fuel_type`](#pudl.transform.eiaaeo.core_eiaaeo__yearly_projected_generation_in_end_use_sectors_by_fuel_type)(...)   | Projected generation capacity + gross generation in end-use sectors.                                      |
-| [`core_eiaaeo__yearly_projected_energy_use_by_sector_and_type`](#pudl.transform.eiaaeo.core_eiaaeo__yearly_projected_energy_use_by_sector_and_type)(...)                             | Projected energy use for commercial, electric power, industrial, residential, and transportation sectors. |
-| [`core_eiaaeo__yearly_projected_fuel_cost_in_electric_sector_by_type`](#pudl.transform.eiaaeo.core_eiaaeo__yearly_projected_fuel_cost_in_electric_sector_by_type)(...)               | Projected fuel cost for the electric power sector.                                                        |
-| [`make_check`](#pudl.transform.eiaaeo.make_check)(→ dagster.AssetChecksDefinition)                                                                                                   | Turn the AeoCheckSpec into an actual Dagster asset check.                                                 |
+| [`core_eiaaeo__yearly_projected_electric_sales`](#pudl.transform.eiaaeo.core_eiaaeo__yearly_projected_electric_sales)(...)                              | Projected electricity sales by customer class.                                                            |
+| [`core_eiaaeo__yearly_projected_generation_in_end_use_sectors_by_fuel_type`](#pudl.transform.eiaaeo.core_eiaaeo__yearly_projected_generation_in_end_use_sectors_by_fuel_type)(...)  | Projected generation capacity + gross generation in end-use sectors.                                      |
+| [`core_eiaaeo__yearly_projected_energy_use_by_sector_and_type`](#pudl.transform.eiaaeo.core_eiaaeo__yearly_projected_energy_use_by_sector_and_type)(...)               | Projected energy use for commercial, electric power, industrial, residential, and transportation sectors. |
+| [`core_eiaaeo__yearly_projected_fuel_cost_in_electric_sector_by_type`](#pudl.transform.eiaaeo.core_eiaaeo__yearly_projected_fuel_cost_in_electric_sector_by_type)(...)        | Projected fuel cost for the electric power sector.                                                        |
+| [`make_check`](#pudl.transform.eiaaeo.make_check)(spec) → dagster.AssetChecksDefinition                               | Turn the AeoCheckSpec into an actual Dagster asset check.                                                 |
 
 ## Module Contents
 
@@ -63,7 +63,7 @@ Break human-readable category name into machine-readable fields.
 Fortunately the only field we’re pulling out of the category so far is the
 region, which is the last of two comma-separated fields.
 
-### pudl.transform.eiaaeo.subtotals_match_reported_totals_ratio(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), pk: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)], fact_columns: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)], dimension_column: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [float](https://docs.python.org/3/library/functions.html#float)
+### pudl.transform.eiaaeo.subtotals_match_reported_totals_ratio(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), pk: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)], fact_columns: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)], dimension_column: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [float](https://docs.python.org/3/builtins/functions.html#float)
 
 When subtotals and totals are reported in the same column, check their sums.
 
@@ -87,7 +87,7 @@ function, which would clean up the call sites.
   The ratio of reported totals that are np.isclose() to the sum of their
   component parts.
 
-### pudl.transform.eiaaeo.series_sum_ratio(summands: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), total: [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series)) → [float](https://docs.python.org/3/library/functions.html#float)
+### pudl.transform.eiaaeo.series_sum_ratio(summands: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), total: [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series)) → [float](https://docs.python.org/3/builtins/functions.html#float)
 
 Find how well multiple columns sum to another column.
 
@@ -98,7 +98,7 @@ Find how well multiple columns sum to another column.
   the ratio of values in `total` that are np.isclose() to the sum of
   `summands`.
 
-### pudl.transform.eiaaeo.filter_enrich_sanitize(raw_df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), relevant_series_names: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.transform.eiaaeo.filter_enrich_sanitize(raw_df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), relevant_series_names: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Basic cleaning steps common to all AEO tables.
 
@@ -114,7 +114,7 @@ Various columns have different names for their “total” fact.
 
 This combines them into one “total” dimension.
 
-### pudl.transform.eiaaeo.unstack(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), eventual_pk: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)])
+### pudl.transform.eiaaeo.unstack(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), eventual_pk: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)])
 
 Unstack the values by the various variable names provided.
 
@@ -173,17 +173,17 @@ store that base year as well.
 
 Define some simple checks that can run on any AEO asset.
 
-#### name *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
-#### asset *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### asset *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
-#### category_counts *: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [int](https://docs.python.org/3/library/functions.html#int)]*
+#### category_counts *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [int](https://docs.python.org/3/builtins/functions.html#int)]*
 
 ### pudl.transform.eiaaeo.BASE_AEO_CATEGORIES
 
 ### pudl.transform.eiaaeo.check_specs
 
-### pudl.transform.eiaaeo.make_check(spec: [AeoCheckSpec](#pudl.transform.eiaaeo.AeoCheckSpec)) → [dagster.AssetChecksDefinition](https://docs.dagster.io/api/dagster/asset-checks/#dagster.AssetChecksDefinition)
+### pudl.transform.eiaaeo.make_check(spec: [AeoCheckSpec](#pudl.transform.eiaaeo.AeoCheckSpec)) → [dagster.AssetChecksDefinition](https://dagster.io/docs/api/dagster/asset-checks/#dagster.AssetChecksDefinition)
 
 Turn the AeoCheckSpec into an actual Dagster asset check.
 

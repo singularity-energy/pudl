@@ -4,54 +4,59 @@ Metadata data classes.
 
 ## Attributes
 
-| [`logger`](#pudl.metadata.classes.logger)                     |                                                                                                                       |
-|---------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|
-| [`String`](#pudl.metadata.classes.String)                     | Non-empty [`str`](https://docs.python.org/3/library/stdtypes.html#str) with no trailing or leading whitespace.        |
-| [`SnakeCase`](#pudl.metadata.classes.SnakeCase)               | Snake-case variable name [`str`](https://docs.python.org/3/library/stdtypes.html#str) (e.g. 'pudl', 'entity_eia860'). |
-| [`PositiveInt`](#pudl.metadata.classes.PositiveInt)           | Positive [`int`](https://docs.python.org/3/library/functions.html#int).                                               |
-| [`PositiveFloat`](#pudl.metadata.classes.PositiveFloat)       | Positive [`float`](https://docs.python.org/3/library/functions.html#float).                                           |
-| [`T`](#pudl.metadata.classes.T)                               |                                                                                                                       |
-| [`StrictList`](#pudl.metadata.classes.StrictList)             | Non-empty [`list`](https://docs.python.org/3/library/stdtypes.html#list).                                             |
-| [`FieldNamespace`](#pudl.metadata.classes.FieldNamespace)     | Canonical field namespace identifiers used by PUDL resources.                                                         |
-| [`FIELD_NAMESPACES`](#pudl.metadata.classes.FIELD_NAMESPACES) | All valid PUDL field namespace identifiers.                                                                           |
-| [`EtlGroup`](#pudl.metadata.classes.EtlGroup)                 | Canonical ETL group identifiers used by PUDL resources.                                                               |
-| [`ETL_GROUPS`](#pudl.metadata.classes.ETL_GROUPS)             | All valid PUDL ETL group identifiers.                                                                                 |
-| [`PUDL_PACKAGE`](#pudl.metadata.classes.PUDL_PACKAGE)         | Define a global PUDL package object for use across the entire codebase.                                               |
+| [`logger`](#pudl.metadata.classes.logger)                      |                                                                                                                        |
+|------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------|
+| [`String`](#pudl.metadata.classes.String)                      | Non-empty [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) with no trailing or leading whitespace.        |
+| [`SnakeCase`](#pudl.metadata.classes.SnakeCase)                   | Snake-case variable name [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) (e.g. 'pudl', 'entity_eia860'). |
+| [`PositiveInt`](#pudl.metadata.classes.PositiveInt)                 | Positive [`int`](https://docs.python.org/3/builtins/functions.html#int).                                               |
+| [`PositiveFloat`](#pudl.metadata.classes.PositiveFloat)               | Positive [`float`](https://docs.python.org/3/builtins/functions.html#float).                                           |
+| [`T`](#pudl.metadata.classes.T)                           |                                                                                                                        |
+| [`StrictList`](#pudl.metadata.classes.StrictList)                  | Non-empty [`list`](https://docs.python.org/3/builtins/stdtypes.html#list).                                             |
+| [`FieldNamespace`](#pudl.metadata.classes.FieldNamespace)              | Canonical field namespace identifiers used by PUDL resources.                                                          |
+| [`FIELD_NAMESPACES`](#pudl.metadata.classes.FIELD_NAMESPACES)            | All valid PUDL field namespace identifiers.                                                                            |
+| [`EtlGroup`](#pudl.metadata.classes.EtlGroup)                    | Canonical ETL group identifiers used by PUDL resources.                                                                |
+| [`ETL_GROUPS`](#pudl.metadata.classes.ETL_GROUPS)                  | All valid PUDL ETL group identifiers.                                                                                  |
+| [`FERCEQR_PACKAGE`](#pudl.metadata.classes.FERCEQR_PACKAGE)             |                                                                                                                        |
+| [`PUDL_SOURCES_WITHOUT_TABLES`](#pudl.metadata.classes.PUDL_SOURCES_WITHOUT_TABLES) | Data sources that are part of PUDL but have no tables in the PUDL package (yet).                                       |
+| [`PUDL_PACKAGE`](#pudl.metadata.classes.PUDL_PACKAGE)                | Define a global PUDL package object for use across the entire codebase.                                                |
+| [`DATAPACKAGES`](#pudl.metadata.classes.DATAPACKAGES)                | Registry of every datapackage PUDL distributes, keyed by package name.                                                 |
 
 ## Classes
 
-| [`PudlMeta`](#pudl.metadata.classes.PudlMeta)                             | A base model that configures some options for PUDL metadata classes.    |
-|---------------------------------------------------------------------------|-------------------------------------------------------------------------|
-| [`FieldConstraints`](#pudl.metadata.classes.FieldConstraints)             | Field constraints (resource.schema.fields[...].constraints).            |
-| [`FieldHarvest`](#pudl.metadata.classes.FieldHarvest)                     | Field harvest parameters (resource.schema.fields[...].harvest).         |
-| [`Encoder`](#pudl.metadata.classes.Encoder)                               | A class that allows us to standardize reported categorical codes.       |
-| [`Field`](#pudl.metadata.classes.Field)                                   | Field (resource.schema.fields[...]).                                    |
-| [`ForeignKeyReference`](#pudl.metadata.classes.ForeignKeyReference)       | Foreign key reference (resource.schema.foreign_keys[...].reference).    |
-| [`ForeignKey`](#pudl.metadata.classes.ForeignKey)                         | Foreign key (resource.schema.foreign_keys[...]).                        |
-| [`Schema`](#pudl.metadata.classes.Schema)                                 | Table schema (resource.schema).                                         |
-| [`License`](#pudl.metadata.classes.License)                               | Data license (package|resource.licenses[...]).                          |
-| [`Contributor`](#pudl.metadata.classes.Contributor)                       | Data contributor (package.contributors[...]).                           |
-| [`DataSource`](#pudl.metadata.classes.DataSource)                         | A data source that has been integrated into PUDL.                       |
-| [`ResourceHarvest`](#pudl.metadata.classes.ResourceHarvest)               | Resource harvest parameters (resource.harvest).                         |
+| [`PudlMeta`](#pudl.metadata.classes.PudlMeta)               | A base model that configures some options for PUDL metadata classes.    |
+|-------------------------------------------------------------------------|-------------------------------------------------------------------------|
+| [`FieldConstraints`](#pudl.metadata.classes.FieldConstraints)       | Field constraints (resource.schema.fields[...].constraints).            |
+| [`FieldHarvest`](#pudl.metadata.classes.FieldHarvest)           | Field harvest parameters (resource.schema.fields[...].harvest).         |
+| [`Encoder`](#pudl.metadata.classes.Encoder)                | A class that allows us to standardize reported categorical codes.       |
+| [`Field`](#pudl.metadata.classes.Field)                  | Field (resource.schema.fields[...]).                                    |
+| [`ForeignKeyReference`](#pudl.metadata.classes.ForeignKeyReference)    | Foreign key reference (resource.schema.foreign_keys[...].reference).    |
+| [`ForeignKey`](#pudl.metadata.classes.ForeignKey)             | Foreign key (resource.schema.foreign_keys[...]).                        |
+| [`Schema`](#pudl.metadata.classes.Schema)                 | Table schema (resource.schema).                                         |
+| [`License`](#pudl.metadata.classes.License)                | Data license (package|resource.licenses[...]).                          |
+| [`Contributor`](#pudl.metadata.classes.Contributor)            | Data contributor (package.contributors[...]).                           |
+| [`DataSource`](#pudl.metadata.classes.DataSource)             | A data source that has been integrated into PUDL.                       |
+| [`ResourceHarvest`](#pudl.metadata.classes.ResourceHarvest)        | Resource harvest parameters (resource.harvest).                         |
 | [`PudlResourceDescriptor`](#pudl.metadata.classes.PudlResourceDescriptor) | The form we expect the RESOURCE_METADATA elements to take.              |
-| [`Resource`](#pudl.metadata.classes.Resource)                             | Tabular data resource (package.resources[...]).                         |
-| [`Package`](#pudl.metadata.classes.Package)                               | Tabular data package.                                                   |
-| [`CodeMetadata`](#pudl.metadata.classes.CodeMetadata)                     | A list of Encoders for standardizing and documenting categorical codes. |
+| [`Resource`](#pudl.metadata.classes.Resource)               | Tabular data resource (package.resources[...]).                         |
+| [`Package`](#pudl.metadata.classes.Package)                | Tabular data package.                                                   |
+| [`CodeMetadata`](#pudl.metadata.classes.CodeMetadata)           | A list of Encoders for standardizing and documenting categorical codes. |
 
 ## Functions
 
-| [`_unique`](#pudl.metadata.classes._unique)(→ list)                                       | Return a list of all unique values, in order of first appearance.   |
-|-------------------------------------------------------------------------------------------|---------------------------------------------------------------------|
-| [`_format_for_sql`](#pudl.metadata.classes._format_for_sql)(→ str)                        | Format value for use in raw SQL(ite).                               |
-| [`_get_jinja_environment`](#pudl.metadata.classes._get_jinja_environment)([template_dir]) |                                                                     |
-| [`_check_unique`](#pudl.metadata.classes._check_unique)(→ list | None)                    | Check that input list has unique values.                            |
-| [`_validator`](#pudl.metadata.classes._validator)(→ collections.abc.Callable)             | Construct reusable Pydantic validator.                              |
+| [`_unique`](#pudl.metadata.classes._unique)(\*args) → list                         | Return a list of all unique values, in order of first appearance.          |
+|-------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------|
+| [`_format_for_sql`](#pudl.metadata.classes._format_for_sql)(x[, identifier]) → str         | Format value for use in raw SQL(ite).                                      |
+| [`_get_jinja_environment`](#pudl.metadata.classes._get_jinja_environment)([template_dir])         |                                                                            |
+| [`_check_unique`](#pudl.metadata.classes._check_unique)([value]) → list | None           | Check that input list has unique values.                                   |
+| [`_sort_deterministically`](#pudl.metadata.classes._sort_deterministically)([value]) → list | None | Sort an enum constraint's values into a deterministic order.               |
+| [`all_resources`](#pudl.metadata.classes.all_resources)() → list[Resource]               | Return every resource in any registered datapackage, unique by name.       |
+| [`find_resource`](#pudl.metadata.classes.find_resource)(name) → Resource                 | Return the named resource from the first registered package containing it. |
 
 ## Module Contents
 
 ### pudl.metadata.classes.logger
 
-### pudl.metadata.classes.\_unique(\*args: [collections.abc.Iterable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable)) → [list](https://docs.python.org/3/library/stdtypes.html#list)
+### pudl.metadata.classes.\_unique(\*args: [collections.abc.Iterable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable)) → [list](https://docs.python.org/3/builtins/stdtypes.html#list)
 
 Return a list of all unique values, in order of first appearance.
 
@@ -67,7 +72,7 @@ Return a list of all unique values, in order of first appearance.
 [{'x': 0, 'y': 1}, {'z': 2}]
 ```
 
-### pudl.metadata.classes.\_format_for_sql(x: Any, identifier: [bool](https://docs.python.org/3/library/functions.html#bool) = False) → [str](https://docs.python.org/3/library/stdtypes.html#str)
+### pudl.metadata.classes.\_format_for_sql(x: Any, identifier: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False) → [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 Format value for use in raw SQL(ite).
 
@@ -95,44 +100,44 @@ Format value for use in raw SQL(ite).
 'False'
 >>> _format_for_sql(re.compile("^[^']*$"))
 "'^[^'']*$'"
->>> _format_for_sql(datetime.date(2020, 1, 2))
+>>> _format_for_sql(dt.date(2020, 1, 2))
 "'2020-01-02'"
->>> _format_for_sql(datetime.datetime(2020, 1, 2, 3, 4, 5, 6))
+>>> _format_for_sql(dt.datetime(2020, 1, 2, 3, 4, 5, 6))
 "'2020-01-02 03:04:05'"
 ```
 
-### pudl.metadata.classes.\_get_jinja_environment(template_dir: pydantic.DirectoryPath = None)
+### pudl.metadata.classes.\_get_jinja_environment(template_dir: pydantic.DirectoryPath | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 ### pudl.metadata.classes.String
 
-Non-empty [`str`](https://docs.python.org/3/library/stdtypes.html#str) with no trailing or leading whitespace.
+Non-empty [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) with no trailing or leading whitespace.
 
 ### pudl.metadata.classes.SnakeCase
 
-Snake-case variable name [`str`](https://docs.python.org/3/library/stdtypes.html#str) (e.g. ‘pudl’, ‘entity_eia860’).
+Snake-case variable name [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) (e.g. ‘pudl’, ‘entity_eia860’).
 
 ### pudl.metadata.classes.PositiveInt
 
-Positive [`int`](https://docs.python.org/3/library/functions.html#int).
+Positive [`int`](https://docs.python.org/3/builtins/functions.html#int).
 
 ### pudl.metadata.classes.PositiveFloat
 
-Positive [`float`](https://docs.python.org/3/library/functions.html#float).
+Positive [`float`](https://docs.python.org/3/builtins/functions.html#float).
 
 ### pudl.metadata.classes.T
 
 ### pudl.metadata.classes.StrictList
 
-Non-empty [`list`](https://docs.python.org/3/library/stdtypes.html#list).
+Non-empty [`list`](https://docs.python.org/3/builtins/stdtypes.html#list).
 
-Allows [`list`](https://docs.python.org/3/library/stdtypes.html#list), [`tuple`](https://docs.python.org/3/library/stdtypes.html#tuple), [`set`](https://docs.python.org/3/library/stdtypes.html#set), [`frozenset`](https://docs.python.org/3/library/stdtypes.html#frozenset),
-[`collections.deque`](https://docs.python.org/3/library/collections.html#collections.deque), or generators and casts to a [`list`](https://docs.python.org/3/library/stdtypes.html#list).
+Allows [`list`](https://docs.python.org/3/builtins/stdtypes.html#list), [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple), [`set`](https://docs.python.org/3/builtins/stdtypes.html#set), [`frozenset`](https://docs.python.org/3/builtins/stdtypes.html#frozenset),
+[`collections.deque`](https://docs.python.org/3/library/collections.html#collections.deque), or generators and casts to a [`list`](https://docs.python.org/3/builtins/stdtypes.html#list).
 
 ### pudl.metadata.classes.FieldNamespace
 
 Canonical field namespace identifiers used by PUDL resources.
 
-### pudl.metadata.classes.FIELD_NAMESPACES *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[FieldNamespace](#pudl.metadata.classes.FieldNamespace), Ellipsis]*
+### pudl.metadata.classes.FIELD_NAMESPACES *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[FieldNamespace](#pudl.metadata.classes.FieldNamespace), ...]*
 
 All valid PUDL field namespace identifiers.
 
@@ -140,32 +145,17 @@ All valid PUDL field namespace identifiers.
 
 Canonical ETL group identifiers used by PUDL resources.
 
-### pudl.metadata.classes.ETL_GROUPS *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[EtlGroup](#pudl.metadata.classes.EtlGroup), Ellipsis]*
+### pudl.metadata.classes.ETL_GROUPS *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[EtlGroup](#pudl.metadata.classes.EtlGroup), ...]*
 
 All valid PUDL ETL group identifiers.
 
-### pudl.metadata.classes.\_check_unique(value: [list](https://docs.python.org/3/library/stdtypes.html#list) = None) → [list](https://docs.python.org/3/library/stdtypes.html#list) | [None](https://docs.python.org/3/library/constants.html#None)
+### pudl.metadata.classes.\_check_unique(value: [list](https://docs.python.org/3/builtins/stdtypes.html#list) | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [list](https://docs.python.org/3/builtins/stdtypes.html#list) | [None](https://docs.python.org/3/builtins/constants.html#None)
 
 Check that input list has unique values.
 
-### pudl.metadata.classes.\_validator(\*names, fn: [collections.abc.Callable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)) → [collections.abc.Callable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)
+### pudl.metadata.classes.\_sort_deterministically(value: [list](https://docs.python.org/3/builtins/stdtypes.html#list) | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [list](https://docs.python.org/3/builtins/stdtypes.html#list) | [None](https://docs.python.org/3/builtins/constants.html#None)
 
-Construct reusable Pydantic validator.
-
-* **Parameters:**
-  * **names** – Names of attributes to validate.
-  * **fn** – Validation function (see `pydantic.field_validator()`).
-
-### Examples
-
-```pycon
->>> class Class(BaseModel):
-...     x: list = None
-...     _check_unique = _validator("x", fn=_check_unique)
->>> Class(x=[0, 0])
-Traceback (most recent call last):
-ValidationError: ...
-```
+Sort an enum constraint’s values into a deterministic order.
 
 ### *class* pudl.metadata.classes.PudlMeta(/, \*\*data: Any)
 
@@ -189,25 +179,32 @@ See [https://specs.frictionlessdata.io/table-schema/#constraints](https://specs.
 
 #### unique *: pydantic.StrictBool* *= False*
 
-#### min_length *: [PositiveInt](#pudl.metadata.classes.PositiveInt) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### min_length *: [PositiveInt](#pudl.metadata.classes.PositiveInt) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### max_length *: [PositiveInt](#pudl.metadata.classes.PositiveInt) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### max_length *: [PositiveInt](#pudl.metadata.classes.PositiveInt) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### minimum *: pydantic.StrictInt | pydantic.StrictFloat | [datetime.date](https://docs.python.org/3/library/datetime.html#datetime.date) | [datetime.datetime](https://docs.python.org/3/library/datetime.html#datetime.datetime) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### minimum *: pydantic.StrictInt | pydantic.StrictFloat | [datetime.date](https://docs.python.org/3/library/datetime.html#datetime.date) | [datetime.datetime](https://docs.python.org/3/library/datetime.html#datetime.datetime) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### maximum *: pydantic.StrictInt | pydantic.StrictFloat | [datetime.date](https://docs.python.org/3/library/datetime.html#datetime.date) | [datetime.datetime](https://docs.python.org/3/library/datetime.html#datetime.datetime) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### maximum *: pydantic.StrictInt | pydantic.StrictFloat | [datetime.date](https://docs.python.org/3/library/datetime.html#datetime.date) | [datetime.datetime](https://docs.python.org/3/library/datetime.html#datetime.datetime) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### pattern *: [re.Pattern](https://docs.python.org/3/library/re.html#re.Pattern) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### pattern *: [re.Pattern](https://docs.python.org/3/library/re.html#re.Pattern) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### enum *: [StrictList](#pudl.metadata.classes.StrictList)[[String](#pudl.metadata.classes.String) | pydantic.StrictInt | pydantic.StrictFloat | pydantic.StrictBool | [datetime.date](https://docs.python.org/3/library/datetime.html#datetime.date) | [datetime.datetime](https://docs.python.org/3/library/datetime.html#datetime.datetime)] | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### enum *: Annotated[[StrictList](#pudl.metadata.classes.StrictList)[[String](#pudl.metadata.classes.String)], AfterValidator([\_check_unique](#pudl.metadata.classes.Schema._check_unique)), AfterValidator(\_sort_deterministically)] | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### \_check_unique
+#### requires_content_validation() → [bool](https://docs.python.org/3/builtins/functions.html#bool)
+
+Whether checking these constraints requires reading actual field values.
+
+Every constraint field is assumed to require a content read (true of all
+constraint types to date), so this checks all of `model_fields` rather
+than a hand-maintained list — a newly added constraint field is covered
+automatically instead of being silently skipped.
 
 #### *classmethod* \_check_max_length(value, info: [pydantic.ValidationInfo](https://pydantic.dev/docs/validation/latest/api/pydantic-core/pydantic_core_schema/#pydantic_core.core_schema.ValidationInfo))
 
 #### *classmethod* \_check_max(value, info: [pydantic.ValidationInfo](https://pydantic.dev/docs/validation/latest/api/pydantic-core/pydantic_core_schema/#pydantic_core.core_schema.ValidationInfo))
 
-#### to_pandera_checks(use_pandas_backend: [bool](https://docs.python.org/3/library/functions.html#bool)) → [list](https://docs.python.org/3/library/stdtypes.html#list)[pandera.polars.Check]
+#### to_pandera_checks(use_pandas_backend: [bool](https://docs.python.org/3/builtins/functions.html#bool)) → [list](https://docs.python.org/3/builtins/stdtypes.html#list)[pandera.polars.Check]
 
 Convert these constraints to pandera Column checks.
 
@@ -217,7 +214,7 @@ Bases: [`PudlMeta`](#pudl.metadata.classes.PudlMeta)
 
 Field harvest parameters (resource.schema.fields[…].harvest).
 
-#### aggregate *: [collections.abc.Callable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series)], [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series)]* *= None*
+#### aggregate *: [collections.abc.Callable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series)], [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series)]*
 
 Computes a single value from all field values in a group.
 
@@ -239,7 +236,7 @@ data-entry errors. The codes have also evolved over the years.
 In order to allow easy comparison of records across all years and tables, we define
 a standard set of codes, a mapping from non-standard codes to standard codes (where
 possible), and a set of known but unfixable codes which will be ignored and replaced
-with NA values. These definitions can be found in [`pudl.metadata.codes`](../codes/index.md#module-pudl.metadata.codes) and we
+with NA values. These definitions can be found in [`pudl.metadata.codes`](../codes/index.html.md#module-pudl.metadata.codes) and we
 refer to these as coding tables.
 
 In our metadata structures, each coding table is defined just like any other DB
@@ -272,14 +269,14 @@ also appear in this dataframe, which will be loaded into the PUDL DB as a static
 table. The `code` column is a natural primary key and must contain no duplicate
 values.
 
-#### ignored_codes *: [list](https://docs.python.org/3/library/stdtypes.html#list)[pydantic.StrictInt | [str](https://docs.python.org/3/library/stdtypes.html#str)]* *= []*
+#### ignored_codes *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[pydantic.StrictInt | [str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= []*
 
 A list of non-standard codes which appear in the data, and will be set to NA.
 
 These codes may be the result of data entry errors, and we are unable to map them to
 the appropriate canonical code. They are discarded from the raw input data.
 
-#### code_fixes *: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[pydantic.StrictInt | [String](#pudl.metadata.classes.String), pydantic.StrictInt | [String](#pudl.metadata.classes.String)]*
+#### code_fixes *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[pydantic.StrictInt | [String](#pudl.metadata.classes.String), pydantic.StrictInt | [String](#pudl.metadata.classes.String)]*
 
 A dictionary mapping non-standard codes to canonical, standardized codes.
 
@@ -287,7 +284,7 @@ The intended meanings of some non-standard codes are clear, and therefore they c
 be mapped to the standardized, canonical codes with confidence. Sometimes these are
 the result of data entry errors or changes in the standard codes over time.
 
-#### name *: [String](#pudl.metadata.classes.String) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### name *: [String](#pudl.metadata.classes.String) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 The name of the code.
 
@@ -315,23 +312,23 @@ Check that there’s no overlap between the ignored and fixable codes.
 
 Check that every fixed code is also one of the good codes.
 
-#### *property* code_map *: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [str](https://docs.python.org/3/library/stdtypes.html#str) | pandas._libs.missing.NAType]*
+#### *property* code_map *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str) | pandas._libs.missing.NAType]*
 
 A mapping of all known codes to their standardized values, or NA.
 
-#### encode(col: [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series), dtype: [type](#pudl.metadata.classes.Field.type) | [None](https://docs.python.org/3/library/constants.html#None) = None) → [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series)
+#### encode(col: [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series), dtype: [pudl.metadata.dtypes.PandasDtype](../dtypes/index.html.md#pudl.metadata.dtypes.PandasDtype) | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series)
 
 Apply the stored code mapping to an input Series.
 
-#### *static* dict_from_id(x: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [dict](https://docs.python.org/3/library/stdtypes.html#dict)
+#### *static* dict_from_id(x: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
 Look up the encoder by coding table name in the metadata.
 
-#### *classmethod* from_id(x: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [Encoder](#pudl.metadata.classes.Encoder)
+#### *classmethod* from_id(x: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [Encoder](#pudl.metadata.classes.Encoder)
 
 Construct an Encoder based on `Resource.name` of a coding table.
 
-#### *classmethod* from_code_id(x: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [Encoder](#pudl.metadata.classes.Encoder)
+#### *classmethod* from_code_id(x: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [Encoder](#pudl.metadata.classes.Encoder)
 
 Construct an Encoder by looking up name of coding table in codes metadata.
 
@@ -341,7 +338,7 @@ Output dataframe to a csv for use in jinja template.
 
 Then output to an RST file.
 
-#### generate_encodable_data(size: [int](https://docs.python.org/3/library/functions.html#int) = 10) → [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series)
+#### generate_encodable_data(size: [int](https://docs.python.org/3/builtins/functions.html#int) = 10) → [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series)
 
 Produce a series of data which can be encoded by this encoder.
 
@@ -360,7 +357,7 @@ See [https://specs.frictionlessdata.io/table-schema/#field-descriptors](https://
 ```pycon
 >>> field = Field(name='x', type='string', description='X', constraints={'enum': ['x', 'y']})
 >>> field.to_pandas_dtype()
-CategoricalDtype(categories=['x', 'y'], ordered=False, categories_dtype=object)
+CategoricalDtype(categories=['x', 'y'], ordered=False, categories_dtype=str)
 >>> field.to_sql()
 Column('x', Enum('x', 'y'), CheckConstraint(...), table=None, comment='X')
 >>> field = Field.from_id('utility_id_eia')
@@ -372,29 +369,29 @@ Column('x', Enum('x', 'y'), CheckConstraint(...), table=None, comment='X')
 
 #### type *: Literal['string', 'number', 'integer', 'boolean', 'date', 'datetime', 'year', 'geometry']*
 
-#### title *: [String](#pudl.metadata.classes.String) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### title *: [String](#pudl.metadata.classes.String) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### format_ *: Literal['default']* *= None*
+#### format_ *: Literal['default']*
 
 #### description *: [String](#pudl.metadata.classes.String)*
 
-#### unit *: [String](#pudl.metadata.classes.String) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### unit *: [String](#pudl.metadata.classes.String) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 #### constraints *: [FieldConstraints](#pudl.metadata.classes.FieldConstraints)*
 
 #### harvest *: [FieldHarvest](#pudl.metadata.classes.FieldHarvest)*
 
-#### encoder *: [Encoder](#pudl.metadata.classes.Encoder) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### encoder *: [Encoder](#pudl.metadata.classes.Encoder) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 #### *classmethod* \_check_constraints(value, info: [pydantic.ValidationInfo](https://pydantic.dev/docs/validation/latest/api/pydantic-core/pydantic_core_schema/#pydantic_core.core_schema.ValidationInfo))
 
 #### *classmethod* \_check_encoder(value, info: [pydantic.ValidationInfo](https://pydantic.dev/docs/validation/latest/api/pydantic-core/pydantic_core_schema/#pydantic_core.core_schema.ValidationInfo))
 
-#### *static* dict_from_id(x: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [dict](https://docs.python.org/3/library/stdtypes.html#dict)
+#### *static* dict_from_id(x: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
 Construct dictionary from PUDL identifier (Field.name).
 
-#### *classmethod* from_id(x: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [Field](#pudl.metadata.classes.Field)
+#### *classmethod* from_id(x: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [Field](#pudl.metadata.classes.Field)
 
 Construct from PUDL identifier (Field.name).
 
@@ -406,14 +403,18 @@ Return duckdb data type.
 
 Return polars data type.
 
-#### to_pandas_dtype(compact: [bool](https://docs.python.org/3/library/functions.html#bool) = False) → [str](https://docs.python.org/3/library/stdtypes.html#str) | [pandas.CategoricalDtype](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.CategoricalDtype.html#pandas.CategoricalDtype)
+Enum-constrained string fields are stored as unconstrained
+`pl.Categorical` rather than `pl.Enum`. Polars embeds a fixed,
+ordered category list from an `Enum` column directly in the Parquet field
+metadata, which permanently pins the physical dtype: any later attempt to scan
+that file with a different schema or even slightly different `Enum` fails
+instead of being coerced. `Categorical` round-trips through Parquet fine.
+
+#### to_pandas_dtype() → [pudl.metadata.dtypes.PandasDtype](../dtypes/index.html.md#pudl.metadata.dtypes.PandasDtype)
 
 Return Pandas data type.
 
-* **Parameters:**
-  **compact** – Whether to return a low-memory data type (32-bit integer or float).
-
-#### to_sql_dtype() → [type](#pudl.metadata.classes.Field.type)
+#### to_sqlite_dtype() → [sqlalchemy.types.TypeEngine](https://docs.sqlalchemy.org/en/21/core/type_api.html#sqlalchemy.types.TypeEngine) | [type](#pudl.metadata.classes.Field.type)[[sqlalchemy.types.TypeEngine](https://docs.sqlalchemy.org/en/21/core/type_api.html#sqlalchemy.types.TypeEngine)]
 
 Return SQLAlchemy data type.
 
@@ -425,11 +426,25 @@ Return PyArrow data type.
 
 Return a PyArrow Field appropriate to the field.
 
-#### to_sql(dialect: Literal['sqlite'] = 'sqlite', check_types: [bool](https://docs.python.org/3/library/functions.html#bool) = True, check_values: [bool](https://docs.python.org/3/library/functions.html#bool) = True) → sqlalchemy.Column
+#### to_sql(dialect: Literal['sqlite', 'duckdb'] = 'sqlite', check_types: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, check_values: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True) → sqlalchemy.Column
 
-Return equivalent SQL column.
+Return equivalent SQL column for the given dialect.
 
-#### encode(col: [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series), dtype: [type](#pudl.metadata.classes.Field.type) | [None](https://docs.python.org/3/library/constants.html#None) = None) → [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series)
+#### \_to_sql_sqlite(check_types: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, check_values: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True) → sqlalchemy.Column
+
+Return equivalent SQL column for the SQLite dialect.
+
+#### \_to_sql_duckdb(check_values: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True) → sqlalchemy.Column
+
+Return equivalent SQL column for the DuckDB dialect.
+
+Unlike [`_to_sql_sqlite()`](#pudl.metadata.classes.Field._to_sql_sqlite), there is no `check_types` block here at
+all: DuckDB is statically typed, so a column declared e.g. `BIGINT`
+structurally can’t hold a string value. The `TYPEOF`/`DATETIME`/`GLOB`
+checks built for SQLite exist specifically to compensate for SQLite’s
+dynamic typing, and have no analog under DuckDB’s native column types.
+
+#### encode(col: [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series), dtype: [pudl.metadata.dtypes.PandasDtype](../dtypes/index.html.md#pudl.metadata.dtypes.PandasDtype) | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [pandas.Series](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html#pandas.Series)
 
 Recode the Field if it has an associated encoder.
 
@@ -442,7 +457,7 @@ Builds a typed frictionless Field via `Field.from_descriptor()` so that the
 PUDL’s `geometry` type has no frictionless equivalent and falls back to
 `"string"` with a custom `"geometry_format": "wkt"` annotation.
 
-#### to_pandera_column(use_pandas_backend: [bool](https://docs.python.org/3/library/functions.html#bool)) → pandera.polars.Column
+#### to_pandera_column(use_pandas_backend: [bool](https://docs.python.org/3/builtins/functions.html#bool)) → pandera.polars.Column | pandera.pandas.Column
 
 Encode this field def as a Pandera column.
 
@@ -456,9 +471,7 @@ See [https://specs.frictionlessdata.io/table-schema/#foreign-keys](https://specs
 
 #### resource *: [SnakeCase](#pudl.metadata.classes.SnakeCase)*
 
-#### fields *: [StrictList](#pudl.metadata.classes.StrictList)[[SnakeCase](#pudl.metadata.classes.SnakeCase)]*
-
-#### \_check_unique
+#### fields *: Annotated[[StrictList](#pudl.metadata.classes.StrictList)[[SnakeCase](#pudl.metadata.classes.SnakeCase)], AfterValidator([\_check_unique](#pudl.metadata.classes.Schema._check_unique))]*
 
 ### *class* pudl.metadata.classes.ForeignKey(/, \*\*data: Any)
 
@@ -468,15 +481,13 @@ Foreign key (resource.schema.foreign_keys[…]).
 
 See [https://specs.frictionlessdata.io/table-schema/#foreign-keys](https://specs.frictionlessdata.io/table-schema/#foreign-keys).
 
-#### fields *: [StrictList](#pudl.metadata.classes.StrictList)[[SnakeCase](#pudl.metadata.classes.SnakeCase)]*
+#### fields *: Annotated[[StrictList](#pudl.metadata.classes.StrictList)[[SnakeCase](#pudl.metadata.classes.SnakeCase)], AfterValidator([\_check_unique](#pudl.metadata.classes.Schema._check_unique))]*
 
 #### reference *: [ForeignKeyReference](#pudl.metadata.classes.ForeignKeyReference)*
 
-#### \_check_unique
-
 #### *classmethod* \_check_fields_equal_length(value, info: [pydantic.ValidationInfo](https://pydantic.dev/docs/validation/latest/api/pydantic-core/pydantic_core_schema/#pydantic_core.core_schema.ValidationInfo))
 
-#### is_simple() → [bool](https://docs.python.org/3/library/functions.html#bool)
+#### is_simple() → [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 Indicate whether the FK relationship contains a single column.
 
@@ -484,7 +495,7 @@ Indicate whether the FK relationship contains a single column.
 
 Return equivalent SQL Foreign Key.
 
-#### to_frictionless() → [dict](https://docs.python.org/3/library/stdtypes.html#dict)
+#### to_frictionless() → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
 Convert to a frictionless foreign key descriptor dict.
 
@@ -498,15 +509,26 @@ See [https://specs.frictionlessdata.io/table-schema](https://specs.frictionlessd
 
 #### fields *: [StrictList](#pudl.metadata.classes.StrictList)[[Field](#pudl.metadata.classes.Field)]*
 
-#### missing_values *: [list](https://docs.python.org/3/library/stdtypes.html#list)[pydantic.StrictStr]* *= ['']*
+#### missing_values *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[pydantic.StrictStr]* *= ['']*
 
-#### primary_key *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[SnakeCase](#pudl.metadata.classes.SnakeCase)]* *= []*
+#### primary_key *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[SnakeCase](#pudl.metadata.classes.SnakeCase)]* *= []*
 
-#### foreign_keys *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[ForeignKey](#pudl.metadata.classes.ForeignKey)]* *= []*
+#### foreign_keys *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[ForeignKey](#pudl.metadata.classes.ForeignKey)]* *= []*
+
+#### pk_check_chunk_field *: [SnakeCase](#pudl.metadata.classes.SnakeCase) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
+
+Primary-key column to chunk primary-key uniqueness checks by, if any.
+
+A date/datetime column is always chunked by calendar year; any other column is
+chunked by exact distinct value. See `Resource._chunk_filters`.
 
 #### \_check_unique
 
-#### *classmethod* \_check_field_names_unique(fields: [list](https://docs.python.org/3/library/stdtypes.html#list)[[Field](#pudl.metadata.classes.Field)])
+#### *classmethod* \_check_field_names_unique(fields: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Field](#pudl.metadata.classes.Field)])
+
+#### *classmethod* \_check_pk_check_chunk_field_in_primary_key(pk_check_chunk_field, info: [pydantic.ValidationInfo](https://pydantic.dev/docs/validation/latest/api/pydantic-core/pydantic_core_schema/#pydantic_core.core_schema.ValidationInfo))
+
+Verify that pk_check_chunk_field, if set, is part of the primary key.
 
 #### *classmethod* \_check_primary_key_in_fields(pk, info: [pydantic.ValidationInfo](https://pydantic.dev/docs/validation/latest/api/pydantic-core/pydantic_core_schema/#pydantic_core.core_schema.ValidationInfo))
 
@@ -516,7 +538,7 @@ Verify that all primary key elements also appear in the schema fields.
 
 Verify that all foreign key elements also appear in the schema fields.
 
-#### to_pandera() → pandera.polars.DataFrameSchema
+#### to_pandera() → pandera.polars.DataFrameSchema | pandera.pandas.DataFrameSchema
 
 Turn PUDL Schema into Pandera schema, so dagster can understand it.
 
@@ -534,11 +556,11 @@ See [https://specs.frictionlessdata.io/data-package/#licenses](https://specs.fri
 
 #### path *: [pydantic.AnyHttpUrl](https://pydantic.dev/docs/validation/latest/api/pydantic/networks/#pydantic.networks.AnyHttpUrl)*
 
-#### *static* dict_from_id(x: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [dict](https://docs.python.org/3/library/stdtypes.html#dict)
+#### *static* dict_from_id(x: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
 Construct dictionary from PUDL identifier.
 
-#### *classmethod* from_id(x: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [License](#pudl.metadata.classes.License)
+#### *classmethod* from_id(x: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [License](#pudl.metadata.classes.License)
 
 Construct from PUDL identifier.
 
@@ -552,25 +574,25 @@ See [https://specs.frictionlessdata.io/data-package/#contributors](https://specs
 
 #### title *: [String](#pudl.metadata.classes.String)*
 
-#### path *: [pydantic.AnyHttpUrl](https://pydantic.dev/docs/validation/latest/api/pydantic/networks/#pydantic.networks.AnyHttpUrl) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### path *: [pydantic.AnyHttpUrl](https://pydantic.dev/docs/validation/latest/api/pydantic/networks/#pydantic.networks.AnyHttpUrl) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### email *: pydantic.EmailStr | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### email *: pydantic.EmailStr | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### roles *: [list](https://docs.python.org/3/library/stdtypes.html#list)[Literal['author', 'contributor', 'maintainer', 'publisher', 'wrangler']]* *= ['contributor']*
+#### roles *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[Literal['author', 'contributor', 'maintainer', 'publisher', 'wrangler']]* *= ['contributor']*
 
 #### zenodo_role *: Literal['contact person', 'data collector', 'data curator', 'data manager', 'distributor', 'editor', 'hosting institution', 'other', 'producer', 'project leader', 'project member', 'registration agency', 'registration authority', 'related person', 'researcher', 'rights holder', 'sponsor', 'supervisor', 'work package leader']* *= 'project member'*
 
-#### organization *: [String](#pudl.metadata.classes.String) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### organization *: [String](#pudl.metadata.classes.String) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### orcid *: [String](#pudl.metadata.classes.String) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### orcid *: [String](#pudl.metadata.classes.String) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### name *: [String](#pudl.metadata.classes.String) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### name *: [String](#pudl.metadata.classes.String) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### *static* dict_from_id(x: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [dict](https://docs.python.org/3/library/stdtypes.html#dict)
+#### *static* dict_from_id(x: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
 Construct dictionary from PUDL identifier.
 
-#### *classmethod* from_id(x: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [Contributor](#pudl.metadata.classes.Contributor)
+#### *classmethod* from_id(x: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [Contributor](#pudl.metadata.classes.Contributor)
 
 Construct from PUDL identifier.
 
@@ -603,45 +625,45 @@ See [https://specs.frictionlessdata.io/data-package/#sources](https://specs.fric
 
 #### description *: [String](#pudl.metadata.classes.String)*
 
-#### keywords *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= []*
+#### keywords *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= []*
 
 #### path *: [pydantic.AnyHttpUrl](https://pydantic.dev/docs/validation/latest/api/pydantic/networks/#pydantic.networks.AnyHttpUrl)*
 
-#### contributors *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[Contributor](#pudl.metadata.classes.Contributor)]* *= None*
+#### contributors *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Contributor](#pudl.metadata.classes.Contributor)]*
 
 #### license_raw *: [License](#pudl.metadata.classes.License)*
 
 #### license_pudl *: [License](#pudl.metadata.classes.License)*
 
-#### concept_doi *: [pudl.workspace.datastore.ZenodoDoi](../../workspace/datastore/index.md#pudl.workspace.datastore.ZenodoDoi) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### concept_doi *: [pudl.workspace.datastore.ZenodoDoi](../../workspace/datastore/index.html.md#pudl.workspace.datastore.ZenodoDoi) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### working_partitions *: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[SnakeCase](#pudl.metadata.classes.SnakeCase), Any]*
+#### working_partitions *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[SnakeCase](#pudl.metadata.classes.SnakeCase), Any]*
 
-#### source_file_dict *: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[SnakeCase](#pudl.metadata.classes.SnakeCase), Any]*
+#### source_file_dict *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[SnakeCase](#pudl.metadata.classes.SnakeCase), Any]*
 
-#### email *: pydantic.EmailStr | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### email *: pydantic.EmailStr | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### get_resource_ids() → [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+#### get_resource_ids() → [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 Compile list of resource IDs associated with this data source.
 
-#### get_temporal_partitions() → [list](https://docs.python.org/3/library/stdtypes.html#list)
+#### get_temporal_partitions() → [list](https://docs.python.org/3/builtins/stdtypes.html#list)
 
 Return a list of temporal partitions encoding the time span covered by the data source.
 
-#### get_temporal_coverage(partitions: [dict](https://docs.python.org/3/library/stdtypes.html#dict) = None) → [str](https://docs.python.org/3/library/stdtypes.html#str)
+#### get_temporal_coverage(partitions: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict) | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 Return a string describing the time span covered by the data source.
 
-#### add_datastore_metadata(datastore: [pudl.workspace.datastore.Datastore](../../workspace/datastore/index.md#pudl.workspace.datastore.Datastore) | [None](https://docs.python.org/3/library/constants.html#None) = None) → [None](https://docs.python.org/3/library/constants.html#None)
+#### add_datastore_metadata(datastore: [pudl.workspace.datastore.Datastore](../../workspace/datastore/index.html.md#pudl.workspace.datastore.Datastore) | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [None](https://docs.python.org/3/builtins/constants.html#None)
 
 Get source file metadata from the datastore.
 
-#### to_rst(docs_dir: pydantic.DirectoryPath, source_resources: [list](https://docs.python.org/3/library/stdtypes.html#list)[[Resource](#pudl.metadata.classes.Resource)], extra_resources: [list](https://docs.python.org/3/library/stdtypes.html#list)[[Resource](#pudl.metadata.classes.Resource)], output_path: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None) = None, datastore: [pudl.workspace.datastore.Datastore](../../workspace/datastore/index.md#pudl.workspace.datastore.Datastore) | [None](https://docs.python.org/3/library/constants.html#None) = None) → [None](https://docs.python.org/3/library/constants.html#None)
+#### to_rst(docs_dir: pydantic.DirectoryPath, source_resources: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Resource](#pudl.metadata.classes.Resource)], extra_resources: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Resource](#pudl.metadata.classes.Resource)], output_path: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, datastore: [pudl.workspace.datastore.Datastore](../../workspace/datastore/index.html.md#pudl.workspace.datastore.Datastore) | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [None](https://docs.python.org/3/builtins/constants.html#None)
 
 Output a representation of the data source in RST for documentation.
 
-#### to_frictionless() → [dict](https://docs.python.org/3/library/stdtypes.html#dict)
+#### to_frictionless() → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
 Serialize to a frictionless data source descriptor.
 
@@ -651,11 +673,11 @@ standard source fields.  PUDL-specific fields (`name`,
 `license_pudl`, `contributors`) are included as extensions and
 are preserved by the frictionless library.
 
-#### *static* dict_from_id(x: [str](https://docs.python.org/3/library/stdtypes.html#str), sources: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]) → [dict](https://docs.python.org/3/library/stdtypes.html#dict)
+#### *static* dict_from_id(x: [str](https://docs.python.org/3/builtins/stdtypes.html#str), sources: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
 Look up the source by source name in the metadata.
 
-#### *classmethod* from_id(x: [str](https://docs.python.org/3/library/stdtypes.html#str), sources: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any] = SOURCES) → [DataSource](#pudl.metadata.classes.DataSource)
+#### *classmethod* from_id(x: [str](https://docs.python.org/3/builtins/stdtypes.html#str), sources: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any] = SOURCES) → [DataSource](#pudl.metadata.classes.DataSource)
 
 Construct Source by source name in the metadata.
 
@@ -707,15 +729,17 @@ Bases: [`PudlMeta`](#pudl.metadata.classes.PudlMeta)
 
 Container to describe what foreign key rules look like.
 
-#### field_id_lists *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]]* *= None*
+#### field_id_lists *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]]*
 
-#### exclude_ids *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= None*
+#### exclude_ids *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
-#### field_ids *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= None*
+#### field_ids *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
-#### primary_key_ids *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= None*
+#### primary_key_ids *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 #### foreign_key_rules *: [PudlResourceDescriptor.PudlSchemaDescriptor.PudlForeignKeyRules](#pudl.metadata.classes.PudlResourceDescriptor.PudlSchemaDescriptor.PudlForeignKeyRules)*
+
+#### pk_check_chunk_field *: [SnakeCase](#pudl.metadata.classes.SnakeCase) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 #### *class* PudlCodeMetadata(/, \*\*data: Any)
 
@@ -731,17 +755,17 @@ The DataFrame we use to represent code/label/description associations.
 
 #### code *: pandera.pandas.typing.Series[Any]*
 
-#### label *: pandera.pandas.typing.Series[[str](https://docs.python.org/3/library/stdtypes.html#str)] | [None](https://docs.python.org/3/library/constants.html#None)*
+#### label *: pandera.pandas.typing.Series[[str](https://docs.python.org/3/builtins/stdtypes.html#str)] | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
-#### description *: pandera.pandas.typing.Series[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### description *: pandera.pandas.typing.Series[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
-#### operational_status *: pandera.pandas.typing.Series[[str](https://docs.python.org/3/library/stdtypes.html#str)] | [None](https://docs.python.org/3/library/constants.html#None)*
+#### operational_status *: pandera.pandas.typing.Series[[str](https://docs.python.org/3/builtins/stdtypes.html#str)] | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 #### df *: pandera.pandas.typing.DataFrame[[PudlResourceDescriptor.PudlCodeMetadata.CodeDataFrame](#pudl.metadata.classes.PudlResourceDescriptor.PudlCodeMetadata.CodeDataFrame)]*
 
-#### code_fixes *: [dict](https://docs.python.org/3/library/stdtypes.html#dict)*
+#### code_fixes *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)*
 
-#### ignored_codes *: [list](https://docs.python.org/3/library/stdtypes.html#list)* *= []*
+#### ignored_codes *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)* *= []*
 
 #### model_config
 
@@ -762,14 +786,14 @@ unset.  You must specify [`PudlResourceDescriptor.description`](#pudl.metadata.c
 dictionary, but you do not have to put anything in it so long as the resource id
 follows the standard pattern.
 
-#### table_type_code *: Literal['assn', 'codes', 'entity', 'scd', 'timeseries', 'forensics'] | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### table_type_code *: Literal['assn', 'codes', 'entity', 'scd', 'timeseries', 'forensics'] | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Indicates the type of asset stored in this resource.
 
 If None or otherwise left unset, will be filled in with a default type parsed
 from the resource id string.
 
-#### timeseries_resolution_code *: Literal['quarterly', 'yearly', 'monthly', 'hourly'] | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### timeseries_resolution_code *: Literal['quarterly', 'yearly', 'monthly', 'hourly'] | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 If this resource has
 [`table_type_code`](#pudl.metadata.classes.PudlResourceDescriptor.PudlDescriptionComponents.table_type_code)
@@ -778,13 +802,13 @@ timeseries, indicates the temporal resolution, otherwise None.  If
 timeseries and this value is None or otherwise left unset, will be filled in
 with a default resolution parsed from the resource id string.
 
-#### layer_code *: Literal['raw', '_core', 'core', 'out', 'out_narrow', 'test'] | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### layer_code *: Literal['raw', '_core', 'core', 'out', 'out_narrow', 'test'] | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Indicates the degree of processing applied to the data in this resource.  If
 None or otherwise left unset, will be filled in with a default layer parsed from
 the resource id string.
 
-#### source_code *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### source_code *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Indicates the source we wish to display for this resource; distinct from
 [`PudlResourceDescriptor.source_ids`](#pudl.metadata.classes.PudlResourceDescriptor.source_ids) because here we want the majority
@@ -795,7 +819,7 @@ used for this resource.  If set, should be a known data source shortcode like
 left unset, will be filled in with a default source parsed from the resource id
 string.
 
-#### usage_warnings *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str) | [dict](https://docs.python.org/3/library/stdtypes.html#dict)] | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### usage_warnings *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str) | [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)] | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 List of string keys (for common warnings; see [`warnings`](https://docs.python.org/3/library/warnings.html#module-warnings)) and dicts (for
 custom warnings) stating necessary precautions for using this resource.
@@ -814,7 +838,7 @@ encounter, and list lighter or edge-case problems in
 The list can contain two kinds of entries:
 
 * a string, which should match one of the keys in
-  [`USAGE_WARNINGS`](../warnings/index.md#pudl.metadata.warnings.USAGE_WARNINGS)
+  [`USAGE_WARNINGS`](../warnings/index.html.md#pudl.metadata.warnings.USAGE_WARNINGS)
 * a dict, which should contain two keys:
   * “type” - a short code for the warning, which doesn’t need to be unique and
     will only appear in preview & debugging tooling, not to users
@@ -834,7 +858,7 @@ warnings.
 If None or otherwise left unset, will be filled in with auto warnings only. If
 no auto warnings apply, hides the Usage Warnings section entirely.
 
-#### availability_offset *: [int](https://docs.python.org/3/library/functions.html#int)* *= 0*
+#### availability_offset *: [int](https://docs.python.org/3/builtins/functions.html#int)* *= 0*
 
 Partition offset of most recent data available from that claimed by the data
 source.
@@ -847,7 +871,7 @@ monthly output tables receive data from the new year as soon as it is
 added to the source, the annual output tables aren’t updated until the
 following year.
 
-#### availability_text *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### availability_text *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Most recent data available. If None or otherwise left unset, will be
 filled in with the most recent partition listed in the row counts file
@@ -859,7 +883,7 @@ partitions.
 Generally only set when a discontinued table does not use temporal partitioning
 in the row counts file, but we still know when its freshest data was from.
 
-#### additional_summary_text *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### additional_summary_text *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 A brief (~one-line) description of the contents of this resource.
 If None or otherwise left unset, will be left blank.
@@ -878,14 +902,14 @@ appropriate for this resource:
   value should be a complete sentence summarizing the contents of this resource
   at a similar level of detail.
 
-#### additional_layer_text *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### additional_layer_text *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 Unusual details about this resource’s level of processing that don’t fall
 into the normal definition of raw/core/_core/out/etc.  If None or otherwise left
 unset, will be left blank.  This should only be set in truly obscure situations.
 If set, should be a complete sentence.
 
-#### additional_source_text *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### additional_source_text *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 A brief refinement on the source data for this table, such as indicating the
 Schedule or other section number.  If None or otherwise left unset, will be left
@@ -893,7 +917,7 @@ blank.  If set, should make sense when displayed directly after the title of a
 datasource (see `source_descriptions`);
 parentheticals work best here.
 
-#### additional_primary_key_text *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### additional_primary_key_text *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 For resources with no primary key, a brief summary of what each row contains,
 and perhaps why a primary key doesn’t make sense for this table.  If None or
@@ -905,7 +929,7 @@ primary key is available,
 [`additional_primary_key_text`](#pudl.metadata.classes.PudlResourceDescriptor.PudlDescriptionComponents.additional_primary_key_text)
 will appear after the comma-delimited list of primary key columns.
 
-#### additional_details_text *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### additional_details_text *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 All other information about this resource’s construction and intended use,
 including guidelines and recommendations for best results.  If None or otherwise
@@ -917,25 +941,27 @@ the Additional Details section of the preview.
 
 May also include more-detailed explanations of listed usage warnings.
 
-#### title *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### title *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### description *: [PudlResourceDescriptor.PudlDescriptionComponents](#pudl.metadata.classes.PudlResourceDescriptor.PudlDescriptionComponents) | [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### description *: [PudlResourceDescriptor.PudlDescriptionComponents](#pudl.metadata.classes.PudlResourceDescriptor.PudlDescriptionComponents) | [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
-#### schema_ *: [PudlResourceDescriptor.PudlSchemaDescriptor](#pudl.metadata.classes.PudlResourceDescriptor.PudlSchemaDescriptor)* *= None*
+#### schema_ *: [PudlResourceDescriptor.PudlSchemaDescriptor](#pudl.metadata.classes.PudlResourceDescriptor.PudlSchemaDescriptor)*
 
-#### encoder *: [PudlResourceDescriptor.PudlCodeMetadata](#pudl.metadata.classes.PudlResourceDescriptor.PudlCodeMetadata) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### encoder *: [PudlResourceDescriptor.PudlCodeMetadata](#pudl.metadata.classes.PudlResourceDescriptor.PudlCodeMetadata) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### source_ids *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= None*
+#### source_ids *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
-#### etl_group_id *: [str](https://docs.python.org/3/library/stdtypes.html#str)* *= None*
+#### etl_group_id *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
-#### field_namespace_id *: [str](https://docs.python.org/3/library/stdtypes.html#str)* *= None*
+#### field_namespace_id *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
-#### create_database_schema *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= True*
+#### create_database_schema *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= True*
 
-#### path *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### path *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### extrapaths *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)] | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### extrapaths *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)] | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
+
+#### dbt_source *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)* *= 'pudl'*
 
 ### *class* pudl.metadata.classes.Resource(/, \*\*data: Any)
 
@@ -956,7 +982,7 @@ A simple example illustrates the conversion to SQLAlchemy objects.
 >>> resource = Resource(name='a', schema=schema, description='A')
 >>> table = resource.to_sql()
 >>> table.columns.x
-Column('x', Integer(), ForeignKey('b.x'), CheckConstraint(...), table=<a>, primary_key=True, nullable=False, comment='X')
+Column('x', BigInteger(), ForeignKey('b.x'), CheckConstraint(...), table=<a>, primary_key=True, nullable=False, comment='X')
 >>> table.columns.y
 Column('y', Text(), ForeignKey('b.y'), CheckConstraint(...), table=<a>, comment='Y')
 ```
@@ -1082,7 +1108,7 @@ except for `year` fields which can be integer.
 
 #### name *: [SnakeCase](#pudl.metadata.classes.SnakeCase)*
 
-#### title *: [String](#pudl.metadata.classes.String) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### title *: [String](#pudl.metadata.classes.String) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 #### description *: [String](#pudl.metadata.classes.String)*
 
@@ -1090,31 +1116,33 @@ except for `year` fields which can be integer.
 
 #### schema *: [Schema](#pudl.metadata.classes.Schema)*
 
-#### format_ *: [String](#pudl.metadata.classes.String) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### format_ *: [String](#pudl.metadata.classes.String) | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
-#### mediatype *: [String](#pudl.metadata.classes.String) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### mediatype *: [String](#pudl.metadata.classes.String) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### dialect *: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [str](https://docs.python.org/3/library/stdtypes.html#str)] | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### dialect *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)] | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### contributors *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[Contributor](#pudl.metadata.classes.Contributor)]* *= []*
+#### contributors *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Contributor](#pudl.metadata.classes.Contributor)]* *= []*
 
-#### licenses *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[License](#pudl.metadata.classes.License)]* *= []*
+#### licenses *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[License](#pudl.metadata.classes.License)]* *= []*
 
-#### sources *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[DataSource](#pudl.metadata.classes.DataSource)]* *= []*
+#### sources *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[DataSource](#pudl.metadata.classes.DataSource)]* *= []*
 
-#### keywords *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[String](#pudl.metadata.classes.String)]* *= []*
+#### keywords *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[String](#pudl.metadata.classes.String)]* *= []*
 
-#### encoder *: [Encoder](#pudl.metadata.classes.Encoder) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### encoder *: [Encoder](#pudl.metadata.classes.Encoder) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### path *: [str](https://docs.python.org/3/library/stdtypes.html#str)* *= None*
+#### path *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
-#### extrapaths *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)] | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### extrapaths *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)] | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### field_namespace *: [FieldNamespace](#pudl.metadata.classes.FieldNamespace) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### field_namespace *: [FieldNamespace](#pudl.metadata.classes.FieldNamespace) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### etl_group *: [EtlGroup](#pudl.metadata.classes.EtlGroup) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### etl_group *: [EtlGroup](#pudl.metadata.classes.EtlGroup) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### create_database_schema *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= True*
+#### dbt_source *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)* *= 'pudl'*
+
+#### create_database_schema *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= True*
 
 #### \_check_unique
 
@@ -1132,11 +1160,11 @@ in the docs, only in the .rst files the hyperlinks.
 
 #### *classmethod* \_check_harvest_primary_key(value, info: [pydantic.ValidationInfo](https://pydantic.dev/docs/validation/latest/api/pydantic-core/pydantic_core_schema/#pydantic_core.core_schema.ValidationInfo))
 
-#### *static* dict_from_id(resource_id: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [dict](https://docs.python.org/3/library/stdtypes.html#dict)
+#### *static* dict_from_id(resource_id: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
 Construct dictionary from PUDL identifier (resource.name).
 
-#### *static* \_resolve_references_from_resource_descriptor(resource_id: [str](https://docs.python.org/3/library/stdtypes.html#str), descriptor: [PudlResourceDescriptor](#pudl.metadata.classes.PudlResourceDescriptor)) → [dict](https://docs.python.org/3/library/stdtypes.html#dict)
+#### *static* \_resolve_references_from_resource_descriptor(resource_id: [str](https://docs.python.org/3/builtins/stdtypes.html#str), descriptor: [PudlResourceDescriptor](#pudl.metadata.classes.PudlResourceDescriptor)) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
 Partially constructs a Resource-shaped dict from a PudlResourceDescriptor.
 
@@ -1153,7 +1181,7 @@ Partially constructs a Resource-shaped dict from a PudlResourceDescriptor.
 
 **Does not compute** resource description text and field encoders.
 
-#### *static* dict_from_resource_descriptor(resource_id: [str](https://docs.python.org/3/library/stdtypes.html#str), descriptor: [PudlResourceDescriptor](#pudl.metadata.classes.PudlResourceDescriptor)) → [dict](https://docs.python.org/3/library/stdtypes.html#dict)
+#### *static* dict_from_resource_descriptor(resource_id: [str](https://docs.python.org/3/builtins/stdtypes.html#str), descriptor: [PudlResourceDescriptor](#pudl.metadata.classes.PudlResourceDescriptor)) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
 Get a Resource-shaped dict from a PudlResourceDescriptor.
 
@@ -1169,21 +1197,39 @@ Get a Resource-shaped dict from a PudlResourceDescriptor.
 * schema.foreign_keys: Foreign keys are fetched by resource name.
 * description: Full description text block is rendered from its component parts.
 
-#### *classmethod* from_id(x: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [Resource](#pudl.metadata.classes.Resource)
+#### *classmethod* from_id(x: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [Resource](#pudl.metadata.classes.Resource)
 
 Construct from PUDL identifier (resource.name).
 
-#### get_field(name: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [Field](#pudl.metadata.classes.Field)
+#### get_field(name: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [Field](#pudl.metadata.classes.Field)
 
 Return field with the given name if it’s part of the Resources.
 
-#### get_field_names() → [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+#### get_field_names() → [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 Return a list of all the field names in the resource schema.
 
-#### to_sql(metadata: sqlalchemy.MetaData = None, check_types: [bool](https://docs.python.org/3/library/functions.html#bool) = True, check_values: [bool](https://docs.python.org/3/library/functions.html#bool) = True) → sqlalchemy.Table
+#### to_sql(metadata: sqlalchemy.MetaData | [None](https://docs.python.org/3/builtins/constants.html#None) = None, dialect: Literal['sqlite', 'duckdb'] = 'sqlite', check_types: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, check_values: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, include_foreign_keys: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True) → sqlalchemy.Table
 
 Return equivalent SQL Table.
+
+* **Parameters:**
+  * **metadata** – SQLAlchemy metadata to attach the table to.
+  * **dialect** – passed through to each field’s [`Field.to_sql()`](#pudl.metadata.classes.Field.to_sql).
+  * **check_types** – passed through to each field’s [`Field.to_sql()`](#pudl.metadata.classes.Field.to_sql).
+    Ignored under the `duckdb` dialect (see [`Field._to_sql_duckdb()`](#pudl.metadata.classes.Field._to_sql_duckdb)).
+  * **check_values** – passed through to each field’s [`Field.to_sql()`](#pudl.metadata.classes.Field.to_sql).
+  * **include_foreign_keys** – if False, omit foreign key constraints entirely.
+    DuckDB enforces these at insert time by validating against the
+    referenced table while SQLite does not.
+
+The table itself gets a `comment` of [`description`](#pudl.metadata.classes.Resource.description), mirroring the
+per-column comments each field already gets from [`Field.to_sql()`](#pudl.metadata.classes.Field.to_sql).
+SQLite’s dialect has no table (or column) comment support at all
+(`supports_comments` is False), so `create_all()` silently drops it
+there – same as it already does for column comments. DuckDB does support
+table comments, so they’re written for real and visible via
+`duckdb_tables()`/`information_schema`.
 
 #### to_frictionless() → frictionless.Resource
 
@@ -1193,22 +1239,19 @@ Convert to a Frictionless Resource.
 
 Construct a PyArrow schema for the resource.
 
-#### to_duckdb_dtypes(conn: [duckdb.DuckDBPyConnection](https://duckdb.org/docs/lts/clients/python/reference/index.html#duckdb.DuckDBPyConnection)) → [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), duckdb.sqltypes.DuckDBPyType]
+#### to_duckdb_dtypes(conn: [duckdb.DuckDBPyConnection](https://duckdb.org/docs/lts/clients/python/reference/index.html#duckdb.DuckDBPyConnection)) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), duckdb.sqltypes.DuckDBPyType]
 
 Return Polars data type of each field by field name.
 
-#### to_polars_dtypes() → [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), polars.DataType]
+#### to_polars_dtypes() → polars.Schema
 
 Return Polars data type of each field by field name.
 
-#### to_pandas_dtypes(\*\*kwargs: Any) → [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [str](https://docs.python.org/3/library/stdtypes.html#str) | [pandas.CategoricalDtype](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.CategoricalDtype.html#pandas.CategoricalDtype)]
+#### to_pandas_dtypes() → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [pudl.metadata.dtypes.PandasDtype](../dtypes/index.html.md#pudl.metadata.dtypes.PandasDtype)]
 
 Return Pandas data type of each field by field name.
 
-* **Parameters:**
-  **kwargs** – Arguments to [`Field.to_pandas_dtype()`](#pudl.metadata.classes.Field.to_pandas_dtype).
-
-#### match_primary_key(names: [collections.abc.Iterable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable)[[str](https://docs.python.org/3/library/stdtypes.html#str)]) → [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [str](https://docs.python.org/3/library/stdtypes.html#str)] | [None](https://docs.python.org/3/library/constants.html#None)
+#### match_primary_key(names: [collections.abc.Iterable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)] | [None](https://docs.python.org/3/builtins/constants.html#None)
 
 Match primary key fields to input field names.
 
@@ -1218,10 +1261,10 @@ in which case periodic names may also match a basename with a smaller period.
 * **Parameters:**
   **names** – Field names.
 * **Raises:**
-  * [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – Field names are not unique.
-  * [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – Multiple field names match primary key field.
+  * [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – Field names are not unique.
+  * [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – Multiple field names match primary key field.
 * **Returns:**
-  The name matching each primary key field (if any) as a [`dict`](https://docs.python.org/3/library/stdtypes.html#dict),
+  The name matching each primary key field (if any) as a [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict),
   or `None` if not all primary key fields have a match.
 
 ### Examples
@@ -1259,7 +1302,7 @@ Traceback (most recent call last):
 ValueError: ... {'x_month', 'x_date'} match primary key field 'x_year'
 ```
 
-#### format_df(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame) | [geopandas.GeoDataFrame](https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.html#geopandas.GeoDataFrame) | [None](https://docs.python.org/3/library/constants.html#None) = None, \*\*kwargs: Any) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame) | [geopandas.GeoDataFrame](https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.html#geopandas.GeoDataFrame)
+#### format_df(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame) | [geopandas.GeoDataFrame](https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.html#geopandas.GeoDataFrame) | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame) | [geopandas.GeoDataFrame](https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.html#geopandas.GeoDataFrame)
 
 Format a dataframe according to the resources’s table schema.
 
@@ -1273,8 +1316,7 @@ Format a dataframe according to the resources’s table schema.
   ([`match_primary_key()`](#pudl.metadata.classes.Resource.match_primary_key)) or if `df=None`, an empty dataframe is returned.
 
 * **Parameters:**
-  * **df** – Dataframe to format.
-  * **kwargs** – Arguments to `Field.to_pandas_dtypes()`.
+  **df** – Dataframe to format.
 * **Returns:**
   Dataframe with column names and data types matching the resource fields.
 
@@ -1282,7 +1324,122 @@ Format a dataframe according to the resources’s table schema.
 
 Drop columns not in the DB schema and enforce specified types.
 
-#### aggregate_df(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), raised: [bool](https://docs.python.org/3/library/functions.html#bool) = False, error: [collections.abc.Callable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable) = None) → [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), [dict](https://docs.python.org/3/library/stdtypes.html#dict)]
+#### check_primary_key(data: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame) | [geopandas.GeoDataFrame](https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.html#geopandas.GeoDataFrame) | polars.LazyFrame) → [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[pandera.errors.SchemaError](https://pandera.readthedocs.io/en/stable/reference/generated/pandera.errors.SchemaError.html#pandera.errors.SchemaError)]
+
+Validate this resource’s primary key for uniqueness and non-nullness.
+
+Primary keys are validated to be unique and non-null. Returns every violation
+found as a list of [`pandera.errors.SchemaError`](https://pandera.readthedocs.io/en/stable/reference/generated/pandera.errors.SchemaError.html#pandera.errors.SchemaError) (empty list if none).
+Callers that want a hard failure (e.g. [`enforce_schema()`](#pudl.metadata.classes.Resource.enforce_schema) and
+[`pudl.helpers.get_parquet_table()`](../../helpers/index.html.md#pudl.helpers.get_parquet_table)) should check the returned list and raise
+themselves; a Dagster asset check instead combines it with other schema/content
+errors into one report rather than stopping at whichever is found first.
+
+For tables large enough that checking uniqueness in a single pass is
+impractical, the check is chunked by `self.schema.pk_check_chunk_field` when
+set – by calendar year if it’s a date/datetime column, by exact distinct value
+otherwise (see `_chunk_filters`). Only meaningful for a Polars `LazyFrame`;
+ignored for pandas/geopandas, which are already fully loaded into memory.
+
+* **Parameters:**
+  **data** – DataFrame, GeoDataFrame, or LazyFrame to check against the primary key
+  defined in this resource’s schema.
+* **Returns:**
+  List of [`pandera.errors.SchemaError`](https://pandera.readthedocs.io/en/stable/reference/generated/pandera.errors.SchemaError.html#pandera.errors.SchemaError) for each primary key violation
+  found (empty if none).
+
+#### \_check_primary_key_pandas(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame) | [geopandas.GeoDataFrame](https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.html#geopandas.GeoDataFrame)) → [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[pandera.errors.SchemaError](https://pandera.readthedocs.io/en/stable/reference/generated/pandera.errors.SchemaError.html#pandera.errors.SchemaError)]
+
+Check a pandas DataFrame for primary key uniqueness and non-nullness.
+
+Does not do any chunking, since pandas DataFrames are already fully loaded into
+memory.
+
+* **Parameters:**
+  **df** – DataFrame to check.
+* **Returns:**
+  List of [`pandera.errors.SchemaError`](https://pandera.readthedocs.io/en/stable/reference/generated/pandera.errors.SchemaError.html#pandera.errors.SchemaError) for each primary key violation
+  found (empty if none).
+
+#### \_check_primary_key_polars(lf: polars.LazyFrame) → [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[pandera.errors.SchemaError](https://pandera.readthedocs.io/en/stable/reference/generated/pandera.errors.SchemaError.html#pandera.errors.SchemaError)]
+
+Validate LazyFrame primary-key is unique and non-null.
+
+Uses a single group-by/count/filter reduction, run with `engine="streaming"`,
+to minimize memory usage. For tables large enough that checking uniqueness in
+a single pass is impractical, the check is chunked by
+`self.schema.pk_check_chunk_field` when set – by calendar year if it’s a
+date/datetime column, by exact distinct value otherwise.
+
+* **Parameters:**
+  **lf** – LazyFrame to check.
+* **Returns:**
+  List of [`pandera.errors.SchemaError`](https://pandera.readthedocs.io/en/stable/reference/generated/pandera.errors.SchemaError.html#pandera.errors.SchemaError) for each primary key violation
+  found (empty if none).
+
+#### *static* \_find_null_primary_keys(lf: polars.LazyFrame, primary_key: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]) → polars.DataFrame
+
+Return rows where any primary-key column is null.
+
+#### *static* \_find_duplicate_primary_keys(lf: polars.LazyFrame, primary_key: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]) → polars.DataFrame
+
+Return the primary-key combinations that appear more than once in `lf`.
+
+Uses a single group-by/count/filter reduction, run with `engine="streaming"`
+to minimize memory usage. For comparison, on the largest quarter of EQR
+transaction data (228M rows) this method uses ~33GB of memory and takes ~3.4s,
+versus ~109GB and 152s for pandera’s built-in check on the same data.
+
+* **Parameters:**
+  * **lf** – LazyFrame to check.
+  * **primary_key** – List of column names to check for uniqueness.
+* **Returns:**
+  DataFrame of primary-key combinations that appear more than once in `lf`.
+
+#### *static* \_chunk_filters(lf: polars.LazyFrame, pk_check_chunk_field: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [list](https://docs.python.org/3/builtins/stdtypes.html#list)[polars.Expr]
+
+Build filter expressions that partition `lf` by `pk_check_chunk_field`.
+
+Every filter is a literal comparison directly against `pk_check_chunk_field`’s
+own stored values – always a one-calendar-year range for date/datetime
+columns (chunking is annual only; no other granularity is supported), an
+equality comparison against each distinct value otherwise – never a derived
+expression. This matters for two reasons:
+
+1. Correctness: since `pk_check_chunk_field` is required to be part of the
+   primary key, two rows sharing a composite key necessarily share the
+   same value of it, so a boundary drawn directly on that column’s own
+   value can never split a duplicate pair across chunks. Deriving the
+   boundary from some other, only approximately-correlated column would
+   not have this guarantee – e.g. EPACEMS’ separately stored year
+   field reflects reporting period, not the UTC timestamp, and disagrees
+   with operating_datetime_utc.dt.year() for hundreds of rows a year
+   near timezone-shifted boundaries.
+2. Efficiency: a literal comparison against a stored column stays
+   eligible for Parquet row-group pruning, since Polars can compare it
+   directly to each row group’s min/max statistics without decoding any
+   data. A filter on a *derived* expression (e.g. .dt.year() == y)
+   cannot be pushed down the same way, so Polars must read and decode
+   every row group on every chunk iteration regardless of whether that
+   chunk’s rows are actually present. Measured on our billion-row table:
+   ~0.02s to select one year’s rows via a literal range filter, vs ~0.56s
+   via a .dt.year() filter for the same result.
+
+PUDL’s long time-series tables are written and physically stored in
+temporal (or, for core_ferceqr_\_transactions, filer) order, so this
+pruning is not theoretical: EPACEMS’ row groups are each confined to a
+single calendar year, and most of core_ferceqr_\_transactions’ row
+groups are confined to a single seller.
+
+#### \_duplicate_primary_key_error(duplicates: polars.DataFrame) → [pandera.errors.SchemaError](https://pandera.readthedocs.io/en/stable/reference/generated/pandera.errors.SchemaError.html#pandera.errors.SchemaError)
+
+Build a SchemaError describing duplicate primary-key combinations.
+
+#### \_null_primary_key_error(nulls: polars.DataFrame) → [pandera.errors.SchemaError](https://pandera.readthedocs.io/en/stable/reference/generated/pandera.errors.SchemaError.html#pandera.errors.SchemaError)
+
+Build a SchemaError describing null primary-key values.
+
+#### aggregate_df(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), raised: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, error: [collections.abc.Callable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable) | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)]
 
 Aggregate dataframe by primary key.
 
@@ -1319,14 +1476,14 @@ Each `stats` (dict) contains the following:
     and `e` is the original error.
     If provided, the returned value is reported instead of `e`.
 * **Raises:**
-  [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – A primary key is required for aggregating.
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – A primary key is required for aggregating.
 * **Returns:**
   The aggregated dataframe indexed by primary key fields,
   and an aggregation report (descripted above)
   that includes all aggregation errors and whether the result
   meets the resource’s and fields’ tolerance.
 
-#### \_build_aggregation_report(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), errors: [dict](https://docs.python.org/3/library/stdtypes.html#dict)) → [dict](https://docs.python.org/3/library/stdtypes.html#dict)
+#### \_build_aggregation_report(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), errors: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
 Build report from aggregation errors.
 
@@ -1336,7 +1493,7 @@ Build report from aggregation errors.
 * **Returns:**
   Aggregation report, as described in [`aggregate_df()`](#pudl.metadata.classes.Resource.aggregate_df).
 
-#### harvest_dfs(dfs: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)], aggregate: [bool](https://docs.python.org/3/library/functions.html#bool) = None, aggregate_kwargs: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any] = {}, format_kwargs: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any] = {}) → [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), [dict](https://docs.python.org/3/library/stdtypes.html#dict)]
+#### harvest_dfs(dfs: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)], aggregate: [bool](https://docs.python.org/3/builtins/functions.html#bool) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, aggregate_kwargs: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any] = {}, format_kwargs: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any] = {}) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)]
 
 Harvest from named dataframes.
 
@@ -1366,7 +1523,7 @@ If `aggregate=True`, rows are indexed by primary key fields.
   data types matching the resource fields, alongside an aggregation
   report.
 
-#### to_rst(docs_dir: pydantic.DirectoryPath, path: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [None](https://docs.python.org/3/library/constants.html#None)
+#### to_rst(docs_dir: pydantic.DirectoryPath, path: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [None](https://docs.python.org/3/builtins/constants.html#None)
 
 Output to an RST file.
 
@@ -1410,23 +1567,23 @@ in the order in which they need to be loaded into a database.
 
 #### name *: [String](#pudl.metadata.classes.String)*
 
-#### title *: [String](#pudl.metadata.classes.String) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### title *: [String](#pudl.metadata.classes.String) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### description *: [String](#pudl.metadata.classes.String) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### description *: [String](#pudl.metadata.classes.String) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### version *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### version *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-#### keywords *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[String](#pudl.metadata.classes.String)]* *= []*
+#### keywords *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[String](#pudl.metadata.classes.String)]* *= []*
 
 #### homepage *: [pydantic.AnyHttpUrl](https://pydantic.dev/docs/validation/latest/api/pydantic/networks/#pydantic.networks.AnyHttpUrl)*
 
 #### created *: [datetime.datetime](https://docs.python.org/3/library/datetime.html#datetime.datetime)*
 
-#### contributors *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[Contributor](#pudl.metadata.classes.Contributor)]* *= []*
+#### contributors *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Contributor](#pudl.metadata.classes.Contributor)]* *= []*
 
-#### sources *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[DataSource](#pudl.metadata.classes.DataSource)]* *= []*
+#### sources *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[DataSource](#pudl.metadata.classes.DataSource)]* *= []*
 
-#### licenses *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[License](#pudl.metadata.classes.License)]* *= []*
+#### licenses *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[License](#pudl.metadata.classes.License)]* *= []*
 
 #### resources *: [StrictList](#pudl.metadata.classes.StrictList)[[Resource](#pudl.metadata.classes.Resource)]*
 
@@ -1434,9 +1591,9 @@ in the order in which they need to be loaded into a database.
 
 Configuration for the model, should be a dictionary conforming to [ConfigDict][pydantic.config.ConfigDict].
 
-#### *classmethod* \_check_foreign_keys(resources: [list](https://docs.python.org/3/library/stdtypes.html#list)[[Resource](#pudl.metadata.classes.Resource)])
+#### *classmethod* \_check_foreign_keys(resources: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Resource](#pudl.metadata.classes.Resource)])
 
-#### *static* \_compile_from_resources(resources: [list](https://docs.python.org/3/library/stdtypes.html#list)[[Resource](#pudl.metadata.classes.Resource)]) → [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [list](https://docs.python.org/3/library/stdtypes.html#list)[Any]]
+#### *static* \_compile_from_resources(resources: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Resource](#pudl.metadata.classes.Resource)]) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [list](https://docs.python.org/3/builtins/stdtypes.html#list)[Any]]
 
 Compile deduplicated contributors, licenses, keywords, and sources from resources.
 
@@ -1453,12 +1610,12 @@ Package out of a collection of Resources, we want the Package to reflect the
 union of all the analogous values found in the Resources, but we don’t want
 any duplicates. We may also get values directly from the Package inputs.
 
-#### *classmethod* from_resource_ids(resource_ids: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str)] = tuple(sorted(RESOURCE_METADATA)), resolve_foreign_keys: [bool](https://docs.python.org/3/library/functions.html#bool) = False, excluded_etl_groups: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str)] = (), title: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None) = None, description: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None) = None, version: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None) = None) → [Package](#pudl.metadata.classes.Package)
+#### *classmethod* from_resource_ids(resource_ids: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...] = tuple(sorted(RESOURCE_METADATA)), resolve_foreign_keys: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, excluded_etl_groups: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...] = (), included_etl_groups: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...] = (), title: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, description: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, version: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, name: [str](https://docs.python.org/3/builtins/stdtypes.html#str) = 'pudl', extra_source_ids: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...] = ()) → [Package](#pudl.metadata.classes.Package)
 
 Construct a collection of Resources from PUDL identifiers (resource.name).
 
 Identify any fields that have foreign key relationships referencing the
-coding tables defined in [`pudl.metadata.codes`](../codes/index.md#module-pudl.metadata.codes) and if so, associate the
+coding tables defined in [`pudl.metadata.codes`](../codes/index.html.md#module-pudl.metadata.codes) and if so, associate the
 coding table’s encoder with those columns for later use cleaning them up.
 
 The result is cached, since we so often need to generate the metadata for
@@ -1472,11 +1629,23 @@ the full collection of PUDL tables.
     foreign keys.
   * **excluded_etl_groups** – Collection of ETL groups used to filter resources
     out of Package.
+  * **included_etl_groups** – Collection of ETL groups used to filter resources
+    in Package.
   * **title** – Human-readable title for the package.
   * **description** – Human-readable description of the package.
   * **version** – Version string for the package.
+  * **name** – Name of the datapackage.
+  * **extra_source_ids** – Data source IDs (keys of
+    [`pudl.metadata.sources.SOURCES`](../sources/index.html.md#pudl.metadata.sources.SOURCES)) to list in the package
+    level `sources` in addition to those compiled from the resources,
+    e.g. sources that are part of PUDL but have no tables yet. Needs to
+    be a tuple so that it is hashable for `lru_cache`.
 
-#### *static* get_etl_group_tables(etl_group: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+#### *static* \_extra_source_dicts(source_ids: [collections.abc.Iterable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]) → [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)]
+
+Look up explicitly requested data sources, rejecting unknown IDs.
+
+#### *static* get_etl_group_tables(etl_group: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 Get a sorted tuple of table names for an etl_group.
 
@@ -1485,66 +1654,75 @@ Get a sorted tuple of table names for an etl_group.
 * **Returns:**
   A sorted tuple of table names for the etl_group.
 
-#### get_resource(name: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [Resource](#pudl.metadata.classes.Resource)
+#### get_resource(name: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [Resource](#pudl.metadata.classes.Resource)
 
 Return the resource with the given name if it is in the Package.
 
-#### to_rst(docs_dir: pydantic.DirectoryPath, path: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [None](https://docs.python.org/3/library/constants.html#None)
+#### to_rst(docs_dir: pydantic.DirectoryPath, path: [pathlib.Path](https://docs.python.org/3/library/pathlib.html#pathlib.Path) | [None](https://docs.python.org/3/builtins/constants.html#None)) → [None](https://docs.python.org/3/builtins/constants.html#None)
 
 Output to an RST file.
 
-#### to_sql(check_types: [bool](https://docs.python.org/3/library/functions.html#bool) = True, check_values: [bool](https://docs.python.org/3/library/functions.html#bool) = True) → sqlalchemy.MetaData
+#### to_sql(dialect: Literal['sqlite', 'duckdb'] = 'sqlite', check_types: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, check_values: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True, include_foreign_keys: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True) → sqlalchemy.MetaData
 
 Return equivalent SQL MetaData.
+
+* **Parameters:**
+  * **dialect** – passed through to each resource’s [`Resource.to_sql()`](#pudl.metadata.classes.Resource.to_sql).
+  * **check_types** – passed through to each resource’s [`Resource.to_sql()`](#pudl.metadata.classes.Resource.to_sql).
+  * **check_values** – passed through to each resource’s [`Resource.to_sql()`](#pudl.metadata.classes.Resource.to_sql).
+  * **include_foreign_keys** – passed through to each resource’s
+    [`Resource.to_sql()`](#pudl.metadata.classes.Resource.to_sql).
 
 #### get_sorted_resources() → [StrictList](#pudl.metadata.classes.StrictList)[[Resource](#pudl.metadata.classes.Resource)]
 
 Get a list of sorted Resources.
 
-Currently Resources are listed in reverse alphabetical order based
-on their name which results in the following order to promote output
-tables to users and push intermediate tables to the bottom of the
-docs: output, core, intermediate.
-In the future we might want to have more fine grain control over how
-Resources are sorted.
+Currently Resources are listed in reverse alphabetical order based on their name
+which results in the following order to promote output tables to users and push
+intermediate tables to the bottom of the docs: output, core, intermediate. In
+the future we might want to have more fine grain control over how Resources are
+sorted.
 
 * **Returns:**
   A sorted list of resources.
 
-#### *property* encoders *: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[SnakeCase](#pudl.metadata.classes.SnakeCase), [Encoder](#pudl.metadata.classes.Encoder)]*
+#### *property* encoders *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[SnakeCase](#pudl.metadata.classes.SnakeCase), [Encoder](#pudl.metadata.classes.Encoder)]*
 
 Compile a mapping of field names to their encoders, if they exist.
 
 This dictionary will be used many times, so it makes sense to build it once
 when the Package is instantiated so it can be reused.
 
-#### encode(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), copy: [bool](https://docs.python.org/3/library/functions.html#bool) = True) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### encode(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Clean up all coded columns in a dataframe based on PUDL coding tables.
 
-Running with `copy=False` is intended for memory-intensive data frames where no
-upstream process retains a reference to the data. Use care with this option,
-and keep an eye out for spooky data changes showing up in unexpected places.
-
 * **Parameters:**
-  * **df** – DataFrame whose code columns are being cleaned up.
-  * **copy** – (Default True) Return a copy, making no changes to the original data.
+  **df** – DataFrame whose code columns are being cleaned up.
 * **Returns:**
   A dataframe with clean code columns.
 
-#### to_frictionless(exclude_pattern: [str](https://docs.python.org/3/library/stdtypes.html#str) | [re.Pattern](https://docs.python.org/3/library/re.html#re.Pattern)[[str](https://docs.python.org/3/library/stdtypes.html#str)] | [None](https://docs.python.org/3/library/constants.html#None) = None, include_pattern: [str](https://docs.python.org/3/library/stdtypes.html#str) | [re.Pattern](https://docs.python.org/3/library/re.html#re.Pattern)[[str](https://docs.python.org/3/library/stdtypes.html#str)] | [None](https://docs.python.org/3/library/constants.html#None) = None) → frictionless.Package
+#### to_frictionless() → frictionless.Package
 
 Convert to a Frictionless Datapackage.
 
-Allows filtering out specific resources by passing regex patterns to include
-or exclude resources by name. This is used to generate an independent
-‘datapackage.json’ file for `ferceqr` assets, which are distributed separately
-from the rest of PUDL. This method will only look for table names that exactly
-match the supplied patterns, not substring matches.
+The datapackage describes every resource in this package. Its contributors,
+licenses and keywords are compiled from just those resources, so a package like
+`ferceqr`, which is distributed separately from the rest of PUDL, gets an
+independent descriptor that lists only what it uses. Its sources are
+[`sources`](#pudl.metadata.classes.Package.sources): those compiled from the resources plus any listed explicitly
+when the package was built (see `extra_source_ids` in
+[`from_resource_ids()`](#pudl.metadata.classes.Package.from_resource_ids)).
 
-* **Parameters:**
-  * **exclude_pattern** – Exclude resources whose names exactly match this pattern.
-  * **include_pattern** – Only include resources whose names exactly match this pattern.
+### pudl.metadata.classes.FERCEQR_PACKAGE
+
+### pudl.metadata.classes.PUDL_SOURCES_WITHOUT_TABLES *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]* *= ('eia757a', 'ferc2', 'ferc6', 'ferc60')*
+
+Data sources that are part of PUDL but have no tables in the PUDL package (yet).
+
+They are listed explicitly in the package level `sources` so that downstream
+consumers of the metadata still learn about them. `ferceqr` is deliberately absent:
+it is distributed as its own package.
 
 ### pudl.metadata.classes.PUDL_PACKAGE
 
@@ -1555,6 +1733,38 @@ some of the class definitions below, but having it defined in the middle of this
 is kind of obscure, so it is imported in the \_\_init_\_.py for this subpackage and then
 imported in other modules from that more prominent location.
 
+### pudl.metadata.classes.DATAPACKAGES *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Package](#pudl.metadata.classes.Package)]*
+
+Registry of every datapackage PUDL distributes, keyed by package name.
+
+This is the single source of truth for which packages exist. Code that needs to see
+all of the tables, rather than the tables of one particular package, should go through
+this registry (or [`all_resources()`](#pudl.metadata.classes.all_resources) / [`find_resource()`](#pudl.metadata.classes.find_resource)) instead of naming
+individual packages, so that adding a package cannot leave a consumer behind.
+
+A resource may appear in more than one package. Nothing here assumes the packages are
+disjoint: lookups return the first match in registry order, and listings are
+deduplicated by resource name. A resource’s definition comes from `RESOURCE_METADATA`
+and does not depend on the package that contains it.
+
+### pudl.metadata.classes.all_resources() → [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Resource](#pudl.metadata.classes.Resource)]
+
+Return every resource in any registered datapackage, unique by name.
+
+Resources are listed in registry order, then in package order. A resource that
+appears in several packages is listed once, using its first occurrence.
+
+### pudl.metadata.classes.find_resource(name: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [Resource](#pudl.metadata.classes.Resource)
+
+Return the named resource from the first registered package containing it.
+
+Use this when you have a resource name but don’t know which package it belongs to.
+Code that is specific to one package, like building the PUDL SQLite database,
+should keep using that package directly.
+
+* **Raises:**
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – if no registered datapackage contains the resource.
+
 ### *class* pudl.metadata.classes.CodeMetadata(/, \*\*data: Any)
 
 Bases: [`PudlMeta`](#pudl.metadata.classes.PudlMeta)
@@ -1563,9 +1773,9 @@ A list of Encoders for standardizing and documenting categorical codes.
 
 Used to export static coding metadata to PUDL documentation automatically
 
-#### encoder_list *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[Encoder](#pudl.metadata.classes.Encoder)]* *= []*
+#### encoder_list *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Encoder](#pudl.metadata.classes.Encoder)]* *= []*
 
-#### *classmethod* from_code_ids(code_ids: [collections.abc.Iterable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable)[[str](https://docs.python.org/3/library/stdtypes.html#str)]) → [CodeMetadata](#pudl.metadata.classes.CodeMetadata)
+#### *classmethod* from_code_ids(code_ids: [collections.abc.Iterable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]) → [CodeMetadata](#pudl.metadata.classes.CodeMetadata)
 
 Construct a list of encoders from code dictionaries.
 
@@ -1573,6 +1783,6 @@ Construct a list of encoders from code dictionaries.
   **code_ids** – A list of Code PUDL identifiers, keys to entries in the
   CODE_METADATA dictionary.
 
-#### to_rst(top_dir: pydantic.DirectoryPath, csv_subdir: pydantic.DirectoryPath, rst_path: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [None](https://docs.python.org/3/library/constants.html#None)
+#### to_rst(top_dir: pydantic.DirectoryPath, csv_subdir: pydantic.DirectoryPath, rst_path: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [None](https://docs.python.org/3/builtins/constants.html#None)
 
 Iterate through encoders and output to an RST file.

@@ -126,7 +126,7 @@ combined-cycle unit and the gas-turbine.
 ... })
 >>> df_plant_part
     plant_id_eia           plant_part    unit_id_pudl    prime_mover_code    capacity_mw
-0              1           plant_unit               1                <NA>            200
+0              1           plant_unit               1                 NaN            200
 1              1    plant_prime_mover            <NA>                  GT            150
 ```
 
@@ -176,51 +176,60 @@ plant_parts_eia = MakePlantParts().execute(
 
 ## Attributes
 
-| [`logger`](#pudl.analysis.plant_parts_eia.logger)                                       |                                                                                                                  |
-|-----------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------|
-| [`PLANT_PARTS`](#pudl.analysis.plant_parts_eia.PLANT_PARTS)                             | this dictionary contains a key for each of the 'plant parts' that should end up                                  |
-| [`PLANT_PARTS_LITERAL`](#pudl.analysis.plant_parts_eia.PLANT_PARTS_LITERAL)             |                                                                                                                  |
-| [`IDX_TO_ADD`](#pudl.analysis.plant_parts_eia.IDX_TO_ADD)                               | list of additional columns to add to the id_cols in [`PLANT_PARTS`](#pudl.analysis.plant_parts_eia.PLANT_PARTS). |
-| [`IDX_OWN_TO_ADD`](#pudl.analysis.plant_parts_eia.IDX_OWN_TO_ADD)                       | list of additional columns beyond the [`IDX_TO_ADD`](#pudl.analysis.plant_parts_eia.IDX_TO_ADD) to add to the    |
-| [`SUM_COLS`](#pudl.analysis.plant_parts_eia.SUM_COLS)                                   | list of columns to sum when aggregating a table.                                                                 |
-| [`WTAVG_DICT`](#pudl.analysis.plant_parts_eia.WTAVG_DICT)                               | a dictionary of columns (keys) to perform weighted averages on and the weight                                    |
-| [`CONSISTENT_ATTRIBUTE_COLS`](#pudl.analysis.plant_parts_eia.CONSISTENT_ATTRIBUTE_COLS) | a list of column names to add as attributes when they are consistent into the                                    |
-| [`PRIORITY_ATTRIBUTES_DICT`](#pudl.analysis.plant_parts_eia.PRIORITY_ATTRIBUTES_DICT)   |                                                                                                                  |
-| [`MAX_MIN_ATTRIBUTES_DICT`](#pudl.analysis.plant_parts_eia.MAX_MIN_ATTRIBUTES_DICT)     |                                                                                                                  |
-| [`FIRST_COLS`](#pudl.analysis.plant_parts_eia.FIRST_COLS)                               |                                                                                                                  |
-| [`plant_parts_assets`](#pudl.analysis.plant_parts_eia.plant_parts_assets)               |                                                                                                                  |
+| [`logger`](#pudl.analysis.plant_parts_eia.logger)                    |                                                                                                                   |
+|----------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
+| [`PlantPartName`](#pudl.analysis.plant_parts_eia.PlantPartName)             | the names of the plant parts, which are the keys of [`PLANT_PARTS`](#pudl.analysis.plant_parts_eia.PLANT_PARTS). |
+| [`PLANT_PARTS`](#pudl.analysis.plant_parts_eia.PLANT_PARTS)               | this dictionary contains a key for each of the 'plant parts' that should end up                                   |
+| [`IDX_TO_ADD`](#pudl.analysis.plant_parts_eia.IDX_TO_ADD)                | List of additional columns to add to the id_cols in [`PLANT_PARTS`](#pudl.analysis.plant_parts_eia.PLANT_PARTS). |
+| [`IDX_OWN_TO_ADD`](#pudl.analysis.plant_parts_eia.IDX_OWN_TO_ADD)            | List of additional columns beyond the [`IDX_TO_ADD`](#pudl.analysis.plant_parts_eia.IDX_TO_ADD) to add to the   |
+| [`SUM_COLS`](#pudl.analysis.plant_parts_eia.SUM_COLS)                  | List of columns to sum when aggregating a table.                                                                  |
+| [`WTAVG_DICT`](#pudl.analysis.plant_parts_eia.WTAVG_DICT)                | Dict of columns (keys) to perform weighted averages on and weight column (values)                                 |
+| [`CONSISTENT_ATTRIBUTE_COLS`](#pudl.analysis.plant_parts_eia.CONSISTENT_ATTRIBUTE_COLS) | A list of column names to add as attributes when they are consistent into the                                     |
+| [`PRIORITY_ATTRIBUTES_DICT`](#pudl.analysis.plant_parts_eia.PRIORITY_ATTRIBUTES_DICT)  |                                                                                                                   |
+| [`AssignCol`](#pudl.analysis.plant_parts_eia.AssignCol)                 | a function that computes a new column from a dataframe, for `assign()`.                                           |
+| [`MAX_MIN_ATTRIBUTES_DICT`](#pudl.analysis.plant_parts_eia.MAX_MIN_ATTRIBUTES_DICT)   |                                                                                                                   |
+| [`FIRST_COLS`](#pudl.analysis.plant_parts_eia.FIRST_COLS)                |                                                                                                                   |
+| [`plant_parts_assets`](#pudl.analysis.plant_parts_eia.plant_parts_assets)        |                                                                                                                   |
 
 ## Classes
 
-| [`MakeMegaGenTbl`](#pudl.analysis.plant_parts_eia.MakeMegaGenTbl)                   | Compiler for a MEGA generator table with ownership integrated.              |
-|-------------------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| [`MakePlantParts`](#pudl.analysis.plant_parts_eia.MakePlantParts)                   | Compile the plant parts for the master unit list.                           |
-| [`PlantPart`](#pudl.analysis.plant_parts_eia.PlantPart)                             | Plant-part table maker.                                                     |
-| [`TrueGranLabeler`](#pudl.analysis.plant_parts_eia.TrueGranLabeler)                 | Label the plant-part table records with their true granularity.             |
-| [`AddAttribute`](#pudl.analysis.plant_parts_eia.AddAttribute)                       | Base class for adding attributes to plant-part tables.                      |
+| [`MaxMinAttribute`](#pudl.analysis.plant_parts_eia.MaxMinAttribute)         | Recipe for an attribute taken from the max or min of a sorted column.       |
+|--------------------------------------------------------------------------|-----------------------------------------------------------------------------|
+| [`MakeMegaGenTbl`](#pudl.analysis.plant_parts_eia.MakeMegaGenTbl)          | Compiler for a MEGA generator table with ownership integrated.              |
+| [`MakePlantParts`](#pudl.analysis.plant_parts_eia.MakePlantParts)          | Compile the plant parts for the master unit list.                           |
+| [`PlantPart`](#pudl.analysis.plant_parts_eia.PlantPart)               | Plant-part table maker.                                                     |
+| [`TrueGranLabeler`](#pudl.analysis.plant_parts_eia.TrueGranLabeler)         | Label the plant-part table records with their true granularity.             |
+| [`AddAttribute`](#pudl.analysis.plant_parts_eia.AddAttribute)            | Base class for adding attributes to plant-part tables.                      |
 | [`AddConsistentAttributes`](#pudl.analysis.plant_parts_eia.AddConsistentAttributes) | Adder of attributes records to a plant-part table.                          |
-| [`AddPriorityAttribute`](#pudl.analysis.plant_parts_eia.AddPriorityAttribute)       | Add Attributes based on a priority sorting from `PRIORITY_ATTRIBUTES`.      |
-| [`AddMaxMinAttribute`](#pudl.analysis.plant_parts_eia.AddMaxMinAttribute)           | Add Attributes based on the maximum or minimum value of a sorted attribute. |
+| [`AddPriorityAttribute`](#pudl.analysis.plant_parts_eia.AddPriorityAttribute)    | Add Attributes based on a priority sorting from `PRIORITY_ATTRIBUTES`.      |
+| [`AddMaxMinAttribute`](#pudl.analysis.plant_parts_eia.AddMaxMinAttribute)      | Add Attributes based on the maximum or minimum value of a sorted attribute. |
 
 ## Functions
 
-| [`out_eia__yearly_generators_by_ownership`](#pudl.analysis.plant_parts_eia.out_eia__yearly_generators_by_ownership)(→ pandas.DataFrame)   | Create mega generators table asset.                                     |
-|-------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
-| [`plant_part_asset_factory`](#pudl.analysis.plant_parts_eia.plant_part_asset_factory)(→ dagster.AssetsDefinition)                         | Asset factory to create assets for each individual plant part.          |
-| [`out_eia__yearly_plant_parts`](#pudl.analysis.plant_parts_eia.out_eia__yearly_plant_parts)(→ pandas.DataFrame)                           | Create plant parts list asset by concatenating all plant-part assets.   |
-| [`make_id_cols_list`](#pudl.analysis.plant_parts_eia.make_id_cols_list)(→ list[Any])                                                      | Get a list of the id columns (primary keys) for all of the plant parts. |
-| [`make_parts_to_ids_dict`](#pudl.analysis.plant_parts_eia.make_parts_to_ids_dict)(→ dict[str, Any])                                       | Make dict w/ plant-part names (keys) to the main id column (values).    |
-| [`add_record_id`](#pudl.analysis.plant_parts_eia.add_record_id)(→ pandas.DataFrame)                                                       | Add a record id to a compiled part df.                                  |
-| [`match_to_single_plant_part`](#pudl.analysis.plant_parts_eia.match_to_single_plant_part)(→ pandas.DataFrame)                             | Match data with a variety of granularities to a single plant-part.      |
-| [`plant_parts_eia_distinct`](#pudl.analysis.plant_parts_eia.plant_parts_eia_distinct)(→ pandas.DataFrame)                                 | Get the EIA plant_parts with only the unique granularities.             |
-| [`reassign_id_ownership_dupes`](#pudl.analysis.plant_parts_eia.reassign_id_ownership_dupes)(→ pandas.DataFrame)                           | Reassign the record_id for the records that are labeled ownership_dupe. |
-| [`out_eia__yearly_assn_plant_parts_plant_gen`](#pudl.analysis.plant_parts_eia.out_eia__yearly_assn_plant_parts_plant_gen)(...)            | Build association table between EIA plant parts and EIA generators.     |
+| [`out_eia__yearly_generators_by_ownership`](#pudl.analysis.plant_parts_eia.out_eia__yearly_generators_by_ownership)(...) → pandas.DataFrame              | Create mega generators table asset.                                     |
+|-------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
+| [`plant_part_asset_factory`](#pudl.analysis.plant_parts_eia.plant_part_asset_factory)(part_name) → dagster.AssetsDefinition               | Asset factory to create assets for each individual plant part.          |
+| [`out_eia__yearly_plant_parts`](#pudl.analysis.plant_parts_eia.out_eia__yearly_plant_parts)(out_eia_\_yearly_plants, ...) → pandas.DataFrame | Create plant parts list asset by concatenating all plant-part assets.   |
+| [`make_id_cols_list`](#pudl.analysis.plant_parts_eia.make_id_cols_list)() → list[Any]                                              | Get a list of the id columns (primary keys) for all of the plant parts. |
+| [`make_parts_to_ids_dict`](#pudl.analysis.plant_parts_eia.make_parts_to_ids_dict)() → dict[PlantPartName, str]                          | Make dict w/ plant-part names (keys) to the main id column (values).    |
+| [`add_record_id`](#pudl.analysis.plant_parts_eia.add_record_id)(part_df, id_cols[, plant_part_col, year]) → pandas.DataFrame   | Add a record id to a compiled part df.                                  |
+| [`match_to_single_plant_part`](#pudl.analysis.plant_parts_eia.match_to_single_plant_part)(multi_gran_df, ppe[, ...]) → pandas.DataFrame     | Match data with a variety of granularities to a single plant-part.      |
+| [`plant_parts_eia_distinct`](#pudl.analysis.plant_parts_eia.plant_parts_eia_distinct)(plant_parts_eia) → pandas.DataFrame                 | Get the EIA plant_parts with only the unique granularities.             |
+| [`reassign_id_ownership_dupes`](#pudl.analysis.plant_parts_eia.reassign_id_ownership_dupes)(plant_parts_eia) → pandas.DataFrame              | Reassign the record_id for the records that are labeled ownership_dupe. |
+| [`out_eia__yearly_assn_plant_parts_plant_gen`](#pudl.analysis.plant_parts_eia.out_eia__yearly_assn_plant_parts_plant_gen)(...) → pandas.DataFrame           | Build association table between EIA plant parts and EIA generators.     |
 
 ## Module Contents
 
 ### pudl.analysis.plant_parts_eia.logger
 
-### pudl.analysis.plant_parts_eia.PLANT_PARTS *: [collections.OrderedDict](https://docs.python.org/3/library/collections.html#collections.OrderedDict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [list](https://docs.python.org/3/library/stdtypes.html#list)]]*
+### *type* pudl.analysis.plant_parts_eia.PlantPartName *= Literal['plant', 'plant_match_ferc1', 'plant_unit', 'plant_prime_mover', 'plant_technology', 'plant_prime_fuel', 'plant_ferc_acct', 'plant_operating_year', 'plant_gen']*
+
+the names of the plant parts, which are the keys of [`PLANT_PARTS`](#pudl.analysis.plant_parts_eia.PLANT_PARTS).
+
+* **Type:**
+  Type
+
+### pudl.analysis.plant_parts_eia.PLANT_PARTS *: [collections.OrderedDict](https://docs.python.org/3/library/collections.html#collections.OrderedDict)[[PlantPartName](#pudl.analysis.plant_parts_eia.PlantPartName), [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [list](https://docs.python.org/3/builtins/stdtypes.html#list)]]*
 
 this dictionary contains a key for each of the ‘plant parts’ that should end up
 in the plant parts list. The top-level value for each key is another dictionary, which
@@ -232,57 +241,58 @@ contains keys:
 * **Type:**
   Dict
 
-### pudl.analysis.plant_parts_eia.PLANT_PARTS_LITERAL
+### pudl.analysis.plant_parts_eia.IDX_TO_ADD *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= ['report_date', 'operational_status_pudl']*
 
-### pudl.analysis.plant_parts_eia.IDX_TO_ADD *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= ['report_date', 'operational_status_pudl']*
-
-list of additional columns to add to the id_cols in [`PLANT_PARTS`](#pudl.analysis.plant_parts_eia.PLANT_PARTS).
+List of additional columns to add to the id_cols in [`PLANT_PARTS`](#pudl.analysis.plant_parts_eia.PLANT_PARTS).
 The id_cols are the base columns that we need to aggregate on, but we also need
 to add the report date to keep the records time sensitive and the
 operational_status_pudl to separate the operating plant-parts from the
 non-operating plant-parts.
 
-* **Type:**
-  [list](https://docs.python.org/3/library/stdtypes.html#list)
+### pudl.analysis.plant_parts_eia.IDX_OWN_TO_ADD *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= ['utility_id_eia', 'ownership_record_type']*
 
-### pudl.analysis.plant_parts_eia.IDX_OWN_TO_ADD *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= ['utility_id_eia', 'ownership_record_type']*
-
-list of additional columns beyond the [`IDX_TO_ADD`](#pudl.analysis.plant_parts_eia.IDX_TO_ADD) to add to the
+List of additional columns beyond the [`IDX_TO_ADD`](#pudl.analysis.plant_parts_eia.IDX_TO_ADD) to add to the
 id_cols in [`PLANT_PARTS`](#pudl.analysis.plant_parts_eia.PLANT_PARTS) when we are dealing with plant-part records
 that have been broken out into “owned” and “total” records for each of their
 owners.
 
-* **Type:**
-  [list](https://docs.python.org/3/library/stdtypes.html#list)
+### pudl.analysis.plant_parts_eia.SUM_COLS *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= ['total_fuel_cost', 'net_generation_mwh', 'capacity_mw', 'capacity_eoy_mw', 'total_mmbtu']*
 
-### pudl.analysis.plant_parts_eia.SUM_COLS *: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= ['total_fuel_cost', 'net_generation_mwh', 'capacity_mw', 'capacity_eoy_mw', 'total_mmbtu']*
+List of columns to sum when aggregating a table.
 
-list of columns to sum when aggregating a table.
+### pudl.analysis.plant_parts_eia.WTAVG_DICT *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
-* **Type:**
-  List
+Dict of columns (keys) to perform weighted averages on and weight column (values)
 
-### pudl.analysis.plant_parts_eia.WTAVG_DICT
+### pudl.analysis.plant_parts_eia.CONSISTENT_ATTRIBUTE_COLS *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= ['fuel_type_code_pudl', 'planned_generator_retirement_date', 'generator_retirement_date',...*
 
-a dictionary of columns (keys) to perform weighted averages on and the weight
-column (values)
-
-* **Type:**
-  Dict
-
-### pudl.analysis.plant_parts_eia.CONSISTENT_ATTRIBUTE_COLS *= ['fuel_type_code_pudl', 'planned_generator_retirement_date', 'generator_retirement_date',...*
-
-a list of column names to add as attributes when they are consistent into the
+A list of column names to add as attributes when they are consistent into the
 aggregated plant-part records.
 
 All the plant part ID columns must be in consistent attributes.
 
+### pudl.analysis.plant_parts_eia.PRIORITY_ATTRIBUTES_DICT *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]]*
+
+### *type* pudl.analysis.plant_parts_eia.AssignCol *= Callable[[pd.DataFrame], pd.Series]*
+
+a function that computes a new column from a dataframe, for `assign()`.
+
 * **Type:**
-  List
+  Type
 
-### pudl.analysis.plant_parts_eia.PRIORITY_ATTRIBUTES_DICT
+### *class* pudl.analysis.plant_parts_eia.MaxMinAttribute
 
-### pudl.analysis.plant_parts_eia.MAX_MIN_ATTRIBUTES_DICT
+Bases: `TypedDict`
+
+Recipe for an attribute taken from the max or min of a sorted column.
+
+#### assign_col *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [AssignCol](#pudl.analysis.plant_parts_eia.AssignCol)]*
+
+#### dtype *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
+
+#### keep *: Literal['first', 'last']*
+
+### pudl.analysis.plant_parts_eia.MAX_MIN_ATTRIBUTES_DICT *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [MaxMinAttribute](#pudl.analysis.plant_parts_eia.MaxMinAttribute)]*
 
 ### pudl.analysis.plant_parts_eia.FIRST_COLS *= ['plant_id_eia', 'report_date', 'plant_part', 'generator_id', 'unit_id_pudl',...*
 
@@ -290,7 +300,7 @@ All the plant part ID columns must be in consistent attributes.
 
 Create mega generators table asset.
 
-### pudl.analysis.plant_parts_eia.plant_part_asset_factory(part_name: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [dagster.AssetsDefinition](https://docs.dagster.io/api/dagster/assets/#dagster.AssetsDefinition)
+### pudl.analysis.plant_parts_eia.plant_part_asset_factory(part_name: [PlantPartName](#pudl.analysis.plant_parts_eia.PlantPartName)) → [dagster.AssetsDefinition](https://dagster.io/docs/api/dagster/assets/#dagster.AssetsDefinition)
 
 Asset factory to create assets for each individual plant part.
 
@@ -371,16 +381,16 @@ of each of the owner utilities - represented by `fraction_owned`.
 
 #### id_cols_list
 
-#### execute(mcoe: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), own_eia860: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), slice_cols: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)] = SUM_COLS, validate_own_merge: [str](https://docs.python.org/3/library/stdtypes.html#str) = 'one_to_many') → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### execute(mcoe: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), own_eia860: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), slice_cols: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)] = SUM_COLS, validate_own_merge: [pudl.helpers.MergeValidate](../../helpers/index.html.md#pudl.helpers.MergeValidate) = 'one_to_many') → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Make the mega generators table with ownership integrated.
 
 * **Parameters:**
   * **mcoe** – generator-based mcoe table with DEFAULT_GENS_COLS generator attributes
-    from [out_eia_\_yearly_generators](../../../../data_dictionaries/pudl_db.md#out-eia-yearly-generators)
-  * **own_eia860** – ownership table from [out_eia_\_yearly_generators](../../../../data_dictionaries/pudl_db.md#out-eia-yearly-generators)
+    from [out_eia_\_yearly_generators](../../../../data_dictionaries/pudl_db.html.md#out-eia-yearly-generators)
+  * **own_eia860** – ownership table from [out_eia_\_yearly_generators](../../../../data_dictionaries/pudl_db.html.md#out-eia-yearly-generators)
   * **scale_cols** – list of columns to slice by ownership fraction in
-    [`pudl.helpers.scale_by_ownership()`](../../helpers/index.md#pudl.helpers.scale_by_ownership). Default is [`SUM_COLS`](#pudl.analysis.plant_parts_eia.SUM_COLS)
+    [`pudl.helpers.scale_by_ownership()`](../../helpers/index.html.md#pudl.helpers.scale_by_ownership). Default is [`SUM_COLS`](#pudl.analysis.plant_parts_eia.SUM_COLS)
   * **validate_own_merge** – how the merge between `mcoe` and `own_eia860`
     is to be validated via `pd.merge`. If there should be one
     record for each plant/generator/date in `mcoe` then the default
@@ -429,6 +439,29 @@ isn’t “existing”, its EOY capacity should be zero.
   An annual table of all generators from EIA that operated within each
   reporting year.
 
+#### *static* label_operator_utility(gen_df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+
+Preserve the operator utility’s IDs and name before ownership is integrated.
+
+The `utility_id_eia`, `utility_id_pudl` and `utility_name_eia` columns
+of the generators table identify the utility that operates each generator. Once
+[`pudl.helpers.scale_by_ownership()`](../../helpers/index.html.md#pudl.helpers.scale_by_ownership) runs, those columns describe each
+generator’s owners instead, so we stash the operator’s IDs and name in
+dedicated columns first. Jointly owned generators typically have a single operator
+and several owners, and knowing who operates a generator makes it
+possible to reconcile ownership-scaled generation with the utility-level
+data reported in EIA-861.
+See [https://github.com/catalyst-cooperative/pudl/issues/5550](https://github.com/catalyst-cooperative/pudl/issues/5550)
+
+* **Parameters:**
+  **gen_df** – annual table of all generators from EIA, with the operator
+  utility’s `utility_id_eia`, `utility_id_pudl` and
+  `utility_name_eia`.
+* **Returns:**
+  The same table with `operator_utility_id_eia`,
+  `operator_utility_id_pudl` and `operator_utility_name_eia` columns
+  added.
+
 ### *class* pudl.analysis.plant_parts_eia.MakePlantParts
 
 Compile the plant parts for the master unit list.
@@ -454,7 +487,7 @@ The coordinating function here is [`execute()`](#pudl.analysis.plant_parts_eia.M
 
 #### id_cols_list
 
-#### create_one_plant_part(part_name: [str](https://docs.python.org/3/library/stdtypes.html#str), gens_mega: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame))
+#### create_one_plant_part(part_name: [PlantPartName](#pudl.analysis.plant_parts_eia.PlantPartName), gens_mega: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame))
 
 Create a table of attributes for one plant part.
 
@@ -477,7 +510,7 @@ the validation stage of.
   * **plant_parts_eia** – the master unit list table.
   * **part_name** – should always be “plant_match_ferc1”.
   * **path_to_one_to_many** – a Path to the one_to_many csv file in
-    [`pudl.package_data.glue`](../../package_data/glue/index.md#module-pudl.package_data.glue).
+    `src/pudl/package_data/glue`.
 * **Returns:**
   The EIA plant parts table with one-to-many matches aggregated as plant
   parts.
@@ -503,7 +536,7 @@ This method adds a set of either calculated columns or PUDL ID columns.
 
 Add constant and min/max attributes to plant parts.
 
-### *class* pudl.analysis.plant_parts_eia.PlantPart(part_name: Literal[PLANT_PARTS_LITERAL, 'plant_match_ferc1'])
+### *class* pudl.analysis.plant_parts_eia.PlantPart(part_name: [PlantPartName](#pudl.analysis.plant_parts_eia.PlantPartName))
 
 Plant-part table maker.
 
@@ -544,7 +577,7 @@ This `gens_mega` table can then be aggregated by `plant`, `plant_prime_fuel`,
 
 #### id_cols
 
-#### execute(gens_mega: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), sum_cols: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)] = SUM_COLS, wtavg_dict: [dict](https://docs.python.org/3/library/stdtypes.html#dict) = WTAVG_DICT) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### execute(gens_mega: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), sum_cols: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)] = SUM_COLS, wtavg_dict: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict) = WTAVG_DICT) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Get a table of data aggregated by a specific plant-part.
 
@@ -638,7 +671,7 @@ is then merged on to get the plant part table with true granularity labels.
 * **Parameters:**
   **ppe** – (pd.DataFrame) The plant parts list
 
-### *class* pudl.analysis.plant_parts_eia.AddAttribute(attribute_col: [str](https://docs.python.org/3/library/stdtypes.html#str), part_name: [str](https://docs.python.org/3/library/stdtypes.html#str), assign_col_dict: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [str](https://docs.python.org/3/library/stdtypes.html#str)] | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.analysis.plant_parts_eia.AddAttribute(attribute_col: [str](https://docs.python.org/3/builtins/stdtypes.html#str), part_name: [PlantPartName](#pudl.analysis.plant_parts_eia.PlantPartName), assign_col_dict: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [AssignCol](#pudl.analysis.plant_parts_eia.AssignCol)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Base class for adding attributes to plant-part tables.
 
@@ -656,7 +689,7 @@ Base class for adding attributes to plant-part tables.
 
 Add a new column to gens_mega.
 
-### *class* pudl.analysis.plant_parts_eia.AddConsistentAttributes(attribute_col: [str](https://docs.python.org/3/library/stdtypes.html#str), part_name: [str](https://docs.python.org/3/library/stdtypes.html#str), assign_col_dict: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [str](https://docs.python.org/3/library/stdtypes.html#str)] | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.analysis.plant_parts_eia.AddConsistentAttributes(attribute_col: [str](https://docs.python.org/3/builtins/stdtypes.html#str), part_name: [PlantPartName](#pudl.analysis.plant_parts_eia.PlantPartName), assign_col_dict: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [AssignCol](#pudl.analysis.plant_parts_eia.AssignCol)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`AddAttribute`](#pudl.analysis.plant_parts_eia.AddAttribute)
 
@@ -707,7 +740,7 @@ nothing is associated with the record.
 * **Parameters:**
   **record_df** – the dataframe with the record
 
-### *class* pudl.analysis.plant_parts_eia.AddPriorityAttribute(attribute_col: [str](https://docs.python.org/3/library/stdtypes.html#str), part_name: [str](https://docs.python.org/3/library/stdtypes.html#str), assign_col_dict: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [str](https://docs.python.org/3/library/stdtypes.html#str)] | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.analysis.plant_parts_eia.AddPriorityAttribute(attribute_col: [str](https://docs.python.org/3/builtins/stdtypes.html#str), part_name: [PlantPartName](#pudl.analysis.plant_parts_eia.PlantPartName), assign_col_dict: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [AssignCol](#pudl.analysis.plant_parts_eia.AssignCol)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`AddAttribute`](#pudl.analysis.plant_parts_eia.AddAttribute)
 
@@ -732,7 +765,7 @@ Add the attribute to the plant-part df based on priority.
     identifying columns and data columns, sliced by ownership which
     makes “total” and “owned” records for each generator owner.
 
-### *class* pudl.analysis.plant_parts_eia.AddMaxMinAttribute(attribute_col: [str](https://docs.python.org/3/library/stdtypes.html#str), part_name: [str](https://docs.python.org/3/library/stdtypes.html#str), assign_col_dict: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [str](https://docs.python.org/3/library/stdtypes.html#str)] | [None](https://docs.python.org/3/library/constants.html#None) = None)
+### *class* pudl.analysis.plant_parts_eia.AddMaxMinAttribute(attribute_col: [str](https://docs.python.org/3/builtins/stdtypes.html#str), part_name: [PlantPartName](#pudl.analysis.plant_parts_eia.PlantPartName), assign_col_dict: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [AssignCol](#pudl.analysis.plant_parts_eia.AssignCol)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: [`AddAttribute`](#pudl.analysis.plant_parts_eia.AddAttribute)
 
@@ -741,7 +774,7 @@ Add Attributes based on the maximum or minimum value of a sorted attribute.
 This object adds an attribute based on the maximum or minimum of another attribute
 within a group of plant parts uniquely identified by their base ID columns.
 
-#### execute(part_df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), gens_mega: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), att_dtype: [str](https://docs.python.org/3/library/stdtypes.html#str), keep: Literal['first', 'last'] = 'first') → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### execute(part_df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), gens_mega: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), att_dtype: [str](https://docs.python.org/3/builtins/stdtypes.html#str), keep: Literal['first', 'last'] = 'first') → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Add the attribute to the plant part df based on sorting of another attribute.
 
@@ -757,7 +790,7 @@ Add the attribute to the plant part df based on sorting of another attribute.
     attribute is a maximum attribute.
     See [`pandas.DataFrame.drop_duplicates()`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.drop_duplicates.html#pandas.DataFrame.drop_duplicates).
 
-### pudl.analysis.plant_parts_eia.make_id_cols_list() → [list](https://docs.python.org/3/library/stdtypes.html#list)[Any]
+### pudl.analysis.plant_parts_eia.make_id_cols_list() → [list](https://docs.python.org/3/builtins/stdtypes.html#list)[Any]
 
 Get a list of the id columns (primary keys) for all of the plant parts.
 
@@ -765,9 +798,9 @@ Get a list of the id columns (primary keys) for all of the plant parts.
   a list of the ID columns for all of the plant-parts, including
   `report_date`
 * **Return type:**
-  [list](https://docs.python.org/3/library/stdtypes.html#list)
+  [list](https://docs.python.org/3/builtins/stdtypes.html#list)
 
-### pudl.analysis.plant_parts_eia.make_parts_to_ids_dict() → [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]
+### pudl.analysis.plant_parts_eia.make_parts_to_ids_dict() → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[PlantPartName](#pudl.analysis.plant_parts_eia.PlantPartName), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 Make dict w/ plant-part names (keys) to the main id column (values).
 
@@ -779,7 +812,7 @@ plant_id_eia column is always first, so we’re going to grab the last column.
   Dictionary with plant-part names (keys) corresponding to the main ID column
   (value).
 
-### pudl.analysis.plant_parts_eia.add_record_id(part_df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), id_cols: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)], plant_part_col: [str](https://docs.python.org/3/library/stdtypes.html#str) = 'plant_part', year: [bool](https://docs.python.org/3/library/functions.html#bool) = True) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.analysis.plant_parts_eia.add_record_id(part_df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), id_cols: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)], plant_part_col: [str](https://docs.python.org/3/builtins/stdtypes.html#str) = 'plant_part', year: [bool](https://docs.python.org/3/builtins/functions.html#bool) = True) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Add a record id to a compiled part df.
 
@@ -787,7 +820,7 @@ We need a standardized way to refer to these compiled records that contains enou
 information in the id itself that in theory we could deconstruct the id and
 determine which plant id and plant part id columns are associated with this record.
 
-### pudl.analysis.plant_parts_eia.match_to_single_plant_part(multi_gran_df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), ppe: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), part_name: [PLANT_PARTS_LITERAL](#pudl.analysis.plant_parts_eia.PLANT_PARTS_LITERAL) = 'plant_gen', cols_to_keep: [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)] = [], one_to_many: [bool](https://docs.python.org/3/library/functions.html#bool) = False) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.analysis.plant_parts_eia.match_to_single_plant_part(multi_gran_df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), ppe: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), part_name: [PlantPartName](#pudl.analysis.plant_parts_eia.PlantPartName) = 'plant_gen', cols_to_keep: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)] = [], one_to_many: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Match data with a variety of granularities to a single plant-part.
 

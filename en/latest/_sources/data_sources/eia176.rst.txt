@@ -16,9 +16,9 @@ EIA Form 176 -- Annual Report of Natural and Supplemental Gas Supply and Disposi
    * - Source Format
      - Comma Separated Value (.csv)
    * - Download Size
-     - 32 MB
+     - 33 MB
    * - Temporal Coverage
-     - 1997-2024
+     - 1997-2025
    * - PUDL Code
      - ``eia176``
    * - Unprocessed Source Data Archive
@@ -37,6 +37,9 @@ PUDL Database Tables
 
    * - Data Dictionary
      - Browse Online
+   * - :ref:`core_eia176__yearly_company_characteristics`
+     - https://data.catalyst.coop/preview/pudl/core_eia176__yearly_company_characteristics
+   
    * - :ref:`core_eia176__yearly_gas_disposition`
      - https://data.catalyst.coop/preview/pudl/core_eia176__yearly_gas_disposition
    

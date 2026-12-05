@@ -5,23 +5,23 @@ Load excel metadata CSV files form a python data package.
 ## Attributes
 
 | [`logger`](#pudl.extract.excel.logger)   |    |
-|------------------------------------------|----|
+|-----------------------------------------------------------|----|
 
 ## Classes
 
-| [`ExcelMetadata`](#pudl.extract.excel.ExcelMetadata)   | Load Excel metadata from Python package data.                |
-|--------------------------------------------------------|--------------------------------------------------------------|
-| [`ExcelExtractor`](#pudl.extract.excel.ExcelExtractor) | Logic for extracting `pd.DataFrame` from Excel spreadsheets. |
+| [`ExcelMetadata`](#pudl.extract.excel.ExcelMetadata)   | Load Excel metadata from files under src/pudl/package_data.   |
+|------------------------------------------------------------------|---------------------------------------------------------------|
+| [`ExcelExtractor`](#pudl.extract.excel.ExcelExtractor)  | Logic for extracting `pd.DataFrame` from Excel spreadsheets.  |
 
 ## Module Contents
 
 ### pudl.extract.excel.logger
 
-### *class* pudl.extract.excel.ExcelMetadata(dataset_name: [str](https://docs.python.org/3/library/stdtypes.html#str))
+### *class* pudl.extract.excel.ExcelMetadata(dataset_name: [str](https://docs.python.org/3/builtins/stdtypes.html#str))
 
-Bases: [`pudl.extract.extractor.GenericMetadata`](../extractor/index.md#pudl.extract.extractor.GenericMetadata)
+Bases: [`pudl.extract.extractor.GenericMetadata`](../extractor/index.html.md#pudl.extract.extractor.GenericMetadata)
 
-Load Excel metadata from Python package data.
+Load Excel metadata from files under src/pudl/package_data.
 
 Excel sheet files may contain many different tables. When we load those
 into dataframes, metadata tells us how to do this. Metadata generally informs
@@ -29,8 +29,8 @@ us about the position of a given page in the file (which sheet and which row)
 and it informs us how to translate excel column names into standardized
 column names.
 
-When metadata object is instantiated, it is given ${dataset} name and it
-will attempt to load csv files from pudl.package_data.${dataset} package.
+When metadata object is instantiated, it is given a ${dataset} name and it will
+attempt to load csv files from src/pudl/package_data/${dataset}.
 
 It expects the following kinds of files:
 
@@ -51,13 +51,11 @@ Optional file:
   required when a file can only be uniquely located using a combination of
   partitions (e.g. form and year).
 
-#### \_skiprows *= None*
+#### \_skiprows
 
-#### \_skipfooter *= None*
+#### \_skipfooter
 
-#### \_sheet_name *= None*
-
-#### \_file_name *= None*
+#### \_page_map
 
 #### get_sheet_name(page, \*\*partition)
 
@@ -71,17 +69,20 @@ Return number of header rows to skip when loading a partition and page.
 
 Return number of footer rows to skip when loading a partition and page.
 
-#### get_file_name(page, \*\*partition)
-
-Returns file name of given partition and page.
-
-#### get_form(page) → [str](https://docs.python.org/3/library/stdtypes.html#str)
+#### get_form(page) → [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 Returns the form name for a given page.
 
-### *class* pudl.extract.excel.ExcelExtractor(ds: [pudl.workspace.datastore.Datastore](../../workspace/datastore/index.md#pudl.workspace.datastore.Datastore))
+#### get_page_partitions(page: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-Bases: [`pudl.extract.extractor.GenericExtractor`](../extractor/index.md#pudl.extract.extractor.GenericExtractor)
+Return the secondary partitions needed to locate the file for a page.
+
+These come from `page_part_map.csv`, which most datasets do not have, so
+they have no secondary partitions.
+
+### *class* pudl.extract.excel.ExcelExtractor(ds: [pudl.workspace.datastore.Datastore](../../workspace/datastore/index.html.md#pudl.workspace.datastore.Datastore), metadata: [ExcelMetadata](#pudl.extract.excel.ExcelMetadata))
+
+Bases: [`pudl.extract.extractor.GenericExtractor`](../extractor/index.html.md#pudl.extract.extractor.GenericExtractor)[[`ExcelMetadata`](#pudl.extract.excel.ExcelMetadata)]
 
 Logic for extracting `pd.DataFrame` from Excel spreadsheets.
 
@@ -116,19 +117,13 @@ one of the following functions (they all return the modified dataframe):
 5. get_datapackage_resources() if partition is anything other than a year,
 this method should be overwritten in the dataset-specific extractor.
 
-#### METADATA *: [ExcelMetadata](#pudl.extract.excel.ExcelMetadata)* *= None*
-
-Instance of metadata object to use with this extractor.
-
-#### \_metadata *= None*
-
 #### \_file_cache
 
-#### process_raw(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), page: [str](https://docs.python.org/3/library/stdtypes.html#str), \*\*partition: [pudl.extract.extractor.PartitionSelection](../extractor/index.md#pudl.extract.extractor.PartitionSelection)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### process_raw(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), page: [str](https://docs.python.org/3/builtins/stdtypes.html#str), \*\*partition: [pudl.extract.extractor.PartitionSelection](../extractor/index.html.md#pudl.extract.extractor.PartitionSelection)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Transforms raw dataframe and rename columns.
 
-#### add_data_maturity(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), page: [str](https://docs.python.org/3/library/stdtypes.html#str), \*\*partition: [pudl.extract.extractor.PartitionSelection](../extractor/index.md#pudl.extract.extractor.PartitionSelection)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### add_data_maturity(df: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame), page: [str](https://docs.python.org/3/builtins/stdtypes.html#str), \*\*partition: [pudl.extract.extractor.PartitionSelection](../extractor/index.html.md#pudl.extract.extractor.PartitionSelection)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Add data_maturity column to indicate the maturity of partition data.
 
@@ -142,21 +137,25 @@ determine if a df should be labeled as `monthly_update` by checking if the
 This method adds a column and thus adds `data_maturity` to
 `self.cols_added`.
 
-#### *static* get_dtypes(page: [str](https://docs.python.org/3/library/stdtypes.html#str), \*\*partition: [pudl.extract.extractor.PartitionSelection](../extractor/index.md#pudl.extract.extractor.PartitionSelection)) → [dict](https://docs.python.org/3/library/stdtypes.html#dict)
+#### *static* get_dtypes(page: [str](https://docs.python.org/3/builtins/stdtypes.html#str), \*\*partition: [pudl.extract.extractor.PartitionSelection](../extractor/index.html.md#pudl.extract.extractor.PartitionSelection)) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict) | [pandas.api.extensions.ExtensionDtype](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.api.extensions.ExtensionDtype.html#pandas.api.extensions.ExtensionDtype)
 
 Provide custom dtypes for given page and partition.
 
-#### zipfile_resource_partitions(page: [str](https://docs.python.org/3/library/stdtypes.html#str), \*\*partition: [pudl.extract.extractor.PartitionSelection](../extractor/index.md#pudl.extract.extractor.PartitionSelection)) → [dict](https://docs.python.org/3/library/stdtypes.html#dict)
+May return either a mapping of column name to dtype, or a single dtype to
+apply to every column, matching the `dtype` argument of
+[`pandas.read_excel()`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_excel.html#pandas.read_excel).
+
+#### zipfile_resource_partitions(page: [str](https://docs.python.org/3/builtins/stdtypes.html#str), \*\*partition: [pudl.extract.extractor.PartitionSelection](../extractor/index.html.md#pudl.extract.extractor.PartitionSelection)) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
 Specify the partitions used for returning a zipfile from the datastore.
 
 By default, this method appends any page to partition mapping in
-`METADATA._page_part_map`. Most datasets do not have page to part
-maps and just return the same partition that is passed in. If you have
+[`ExcelMetadata.get_page_partitions()`](#pudl.extract.excel.ExcelMetadata.get_page_partitions). Most datasets do not have page to
+part maps and just return the same partition that is passed in. If you have
 dataset-specific partition mappings that are needed to return a zipfile from the
 datastore, override this method to return the desired partitions.
 
-#### load_source(page: [str](https://docs.python.org/3/library/stdtypes.html#str), \*\*partition: [pudl.extract.extractor.PartitionSelection](../extractor/index.md#pudl.extract.extractor.PartitionSelection)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+#### load_source(page: [str](https://docs.python.org/3/builtins/stdtypes.html#str), \*\*partition: [pudl.extract.extractor.PartitionSelection](../extractor/index.html.md#pudl.extract.extractor.PartitionSelection)) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Produce the ExcelFile object for the given (partition, page).
 
@@ -169,7 +168,7 @@ Produce the ExcelFile object for the given (partition, page).
 * **Returns:**
   pd.DataFrame instance with the parsed Excel spreadsheet frame
 
-#### source_filename(page: [str](https://docs.python.org/3/library/stdtypes.html#str), \*\*partition: [pudl.extract.extractor.PartitionSelection](../extractor/index.md#pudl.extract.extractor.PartitionSelection)) → [str](https://docs.python.org/3/library/stdtypes.html#str)
+#### source_filename(page: [str](https://docs.python.org/3/builtins/stdtypes.html#str), \*\*partition: [pudl.extract.extractor.PartitionSelection](../extractor/index.html.md#pudl.extract.extractor.PartitionSelection)) → [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 Produce the xlsx document file name as it will appear in the archive.
 

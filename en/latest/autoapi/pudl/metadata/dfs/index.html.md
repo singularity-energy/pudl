@@ -4,25 +4,25 @@ Static database tables.
 
 ## Attributes
 
-| [`IMPUTATION_REASON_CODES`](#pudl.metadata.dfs.IMPUTATION_REASON_CODES)                       |                                                                                       |
-|-----------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|
-| [`FERC_ACCOUNTS`](#pudl.metadata.dfs.FERC_ACCOUNTS)                                           | FERC electric plant account IDs with associated row numbers and descriptions.         |
+| [`IMPUTATION_REASON_CODES`](#pudl.metadata.dfs.IMPUTATION_REASON_CODES)            |                                                                                       |
+|-------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|
+| [`FERC_ACCOUNTS`](#pudl.metadata.dfs.FERC_ACCOUNTS)                      | FERC electric plant account IDs with associated row numbers and descriptions.         |
 | [`BALANCING_AUTHORITY_SUBREGIONS_EIA`](#pudl.metadata.dfs.BALANCING_AUTHORITY_SUBREGIONS_EIA) |                                                                                       |
-| [`EIA_SECTOR_AGGREGATE_ASSN`](#pudl.metadata.dfs.EIA_SECTOR_AGGREGATE_ASSN)                   | Association table describing the many-to-many relationships between plant sectors and |
-| [`EIA_FUEL_AGGREGATE_ASSN`](#pudl.metadata.dfs.EIA_FUEL_AGGREGATE_ASSN)                       | Association table describing the many-to-many relationships between fuel types and    |
-| [`POLITICAL_SUBDIVISIONS`](#pudl.metadata.dfs.POLITICAL_SUBDIVISIONS)                         | Static attributes of sub-national political jurisdictions.                            |
-| [`SEC_EDGAR_STATE_AND_COUNTRY_CODES`](#pudl.metadata.dfs.SEC_EDGAR_STATE_AND_COUNTRY_CODES)   | State and country codes and their names as are reported to SEC's EDGAR database.      |
-| [`ALPHA_2_COUNTRY_CODES`](#pudl.metadata.dfs.ALPHA_2_COUNTRY_CODES)                           | Alpha 2 country codes and the country's name.                                         |
+| [`EIA_SECTOR_AGGREGATE_ASSN`](#pudl.metadata.dfs.EIA_SECTOR_AGGREGATE_ASSN)          | Association table describing the many-to-many relationships between plant sectors and |
+| [`EIA_FUEL_AGGREGATE_ASSN`](#pudl.metadata.dfs.EIA_FUEL_AGGREGATE_ASSN)            | Association table describing the many-to-many relationships between fuel types and    |
+| [`POLITICAL_SUBDIVISIONS`](#pudl.metadata.dfs.POLITICAL_SUBDIVISIONS)             | Static attributes of sub-national political jurisdictions.                            |
+| [`SEC_EDGAR_STATE_AND_COUNTRY_CODES`](#pudl.metadata.dfs.SEC_EDGAR_STATE_AND_COUNTRY_CODES)  | State and country codes and their names as are reported to SEC's EDGAR database.      |
+| [`ALPHA_2_COUNTRY_CODES`](#pudl.metadata.dfs.ALPHA_2_COUNTRY_CODES)              | Alpha 2 country codes and the country's name.                                         |
 | [`STANDARD_INDUSTRIAL_CLASSIFICATION`](#pudl.metadata.dfs.STANDARD_INDUSTRIAL_CLASSIFICATION) | A table of Standard Industrial Classification codes and descriptions used by SEC.     |
 
 ## Classes
 
 | [`ImputationReasonCodes`](#pudl.metadata.dfs.ImputationReasonCodes)   | Defines all reasons a value might be flagged for imputation.   |
-|-----------------------------------------------------------------------|----------------------------------------------------------------|
+|--------------------------------------------------------------------------|----------------------------------------------------------------|
 
 ## Module Contents
 
-### *class* pudl.metadata.dfs.ImputationReasonCodes(\*args, \*\*kwds)
+### *class* pudl.metadata.dfs.ImputationReasonCodes
 
 Bases: [`enum.Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
 
@@ -62,12 +62,12 @@ From FERC Form 1 pages 204-207, Electric Plant in Service. Descriptions from:
 
 ### pudl.metadata.dfs.BALANCING_AUTHORITY_SUBREGIONS_EIA *: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)*
 
-### pudl.metadata.dfs.EIA_SECTOR_AGGREGATE_ASSN *= None*
+### pudl.metadata.dfs.EIA_SECTOR_AGGREGATE_ASSN
 
 Association table describing the many-to-many relationships between plant sectors and
 various aggregates in core_eia_\_yearly_fuel_receipts_costs_aggs.
 
-### pudl.metadata.dfs.EIA_FUEL_AGGREGATE_ASSN *= None*
+### pudl.metadata.dfs.EIA_FUEL_AGGREGATE_ASSN
 
 Association table describing the many-to-many relationships between fuel types and
 various aggregates in core_eia_\_yearly_fuel_receipts_costs_aggs.
@@ -75,7 +75,7 @@ various aggregates in core_eia_\_yearly_fuel_receipts_costs_aggs.
 Missing from these aggregates are all the “other” categories of gases: OG, BFG, SGP, SC,
 PG. But those gases combine for about 0.2% of total MMBTU of reported fuel receipts.
 
-### pudl.metadata.dfs.POLITICAL_SUBDIVISIONS *: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)* *= None*
+### pudl.metadata.dfs.POLITICAL_SUBDIVISIONS *: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)*
 
 Static attributes of sub-national political jurisdictions.
 
@@ -99,7 +99,7 @@ Most SEC locations from Ex. 21 attachments match the two digit EDGAR codes, howe
 some use alpha 2 country codes, i.e. us -> united states and ch -> switzerland.
 Map these codes as well for location standardization.
 
-### pudl.metadata.dfs.STANDARD_INDUSTRIAL_CLASSIFICATION *: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)* *= None*
+### pudl.metadata.dfs.STANDARD_INDUSTRIAL_CLASSIFICATION *: [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)*
 
 A table of Standard Industrial Classification codes and descriptions used by SEC.
 

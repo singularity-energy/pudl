@@ -3,8 +3,8 @@
 | Source URL                      | [https://www.census.gov/geographies/reference-files/2023/demo/popest/2023-fips.html](https://www.census.gov/geographies/reference-files/2023/demo/popest/2023-fips.html)                                           |
 |---------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Source Description              | Reference files for Federal Information Processing Series (FIPS) Geographic Codes. These FIPS Codes are a subset of a broader Population Estimates dataset.                                                        |
-| Download Size                   | 21 MB                                                                                                                                                                                                              |
-| Temporal Coverage               | 2009-2024                                                                                                                                                                                                          |
+| Download Size                   | 23 MB                                                                                                                                                                                                              |
+| Temporal Coverage               | 2009-2025                                                                                                                                                                                                          |
 | PUDL Code                       | `censuspep`                                                                                                                                                                                                        |
 | Unprocessed Source Data Archive | [10.5281/zenodo.14624611](https://doi.org/10.5281/zenodo.14624611)                                                                                                                                                 |
 | Issues                          | [Open Population Estimates Program's (PEP) Federal Information Processing Series (FIPS) Codes issues](https://github.com/catalyst-cooperative/pudl/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+label%3Acensuspep) |
@@ -45,7 +45,7 @@ PUDL imports three vintages: 2009, 2013, and 2023.
 
 * Raw data on U.S. territories other than Puerto Rico is not included in Census PEP.
   PUDL uses other U.S. Census sources to fill in the geographic identifiers for the remaining territories.
-  See [`pudl.transform.censuspep._core_censuspep__yearly_geocodes`](../autoapi/pudl/transform/censuspep/index.md#pudl.transform.censuspep._core_censuspep__yearly_geocodes) for details.
+  See [`pudl.transform.censuspep._core_censuspep__yearly_geocodes`](../autoapi/pudl/transform/censuspep/index.html.md#pudl.transform.censuspep._core_censuspep__yearly_geocodes) for details.
 * We use the most recent name from Census PEP when denormalizing tables, and this may not always match the name used in the original filing.
   From time to time, counties change names, split, or merge.
   A geographic region which is valid in 2009 may not be valid in 2024.
@@ -55,5 +55,5 @@ PUDL imports three vintages: 2009, 2013, and 2023.
 ## PUDL Data Transformations
 
 To see the transformations applied to the data in each table, you can read the
-docstrings for [`pudl.transform.censuspep`](../autoapi/pudl/transform/censuspep/index.md#module-pudl.transform.censuspep) created for each table’s
+docstrings for [`pudl.transform.censuspep`](../autoapi/pudl/transform/censuspep/index.html.md#module-pudl.transform.censuspep) created for each table’s
 respective transform function.

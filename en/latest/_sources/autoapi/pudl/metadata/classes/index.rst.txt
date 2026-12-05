@@ -25,7 +25,10 @@ Attributes
    pudl.metadata.classes.FIELD_NAMESPACES
    pudl.metadata.classes.EtlGroup
    pudl.metadata.classes.ETL_GROUPS
+   pudl.metadata.classes.FERCEQR_PACKAGE
+   pudl.metadata.classes.PUDL_SOURCES_WITHOUT_TABLES
    pudl.metadata.classes.PUDL_PACKAGE
+   pudl.metadata.classes.DATAPACKAGES
 
 
 Classes
@@ -60,7 +63,9 @@ Functions
    pudl.metadata.classes._format_for_sql
    pudl.metadata.classes._get_jinja_environment
    pudl.metadata.classes._check_unique
-   pudl.metadata.classes._validator
+   pudl.metadata.classes._sort_deterministically
+   pudl.metadata.classes.all_resources
+   pudl.metadata.classes.find_resource
 
 
 Module Contents
@@ -108,13 +113,13 @@ Module Contents
    'False'
    >>> _format_for_sql(re.compile("^[^']*$"))
    "'^[^'']*$'"
-   >>> _format_for_sql(datetime.date(2020, 1, 2))
+   >>> _format_for_sql(dt.date(2020, 1, 2))
    "'2020-01-02'"
-   >>> _format_for_sql(datetime.datetime(2020, 1, 2, 3, 4, 5, 6))
+   >>> _format_for_sql(dt.datetime(2020, 1, 2, 3, 4, 5, 6))
    "'2020-01-02 03:04:05'"
 
 
-.. py:function:: _get_jinja_environment(template_dir: pydantic.DirectoryPath = None)
+.. py:function:: _get_jinja_environment(template_dir: pydantic.DirectoryPath | None = None)
 
 .. py:data:: String
 
@@ -146,7 +151,7 @@ Module Contents
    Canonical field namespace identifiers used by PUDL resources.
 
 .. py:data:: FIELD_NAMESPACES
-   :type:  tuple[FieldNamespace, Ellipsis]
+   :type:  tuple[FieldNamespace, ...]
 
    All valid PUDL field namespace identifiers.
 
@@ -155,30 +160,18 @@ Module Contents
    Canonical ETL group identifiers used by PUDL resources.
 
 .. py:data:: ETL_GROUPS
-   :type:  tuple[EtlGroup, Ellipsis]
+   :type:  tuple[EtlGroup, ...]
 
    All valid PUDL ETL group identifiers.
 
-.. py:function:: _check_unique(value: list = None) -> list | None
+.. py:function:: _check_unique(value: list | None = None) -> list | None
 
    Check that input list has unique values.
 
 
-.. py:function:: _validator(*names, fn: collections.abc.Callable) -> collections.abc.Callable
+.. py:function:: _sort_deterministically(value: list | None = None) -> list | None
 
-   Construct reusable Pydantic validator.
-
-   :param names: Names of attributes to validate.
-   :param fn: Validation function (see :meth:`pydantic.field_validator`).
-
-   .. rubric:: Examples
-
-   >>> class Class(BaseModel):
-   ...     x: list = None
-   ...     _check_unique = _validator("x", fn=_check_unique)
-   >>> Class(x=[0, 0])
-   Traceback (most recent call last):
-   ValidationError: ...
+   Sort an enum constraint's values into a deterministic order.
 
 
 .. py:class:: PudlMeta(/, **data: Any)
@@ -247,12 +240,20 @@ Module Contents
 
 
    .. py:attribute:: enum
-      :type:  StrictList[String | pydantic.StrictInt | pydantic.StrictFloat | pydantic.StrictBool | datetime.date | datetime.datetime] | None
+      :type:  Annotated[StrictList[String], AfterValidator(_check_unique), AfterValidator(_sort_deterministically)] | None
       :value: None
 
 
 
-   .. py:attribute:: _check_unique
+   .. py:method:: requires_content_validation() -> bool
+
+      Whether checking these constraints requires reading actual field values.
+
+      Every constraint field is assumed to require a content read (true of all
+      constraint types to date), so this checks all of ``model_fields`` rather
+      than a hand-maintained list — a newly added constraint field is covered
+      automatically instead of being silently skipped.
+
 
 
    .. py:method:: _check_max_length(value, info: pydantic.ValidationInfo)
@@ -281,8 +282,6 @@ Module Contents
 
    .. py:attribute:: aggregate
       :type:  collections.abc.Callable[[pandas.Series], pandas.Series]
-      :value: None
-
 
       Computes a single value from all field values in a group.
 
@@ -427,7 +426,7 @@ Module Contents
       A mapping of all known codes to their standardized values, or NA.
 
 
-   .. py:method:: encode(col: pandas.Series, dtype: type | None = None) -> pandas.Series
+   .. py:method:: encode(col: pandas.Series, dtype: pudl.metadata.dtypes.PandasDtype | None = None) -> pandas.Series
 
       Apply the stored code mapping to an input Series.
 
@@ -486,7 +485,7 @@ Module Contents
 
    >>> field = Field(name='x', type='string', description='X', constraints={'enum': ['x', 'y']})
    >>> field.to_pandas_dtype()
-   CategoricalDtype(categories=['x', 'y'], ordered=False, categories_dtype=object)
+   CategoricalDtype(categories=['x', 'y'], ordered=False, categories_dtype=str)
    >>> field.to_sql()
    Column('x', Enum('x', 'y'), CheckConstraint(...), table=None, comment='X')
    >>> field = Field.from_id('utility_id_eia')
@@ -510,8 +509,6 @@ Module Contents
 
    .. py:attribute:: format_
       :type:  Literal['default']
-      :value: None
-
 
 
    .. py:attribute:: description
@@ -574,17 +571,22 @@ Module Contents
 
       Return polars data type.
 
+      Enum-constrained string fields are stored as unconstrained
+      :class:`pl.Categorical` rather than :class:`pl.Enum`. Polars embeds a fixed,
+      ordered category list from an ``Enum`` column directly in the Parquet field
+      metadata, which permanently pins the physical dtype: any later attempt to scan
+      that file with a different schema or even slightly different ``Enum`` fails
+      instead of being coerced. ``Categorical`` round-trips through Parquet fine.
 
 
-   .. py:method:: to_pandas_dtype(compact: bool = False) -> str | pandas.CategoricalDtype
+
+   .. py:method:: to_pandas_dtype() -> pudl.metadata.dtypes.PandasDtype
 
       Return Pandas data type.
 
-      :param compact: Whether to return a low-memory data type (32-bit integer or float).
 
 
-
-   .. py:method:: to_sql_dtype() -> type
+   .. py:method:: to_sqlite_dtype() -> sqlalchemy.types.TypeEngine | type[sqlalchemy.types.TypeEngine]
 
       Return SQLAlchemy data type.
 
@@ -602,13 +604,31 @@ Module Contents
 
 
 
-   .. py:method:: to_sql(dialect: Literal['sqlite'] = 'sqlite', check_types: bool = True, check_values: bool = True) -> sqlalchemy.Column
+   .. py:method:: to_sql(dialect: Literal['sqlite', 'duckdb'] = 'sqlite', check_types: bool = True, check_values: bool = True) -> sqlalchemy.Column
 
-      Return equivalent SQL column.
+      Return equivalent SQL column for the given dialect.
 
 
 
-   .. py:method:: encode(col: pandas.Series, dtype: type | None = None) -> pandas.Series
+   .. py:method:: _to_sql_sqlite(check_types: bool = True, check_values: bool = True) -> sqlalchemy.Column
+
+      Return equivalent SQL column for the SQLite dialect.
+
+
+
+   .. py:method:: _to_sql_duckdb(check_values: bool = True) -> sqlalchemy.Column
+
+      Return equivalent SQL column for the DuckDB dialect.
+
+      Unlike :meth:`_to_sql_sqlite`, there is no ``check_types`` block here at
+      all: DuckDB is statically typed, so a column declared e.g. ``BIGINT``
+      structurally can't hold a string value. The ``TYPEOF``/``DATETIME``/``GLOB``
+      checks built for SQLite exist specifically to compensate for SQLite's
+      dynamic typing, and have no analog under DuckDB's native column types.
+
+
+
+   .. py:method:: encode(col: pandas.Series, dtype: pudl.metadata.dtypes.PandasDtype | None = None) -> pandas.Series
 
       Recode the Field if it has an associated encoder.
 
@@ -625,7 +645,7 @@ Module Contents
 
 
 
-   .. py:method:: to_pandera_column(use_pandas_backend: bool) -> pandera.polars.Column
+   .. py:method:: to_pandera_column(use_pandas_backend: bool) -> pandera.polars.Column | pandera.pandas.Column
 
       Encode this field def as a Pandera column.
 
@@ -646,10 +666,7 @@ Module Contents
 
 
    .. py:attribute:: fields
-      :type:  StrictList[SnakeCase]
-
-
-   .. py:attribute:: _check_unique
+      :type:  Annotated[StrictList[SnakeCase], AfterValidator(_check_unique)]
 
 
 .. py:class:: ForeignKey(/, **data: Any)
@@ -663,14 +680,11 @@ Module Contents
 
 
    .. py:attribute:: fields
-      :type:  StrictList[SnakeCase]
+      :type:  Annotated[StrictList[SnakeCase], AfterValidator(_check_unique)]
 
 
    .. py:attribute:: reference
       :type:  ForeignKeyReference
-
-
-   .. py:attribute:: _check_unique
 
 
    .. py:method:: _check_fields_equal_length(value, info: pydantic.ValidationInfo)
@@ -728,11 +742,30 @@ Module Contents
 
 
 
+   .. py:attribute:: pk_check_chunk_field
+      :type:  SnakeCase | None
+      :value: None
+
+
+      Primary-key column to chunk primary-key uniqueness checks by, if any.
+
+      A date/datetime column is always chunked by calendar year; any other column is
+      chunked by exact distinct value. See ``Resource._chunk_filters``.
+
+
    .. py:attribute:: _check_unique
 
 
    .. py:method:: _check_field_names_unique(fields: list[Field])
       :classmethod:
+
+
+
+   .. py:method:: _check_pk_check_chunk_field_in_primary_key(pk_check_chunk_field, info: pydantic.ValidationInfo)
+      :classmethod:
+
+
+      Verify that pk_check_chunk_field, if set, is part of the primary key.
 
 
 
@@ -750,7 +783,7 @@ Module Contents
 
 
 
-   .. py:method:: to_pandera() -> pandera.polars.DataFrameSchema
+   .. py:method:: to_pandera() -> pandera.polars.DataFrameSchema | pandera.pandas.DataFrameSchema
 
       Turn PUDL Schema into Pandera schema, so dagster can understand it.
 
@@ -917,8 +950,6 @@ Module Contents
 
    .. py:attribute:: contributors
       :type:  list[Contributor]
-      :value: None
-
 
 
    .. py:attribute:: license_raw
@@ -961,7 +992,7 @@ Module Contents
 
 
 
-   .. py:method:: get_temporal_coverage(partitions: dict = None) -> str
+   .. py:method:: get_temporal_coverage(partitions: dict | None = None) -> str
 
       Return a string describing the time span covered by the data source.
 
@@ -1073,31 +1104,29 @@ Module Contents
 
          .. py:attribute:: field_id_lists
             :type:  list[list[str]]
-            :value: None
-
 
 
          .. py:attribute:: exclude_ids
             :type:  list[str]
-            :value: None
-
 
 
 
       .. py:attribute:: field_ids
          :type:  list[str]
-         :value: None
-
 
 
       .. py:attribute:: primary_key_ids
          :type:  list[str]
-         :value: None
-
 
 
       .. py:attribute:: foreign_key_rules
          :type:  PudlResourceDescriptor.PudlSchemaDescriptor.PudlForeignKeyRules
+
+
+      .. py:attribute:: pk_check_chunk_field
+         :type:  SnakeCase | None
+         :value: None
+
 
 
 
@@ -1390,8 +1419,6 @@ Module Contents
 
    .. py:attribute:: schema_
       :type:  PudlResourceDescriptor.PudlSchemaDescriptor
-      :value: None
-
 
 
    .. py:attribute:: encoder
@@ -1402,20 +1429,14 @@ Module Contents
 
    .. py:attribute:: source_ids
       :type:  list[str]
-      :value: None
-
 
 
    .. py:attribute:: etl_group_id
       :type:  str
-      :value: None
-
 
 
    .. py:attribute:: field_namespace_id
       :type:  str
-      :value: None
-
 
 
    .. py:attribute:: create_database_schema
@@ -1433,6 +1454,12 @@ Module Contents
    .. py:attribute:: extrapaths
       :type:  list[str] | None
       :value: None
+
+
+
+   .. py:attribute:: dbt_source
+      :type:  str
+      :value: 'pudl'
 
 
 
@@ -1455,7 +1482,7 @@ Module Contents
    >>> resource = Resource(name='a', schema=schema, description='A')
    >>> table = resource.to_sql()
    >>> table.columns.x
-   Column('x', Integer(), ForeignKey('b.x'), CheckConstraint(...), table=<a>, primary_key=True, nullable=False, comment='X')
+   Column('x', BigInteger(), ForeignKey('b.x'), CheckConstraint(...), table=<a>, primary_key=True, nullable=False, comment='X')
    >>> table.columns.y
    Column('y', Text(), ForeignKey('b.y'), CheckConstraint(...), table=<a>, comment='Y')
 
@@ -1589,8 +1616,6 @@ Module Contents
 
    .. py:attribute:: format_
       :type:  String | None
-      :value: None
-
 
 
    .. py:attribute:: mediatype
@@ -1637,8 +1662,6 @@ Module Contents
 
    .. py:attribute:: path
       :type:  str
-      :value: None
-
 
 
    .. py:attribute:: extrapaths
@@ -1656,6 +1679,12 @@ Module Contents
    .. py:attribute:: etl_group
       :type:  EtlGroup | None
       :value: None
+
+
+
+   .. py:attribute:: dbt_source
+      :type:  str
+      :value: 'pudl'
 
 
 
@@ -1759,9 +1788,26 @@ Module Contents
 
 
 
-   .. py:method:: to_sql(metadata: sqlalchemy.MetaData = None, check_types: bool = True, check_values: bool = True) -> sqlalchemy.Table
+   .. py:method:: to_sql(metadata: sqlalchemy.MetaData | None = None, dialect: Literal['sqlite', 'duckdb'] = 'sqlite', check_types: bool = True, check_values: bool = True, include_foreign_keys: bool = True) -> sqlalchemy.Table
 
       Return equivalent SQL Table.
+
+      :param metadata: SQLAlchemy metadata to attach the table to.
+      :param dialect: passed through to each field's :meth:`Field.to_sql`.
+      :param check_types: passed through to each field's :meth:`Field.to_sql`.
+                          Ignored under the ``duckdb`` dialect (see :meth:`Field._to_sql_duckdb`).
+      :param check_values: passed through to each field's :meth:`Field.to_sql`.
+      :param include_foreign_keys: if False, omit foreign key constraints entirely.
+                                   DuckDB enforces these at insert time by validating against the
+                                   referenced table while SQLite does not.
+
+      The table itself gets a ``comment`` of :attr:`description`, mirroring the
+      per-column comments each field already gets from :meth:`Field.to_sql`.
+      SQLite's dialect has no table (or column) comment support at all
+      (``supports_comments`` is False), so ``create_all()`` silently drops it
+      there -- same as it already does for column comments. DuckDB does support
+      table comments, so they're written for real and visible via
+      ``duckdb_tables()``/``information_schema``.
 
 
 
@@ -1783,17 +1829,15 @@ Module Contents
 
 
 
-   .. py:method:: to_polars_dtypes() -> dict[str, polars.DataType]
+   .. py:method:: to_polars_dtypes() -> polars.Schema
 
       Return Polars data type of each field by field name.
 
 
 
-   .. py:method:: to_pandas_dtypes(**kwargs: Any) -> dict[str, str | pandas.CategoricalDtype]
+   .. py:method:: to_pandas_dtypes() -> dict[str, pudl.metadata.dtypes.PandasDtype]
 
       Return Pandas data type of each field by field name.
-
-      :param kwargs: Arguments to :meth:`Field.to_pandas_dtype`.
 
 
 
@@ -1843,7 +1887,7 @@ Module Contents
 
 
 
-   .. py:method:: format_df(df: pandas.DataFrame | geopandas.GeoDataFrame | None = None, **kwargs: Any) -> pandas.DataFrame | geopandas.GeoDataFrame
+   .. py:method:: format_df(df: pandas.DataFrame | geopandas.GeoDataFrame | None = None) -> pandas.DataFrame | geopandas.GeoDataFrame
 
       Format a dataframe according to the resources's table schema.
 
@@ -1857,7 +1901,6 @@ Module Contents
         (:meth:`match_primary_key`) or if ``df=None``, an empty dataframe is returned.
 
       :param df: Dataframe to format.
-      :param kwargs: Arguments to :meth:`Field.to_pandas_dtypes`.
 
       :returns: Dataframe with column names and data types matching the resource fields.
 
@@ -1869,7 +1912,140 @@ Module Contents
 
 
 
-   .. py:method:: aggregate_df(df: pandas.DataFrame, raised: bool = False, error: collections.abc.Callable = None) -> tuple[pandas.DataFrame, dict]
+   .. py:method:: check_primary_key(data: pandas.DataFrame | geopandas.GeoDataFrame | polars.LazyFrame) -> list[pandera.errors.SchemaError]
+
+      Validate this resource's primary key for uniqueness and non-nullness.
+
+      Primary keys are validated to be unique and non-null. Returns every violation
+      found as a list of :class:`pandera.errors.SchemaError` (empty list if none).
+      Callers that want a hard failure (e.g. :meth:`enforce_schema` and
+      :func:`pudl.helpers.get_parquet_table`) should check the returned list and raise
+      themselves; a Dagster asset check instead combines it with other schema/content
+      errors into one report rather than stopping at whichever is found first.
+
+      For tables large enough that checking uniqueness in a single pass is
+      impractical, the check is chunked by ``self.schema.pk_check_chunk_field`` when
+      set -- by calendar year if it's a date/datetime column, by exact distinct value
+      otherwise (see ``_chunk_filters``). Only meaningful for a Polars ``LazyFrame``;
+      ignored for pandas/geopandas, which are already fully loaded into memory.
+
+      :param data: DataFrame, GeoDataFrame, or LazyFrame to check against the primary key
+                   defined in this resource's schema.
+
+      :returns: List of :class:`pandera.errors.SchemaError` for each primary key violation
+                found (empty if none).
+
+
+
+   .. py:method:: _check_primary_key_pandas(df: pandas.DataFrame | geopandas.GeoDataFrame) -> list[pandera.errors.SchemaError]
+
+      Check a pandas DataFrame for primary key uniqueness and non-nullness.
+
+      Does not do any chunking, since pandas DataFrames are already fully loaded into
+      memory.
+
+      :param df: DataFrame to check.
+
+      :returns: List of :class:`pandera.errors.SchemaError` for each primary key violation
+                found (empty if none).
+
+
+
+   .. py:method:: _check_primary_key_polars(lf: polars.LazyFrame) -> list[pandera.errors.SchemaError]
+
+      Validate LazyFrame primary-key is unique and non-null.
+
+      Uses a single group-by/count/filter reduction, run with ``engine="streaming"``,
+      to minimize memory usage. For tables large enough that checking uniqueness in
+      a single pass is impractical, the check is chunked by
+      ``self.schema.pk_check_chunk_field`` when set -- by calendar year if it's a
+      date/datetime column, by exact distinct value otherwise.
+
+      :param lf: LazyFrame to check.
+
+      :returns: List of :class:`pandera.errors.SchemaError` for each primary key violation
+                found (empty if none).
+
+
+
+   .. py:method:: _find_null_primary_keys(lf: polars.LazyFrame, primary_key: list[str]) -> polars.DataFrame
+      :staticmethod:
+
+
+      Return rows where any primary-key column is null.
+
+
+
+   .. py:method:: _find_duplicate_primary_keys(lf: polars.LazyFrame, primary_key: list[str]) -> polars.DataFrame
+      :staticmethod:
+
+
+      Return the primary-key combinations that appear more than once in ``lf``.
+
+      Uses a single group-by/count/filter reduction, run with ``engine="streaming"``
+      to minimize memory usage. For comparison, on the largest quarter of EQR
+      transaction data (228M rows) this method uses ~33GB of memory and takes ~3.4s,
+      versus ~109GB and 152s for pandera's built-in check on the same data.
+
+      :param lf: LazyFrame to check.
+      :param primary_key: List of column names to check for uniqueness.
+
+      :returns: DataFrame of primary-key combinations that appear more than once in ``lf``.
+
+
+
+   .. py:method:: _chunk_filters(lf: polars.LazyFrame, pk_check_chunk_field: str) -> list[polars.Expr]
+      :staticmethod:
+
+
+      Build filter expressions that partition ``lf`` by ``pk_check_chunk_field``.
+
+      Every filter is a literal comparison directly against ``pk_check_chunk_field``'s
+      own stored values -- always a one-calendar-year range for date/datetime
+      columns (chunking is annual only; no other granularity is supported), an
+      equality comparison against each distinct value otherwise -- never a derived
+      expression. This matters for two reasons:
+
+      1. Correctness: since ``pk_check_chunk_field`` is required to be part of the
+         primary key, two rows sharing a composite key necessarily share the
+         same value of it, so a boundary drawn directly on that column's own
+         value can never split a duplicate pair across chunks. Deriving the
+         boundary from some other, only approximately-correlated column would
+         not have this guarantee -- e.g. EPACEMS' separately stored `year`
+         field reflects reporting period, not the UTC timestamp, and disagrees
+         with `operating_datetime_utc.dt.year()` for hundreds of rows a year
+         near timezone-shifted boundaries.
+      2. Efficiency: a literal comparison against a stored column stays
+         eligible for Parquet row-group pruning, since Polars can compare it
+         directly to each row group's min/max statistics without decoding any
+         data. A filter on a *derived* expression (e.g. `.dt.year() == y`)
+         cannot be pushed down the same way, so Polars must read and decode
+         every row group on every chunk iteration regardless of whether that
+         chunk's rows are actually present. Measured on our billion-row table:
+         ~0.02s to select one year's rows via a literal range filter, vs ~0.56s
+         via a `.dt.year()` filter for the same result.
+
+      PUDL's long time-series tables are written and physically stored in
+      temporal (or, for `core_ferceqr__transactions`, filer) order, so this
+      pruning is not theoretical: EPACEMS' row groups are each confined to a
+      single calendar year, and most of `core_ferceqr__transactions`' row
+      groups are confined to a single seller.
+
+
+
+   .. py:method:: _duplicate_primary_key_error(duplicates: polars.DataFrame) -> pandera.errors.SchemaError
+
+      Build a SchemaError describing duplicate primary-key combinations.
+
+
+
+   .. py:method:: _null_primary_key_error(nulls: polars.DataFrame) -> pandera.errors.SchemaError
+
+      Build a SchemaError describing null primary-key values.
+
+
+
+   .. py:method:: aggregate_df(df: pandas.DataFrame, raised: bool = False, error: collections.abc.Callable | None = None) -> tuple[pandas.DataFrame, dict]
 
       Aggregate dataframe by primary key.
 
@@ -1928,7 +2104,7 @@ Module Contents
 
 
 
-   .. py:method:: harvest_dfs(dfs: dict[str, pandas.DataFrame], aggregate: bool = None, aggregate_kwargs: dict[str, Any] = {}, format_kwargs: dict[str, Any] = {}) -> tuple[pandas.DataFrame, dict]
+   .. py:method:: harvest_dfs(dfs: dict[str, pandas.DataFrame], aggregate: bool | None = None, aggregate_kwargs: dict[str, Any] = {}, format_kwargs: dict[str, Any] = {}) -> tuple[pandas.DataFrame, dict]
 
       Harvest from named dataframes.
 
@@ -2094,7 +2270,7 @@ Module Contents
 
 
 
-   .. py:method:: from_resource_ids(resource_ids: tuple[str] = tuple(sorted(RESOURCE_METADATA)), resolve_foreign_keys: bool = False, excluded_etl_groups: tuple[str] = (), title: str | None = None, description: str | None = None, version: str | None = None) -> Package
+   .. py:method:: from_resource_ids(resource_ids: tuple[str, ...] = tuple(sorted(RESOURCE_METADATA)), resolve_foreign_keys: bool = False, excluded_etl_groups: tuple[str, ...] = (), included_etl_groups: tuple[str, ...] = (), title: str | None = None, description: str | None = None, version: str | None = None, name: str = 'pudl', extra_source_ids: tuple[str, ...] = ()) -> Package
       :classmethod:
 
 
@@ -2114,9 +2290,25 @@ Module Contents
                                    foreign keys.
       :param excluded_etl_groups: Collection of ETL groups used to filter resources
                                   out of Package.
+      :param included_etl_groups: Collection of ETL groups used to filter resources
+                                  in Package.
       :param title: Human-readable title for the package.
       :param description: Human-readable description of the package.
       :param version: Version string for the package.
+      :param name: Name of the datapackage.
+      :param extra_source_ids: Data source IDs (keys of
+                               :py:const:`pudl.metadata.sources.SOURCES`) to list in the package
+                               level ``sources`` in addition to those compiled from the resources,
+                               e.g. sources that are part of PUDL but have no tables yet. Needs to
+                               be a tuple so that it is hashable for ``lru_cache``.
+
+
+
+   .. py:method:: _extra_source_dicts(source_ids: collections.abc.Iterable[str]) -> list[dict]
+      :staticmethod:
+
+
+      Look up explicitly requested data sources, rejecting unknown IDs.
 
 
 
@@ -2138,15 +2330,21 @@ Module Contents
 
 
 
-   .. py:method:: to_rst(docs_dir: pydantic.DirectoryPath, path: str) -> None
+   .. py:method:: to_rst(docs_dir: pydantic.DirectoryPath, path: pathlib.Path | None) -> None
 
       Output to an RST file.
 
 
 
-   .. py:method:: to_sql(check_types: bool = True, check_values: bool = True) -> sqlalchemy.MetaData
+   .. py:method:: to_sql(dialect: Literal['sqlite', 'duckdb'] = 'sqlite', check_types: bool = True, check_values: bool = True, include_foreign_keys: bool = True) -> sqlalchemy.MetaData
 
       Return equivalent SQL MetaData.
+
+      :param dialect: passed through to each resource's :meth:`Resource.to_sql`.
+      :param check_types: passed through to each resource's :meth:`Resource.to_sql`.
+      :param check_values: passed through to each resource's :meth:`Resource.to_sql`.
+      :param include_foreign_keys: passed through to each resource's
+                                   :meth:`Resource.to_sql`.
 
 
 
@@ -2154,12 +2352,11 @@ Module Contents
 
       Get a list of sorted Resources.
 
-      Currently Resources are listed in reverse alphabetical order based
-      on their name which results in the following order to promote output
-      tables to users and push intermediate tables to the bottom of the
-      docs: output, core, intermediate.
-      In the future we might want to have more fine grain control over how
-      Resources are sorted.
+      Currently Resources are listed in reverse alphabetical order based on their name
+      which results in the following order to promote output tables to users and push
+      intermediate tables to the bottom of the docs: output, core, intermediate. In
+      the future we might want to have more fine grain control over how Resources are
+      sorted.
 
       :returns: A sorted list of resources.
 
@@ -2175,35 +2372,42 @@ Module Contents
       when the Package is instantiated so it can be reused.
 
 
-   .. py:method:: encode(df: pandas.DataFrame, copy: bool = True) -> pandas.DataFrame
+   .. py:method:: encode(df: pandas.DataFrame) -> pandas.DataFrame
 
       Clean up all coded columns in a dataframe based on PUDL coding tables.
 
-      Running with ``copy=False`` is intended for memory-intensive data frames where no
-      upstream process retains a reference to the data. Use care with this option,
-      and keep an eye out for spooky data changes showing up in unexpected places.
-
       :param df: DataFrame whose code columns are being cleaned up.
-      :param copy: (Default True) Return a copy, making no changes to the original data.
 
       :returns: A dataframe with clean code columns.
 
 
 
-   .. py:method:: to_frictionless(exclude_pattern: str | re.Pattern[str] | None = None, include_pattern: str | re.Pattern[str] | None = None) -> frictionless.Package
+   .. py:method:: to_frictionless() -> frictionless.Package
 
       Convert to a Frictionless Datapackage.
 
-      Allows filtering out specific resources by passing regex patterns to include
-      or exclude resources by name. This is used to generate an independent
-      'datapackage.json' file for ``ferceqr`` assets, which are distributed separately
-      from the rest of PUDL. This method will only look for table names that exactly
-      match the supplied patterns, not substring matches.
+      The datapackage describes every resource in this package. Its contributors,
+      licenses and keywords are compiled from just those resources, so a package like
+      ``ferceqr``, which is distributed separately from the rest of PUDL, gets an
+      independent descriptor that lists only what it uses. Its sources are
+      :attr:`sources`: those compiled from the resources plus any listed explicitly
+      when the package was built (see ``extra_source_ids`` in
+      :meth:`from_resource_ids`).
 
-      :param exclude_pattern: Exclude resources whose names exactly match this pattern.
-      :param include_pattern: Only include resources whose names exactly match this pattern.
 
 
+.. py:data:: FERCEQR_PACKAGE
+
+.. py:data:: PUDL_SOURCES_WITHOUT_TABLES
+   :type:  tuple[str, ...]
+   :value: ('eia757a', 'ferc2', 'ferc6', 'ferc60')
+
+
+   Data sources that are part of PUDL but have no tables in the PUDL package (yet).
+
+   They are listed explicitly in the package level ``sources`` so that downstream
+   consumers of the metadata still learn about them. ``ferceqr`` is deliberately absent:
+   it is distributed as its own package.
 
 .. py:data:: PUDL_PACKAGE
 
@@ -2213,6 +2417,40 @@ Module Contents
    some of the class definitions below, but having it defined in the middle of this module
    is kind of obscure, so it is imported in the __init__.py for this subpackage and then
    imported in other modules from that more prominent location.
+
+.. py:data:: DATAPACKAGES
+   :type:  dict[str, Package]
+
+   Registry of every datapackage PUDL distributes, keyed by package name.
+
+   This is the single source of truth for which packages exist. Code that needs to see
+   all of the tables, rather than the tables of one particular package, should go through
+   this registry (or :func:`all_resources` / :func:`find_resource`) instead of naming
+   individual packages, so that adding a package cannot leave a consumer behind.
+
+   A resource may appear in more than one package. Nothing here assumes the packages are
+   disjoint: lookups return the first match in registry order, and listings are
+   deduplicated by resource name. A resource's definition comes from ``RESOURCE_METADATA``
+   and does not depend on the package that contains it.
+
+.. py:function:: all_resources() -> list[Resource]
+
+   Return every resource in any registered datapackage, unique by name.
+
+   Resources are listed in registry order, then in package order. A resource that
+   appears in several packages is listed once, using its first occurrence.
+
+
+.. py:function:: find_resource(name: str) -> Resource
+
+   Return the named resource from the first registered package containing it.
+
+   Use this when you have a resource name but don't know which package it belongs to.
+   Code that is specific to one package, like building the PUDL SQLite database,
+   should keep using that package directly.
+
+   :raises ValueError: if no registered datapackage contains the resource.
+
 
 .. py:class:: CodeMetadata(/, **data: Any)
 

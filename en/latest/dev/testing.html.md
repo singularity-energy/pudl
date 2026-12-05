@@ -2,27 +2,33 @@
 
 # Testing PUDL
 
-We use [pytest](https://pytest.org) to specify software unit & integration tests,
-including calling `dbt build` to run our [Data validation quickstart](data_validation_quickstart.md) tests.
-Several common test commands are available as pixi tasks for convenience.
+We use [pytest](https://pytest.org) to specify software unit and integration tests,
+as well as an end-to-end smoke test of the PUDL ETL pipeline and its outputs. After the
+fast ETL pipeline runs, pytest also calls `dbt build` to run our
+[Data validation quickstart](data_validation_quickstart.html.md) tests. Several common test commands are made available
+as pixi tasks for convenience.
 
 For day-to-day work, the most commonly used pixi testing tasks are:
 
 ```console
-$ pixi run pytest-unit
-$ pixi run pytest-integration
+$ pixi run pytest-unit         # runs in ~1 minute
+$ pixi run pytest-integration  # runs in ~2-5 minutes, no Dagster ETL required
 ```
 
-To run the tests that will be run on a PR by our continuous integration (CI) on GitHub
-before it’s merged into the `main` branch you can use the following command:
+Both `pytest-unit` and `pytest-integration` run in GitHub Actions on every push.
+Type checking is not part of the test suite, but is also required to pass before a PR
+can merge. See [Type Checking with pyrefly](dev_setup.html.md#type-checking) for details.
+
+To run everything that’s required before a PR can merge – including the slower
+pipeline and data validation tests that only run in the merge queue – use:
 
 ```console
-$ pixi run pytest-ci
+$ pixi run pytest-ci  # runs in ~45-60 minutes, does a "fast" ETL
 ```
 
-This includes building the documentation, running unit & integration tests, dbt data
-validations other than the row counts, and checking to make sure we’ve got sufficient
-test coverage.
+This includes building the documentation, running the unit, integration, and pipeline
+tests, all dbt data validations other than the row count checks, and checking to make
+sure we’ve got sufficient test coverage.
 
 #### NOTE
 If you aren’t familiar with pytest already, you may want to check out:
@@ -31,20 +37,36 @@ If you aren’t familiar with pytest already, you may want to check out:
 
 ## Software Tests
 
-Our `pytest` based software tests are all stored under the `tests/`
-directory in the main repository. They are organized into 2 main categories
-each with its own subdirectory:
+Our `pytest` based software tests are all stored under the `tests/` directory in
+the main repository. They’re organized into four tiers, primarily distinguished by how
+long they take to run:
 
 * **Software Unit Tests** (`tests/unit/`) can be run in seconds and don’t
-  require any external data. They test the basic functionality of various
-  functions and classes, often using minimal inline data structures that are
-  specified in the test modules themselves.
-* **Software Integration Tests** (`tests/integration/`) test larger
-  : collections of functionality including the interactions between different
-    parts of the overall software system and in some cases interactions with
-    external systems requiring network connectivity. They run a Dagster-managed
-    prebuild of the ETL using `dg_pytest.yml` and then exercise code against
-    those outputs. These tests take around 45 minutes to run.
+  require any external data or a Dagster ETL run. They test the basic functionality of
+  various functions and classes, often using minimal inline data structures that are
+  specified in the test modules themselves. These run as a pre-commit hook on every
+  commit.
+* **Software Integration Tests** (`tests/integration/`) test the interactions
+  between different parts of the overall software system, and in some cases
+  interactions with external systems requiring network connectivity (e.g. downloading
+  a small amount of data from Zenodo). Like the unit tests, they do **not** depend on a
+  full Dagster ETL run, so they stay fast (a few minutes at most) and run in GitHub
+  Actions on every push.
+* **Pipeline Tests** (`tests/pipeline/`) run a Dagster-managed fast ETL
+  using `dg_pytest.yml` and then exercise code against those outputs – an
+  end-to-end smoke test of the pipeline. Because running the fast ETL takes ~45
+  minutes these only run in the merge queue as a final check before a PR merges into
+  `main`, rather than on every push.
+* **Data Validation Tests** (`tests/validate/`) check that the outputs of a
+  pipeline test run are valid using our `dbt` data test suite. These tests depend on
+  the pipeline tests having run and produced outputs. They also run in the merge queue
+  (with the exception of the dbt row-count checks, which expect all years of data to be
+  processed).
+
+A `pytest_collection_modifyitems` hook in `tests/conftest.py` enforces this split
+automatically: a test outside `tests/pipeline/`/`tests/validate/` that depends on
+the ETL, or a test inside either of those directories that doesn’t, will fail
+collection with a message telling you where to move it.
 
 ## Running the tests and other tasks with pixi
 
@@ -55,9 +77,9 @@ The pixi tasks that pertain to software and data tests coordinated by
 $ pixi task list
 ```
 
-## Selecting Input Data for Integration Tests
+## Selecting Input Data for Pipeline Tests
 
-The software integration tests need a year’s worth of input data to process. By
+The pipeline tests need a year or two of input data to process. By
 default they will look in your local PUDL datastore to find it. If the data
 they need isn’t available locally, they will download it from Zenodo and put it
 in the local datastore.
@@ -67,12 +89,12 @@ want to risk contaminating your working datastore. You can use a disposable temp
 datastore instead by using our custom `--temp-pudl-input` with `pytest`:
 
 ```console
-$ pixi run pytest --temp-pudl-input tests/integration
+$ pixi run pytest --temp-pudl-input tests/pipeline
 ```
 
 #### SEE ALSO
-* [Development Setup](dev_setup.md) for more on how to set up a PUDL workspace and datastore.
-* [Working with the Datastore](datastore.md) for more on how to work with the datastore in general.
+* [Development Setup](dev_setup.html.md) for more on how to set up a PUDL workspace and datastore.
+* [Working with the Datastore](datastore.html.md) for more on how to work with the datastore in general.
 
 ## Running pytest Directly
 
@@ -84,11 +106,11 @@ You can run pytest directly without the `pixi run` prefix if you’re working
 within the activated pixi environment, or use `pixi run pytest` to run it
 explicitly.
 
-If you are working on integration tests, note that most of them require processed PUDL
-outputs. If you try to run a single integration test directly with pytest it will likely
-end up running the fast ETL which will take 45 minutes. If you have processed PUDL
-outputs locally already, you can use `--live-pudl-output` instead. This is only
-helpful if the thing you’re testing isn’t part of the ETL itself.
+If you are working on pipeline tests, note that they require processed PUDL outputs.
+If you try to run a single pipeline test directly with pytest it will likely end up
+running the fast ETL which will take 45 minutes. If you have processed PUDL outputs
+locally already, you can use `--live-pudl-output` instead. This is only helpful if
+the thing you’re testing isn’t part of the ETL itself.
 
 ### Running specific tests
 
@@ -110,6 +132,20 @@ To run only the unit tests defined by a single test class within that module:
 $ pixi run pytest tests/unit/extract/excel_test.py::TestGenericExtractor
 ```
 
+### Enabling pytest logging output in the terminal
+
+By default, pytest captures all logging output and only shows it if a test fails. If you
+need logs to be visible in the terminal and want more verbose output, you might use a
+command like:
+
+```console
+$ pixi run pytest --no-cov --verbose --log-cli-level=INFO tests/unit/helpers_test.py
+```
+
+The `prebuilt_outputs` fixture streams the fast-ETL subprocess output to the terminal
+directly (see `tests/conftest.py`) when preparing to run the PUDL pipeline tests so
+progress is still visible there.
+
 ### Custom PUDL pytest flags
 
 We have defined several custom flags to control pytest’s behavior when running the PUDL
@@ -124,7 +160,6 @@ Custom options:
   --temp-pudl-input     Download fresh input data for use with this test run only.
   --dg-config=PATH      Path to a non-standard Dagster config file to use.
   --bypass-local-cache  If enabled, the local file cache for datastore will not be used.
-  --save-unmapped-ids   Write the unmapped IDs to disk.
 ```
 
 The main flexibility that these custom options provide is in selecting where the raw
@@ -135,14 +170,14 @@ test suite and keeps the data and tests very clearly separated.
 The `--live-pudl-output` option lets you use your existing FERC 1 and PUDL databases
 instead of building a new database at all. This can be useful if you want to test code
 that only operates on an existing database, and has nothing to do with the construction
-of that database. For example, the EPA CEMS specific tests:
+of that database. For example:
 
 ```console
-$ pixi run pytest --live-pudl-output tests/integration/epacems_test.py
+$ pixi run pytest --live-pudl-output tests/pipeline/analysis
 ```
 
-Foreign key checks and dbt validations can be selected separately from the rest of the
-integration suite by running the dedicated validation module directly. For example:
+The dbt data validations can be selected separately from the rest of the pipeline suite
+by running the dedicated validation module directly. For example:
 
 ```console
 $ pixi run pytest --live-pudl-output tests/validate/data_test.py
@@ -159,7 +194,7 @@ tasks we’ve defined for the nightly builds, which use
 `--live-pudl-output` and `--dg-config src/pudl/package_data/settings/dg_full.yml`:
 
 ```console
-$ pixi run pytest-integration-nightly
+$ pixi run pytest-pipeline-nightly
 $ pixi run pytest-validate-nightly
 ```
 
@@ -180,8 +215,9 @@ even if you already have a local copy, which is useful when you are testing the
 datastore functionality specifically.
 
 The tests that most directly exercise the datastore download path are the CSV and Excel
-extractor tests (which read archived data files via `pudl_datastore_fixture`) and the
-Zenodo datapackage tests (which verify that datapackage descriptors are reachable):
+extractor tests (which read archived data files via the `zenodo_datastore` fixture)
+and the Zenodo datapackage tests (which verify that datapackage descriptors are
+reachable):
 
 ```console
 $ pixi run pytest --temp-pudl-input \
@@ -190,6 +226,7 @@ $ pixi run pytest --temp-pudl-input \
     tests/integration/workspace/zenodo_datapackage_test.py
 ```
 
-The FERC extractor tests (`ferc1_test.py`, `ferc_dbf_extract_test.py`) also use the
+The FERC extractor pipeline tests (`ferc_dbf_extract_test.py` and
+`ferc_xbrl_extract_test.py` under `tests/pipeline/extract/`) also use the
 datastore but additionally require building a FERC SQLite database, so they are more
 heavyweight and slower to run.

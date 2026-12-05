@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 
@@ -16,7 +15,7 @@
         gtag('config', 'G-EXWBBTVMWK');
     </script>
     
-    <title>pudl.analysis.record_linkage.link_cross_year &#8212; PUDL 2023.12.2.dev1585 documentation</title>
+    <title>pudl.analysis.record_linkage.link_cross_year &#8212; PUDL 2023.12.2.dev1780 documentation</title>
   
   
   
@@ -35,25 +34,24 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
-<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=7e24c9f5" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=5e2a037b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
-<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=2edcc2b6"></script>
+    <script src="../../../../_static/documentation_options.js?v=8691cd03"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
-    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
 
 
@@ -62,173 +60,11 @@
 
 const initStyles = () => {
     const defaultStyle = document.createElement('style');
-    defaultStyle.textContent = `pre.mermaid {
-    /* Same as .mermaid-container > pre */
-    display: block;
-    width: 100%;
-}
-
-pre.mermaid > svg {
-    /* Same as .mermaid-container > pre > svg */
-    height: 500px;
-    width: 100%;
-    max-width: 100% !important;
-}`;
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
     document.head.appendChild(defaultStyle);
 
     const fullscreenStyle = document.createElement('style');
-    fullscreenStyle.textContent = `.mermaid-container {
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-}
-
-.mermaid-container > pre {
-    display: block;
-    width: 100%;
-}
-
-.mermaid-container > pre > svg {
-    height: 500px;
-    width: 100%;
-    max-width: 100% !important;
-}
-
-.mermaid-fullscreen-btn {
-    width: 28px;
-    height: 28px;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid rgba(0, 0, 0, 0.3);
-    border-radius: 4px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-    font-size: 14px;
-    line-height: 1;
-    padding: 0;
-    color: #333;
-}
-
-.mermaid-fullscreen-btn:hover {
-    opacity: 100% !important;
-    background: rgba(255, 255, 255, 1);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
-    transform: scale(1.1);
-}
-
-.mermaid-fullscreen-btn.dark-theme {
-    background: rgba(50, 50, 50, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: #e0e0e0;
-}
-
-.mermaid-fullscreen-btn.dark-theme:hover {
-    background: rgba(60, 60, 60, 1);
-    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
-}
-
-.mermaid-fullscreen-modal {
-    display: none;
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 95vw;
-    height: 100vh;
-    background: rgba(255, 255, 255, 0.98);
-    z-index: 9999;
-    padding: 20px;
-    overflow: auto;
-}
-
-.mermaid-fullscreen-modal.dark-theme {
-    background: rgba(0, 0, 0, 0.98);
-}
-
-.mermaid-fullscreen-modal.active {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mermaid-container-fullscreen {
-    position: relative;
-    width: 95vw;
-    height: 90vh;
-    max-width: 95vw;
-    max-height: 90vh;
-    background: white;
-    border-radius: 8px;
-    padding: 20px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-    overflow: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mermaid-container-fullscreen.dark-theme {
-    background: #1a1a1a;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
-}
-
-.mermaid-container-fullscreen pre.mermaid {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mermaid-container-fullscreen .mermaid svg {
-    height: 100% !important;
-    width: 100% !important;
-    cursor: grab;
-}
-
-.mermaid-fullscreen-close {
-    position: fixed !important;
-    top: 20px !important;
-    right: 20px !important;
-    width: 40px;
-    height: 40px;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid rgba(0, 0, 0, 0.2);
-    border-radius: 50%;
-    cursor: pointer;
-    z-index: 10000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-    transition: all 0.2s;
-    font-size: 24px;
-    line-height: 1;
-    color: #333;
-}
-
-.mermaid-fullscreen-close:hover {
-    background: white;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-    transform: scale(1.1);
-}
-
-.mermaid-fullscreen-close.dark-theme {
-    background: rgba(50, 50, 50, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #e0e0e0;
-}
-
-.mermaid-fullscreen-close.dark-theme:hover {
-    background: rgba(60, 60, 60, 1);
-    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
-}
-
-.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
-    display: none !important;
-}`;
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
     document.head.appendChild(fullscreenStyle);
 }
 
@@ -275,6 +111,13 @@ let modalContent = null;
 let previousScrollOffset = [window.scrollX, window.scrollY];
 let _lazyObserver = null;
 let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
 
 // Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
 // so this is safe to call both for the initial batch and for diagrams that
@@ -371,8 +214,10 @@ const runMermaid = async (rerun) => {
                                     el.removeAttribute('data-mermaid-deferred');
                                     // Apply zoom to the now-rendered diagram, matching
                                     // the decoration visible diagrams receive.
-                                    if ("False" === "True") {
-                                        addZoomToSvgs(d3.selectAll(""));
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
                                     }
                                 } catch (e) {
                                     console.error("Mermaid deferred rendering failed:", e);
@@ -393,10 +238,12 @@ const runMermaid = async (rerun) => {
     const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
     const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
 
-    if ("False" === "True") {
-        const mermaids_to_add_zoom = -1 === -1 ? mermaids_active.length : -1;
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
         if(mermaids_to_add_zoom > 0) {
-            var svgs = d3.selectAll("");
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
             // Wait until every active (visible) diagram has rendered. Deferred
             // diagrams are excluded, so a fixed d3_node_count that counts a
             // hidden diagram no longer loops forever waiting for its SVG.
@@ -413,7 +260,7 @@ const runMermaid = async (rerun) => {
     }
 
     // Stop here if not adding fullscreen capability
-    if ("True" !== "True") return;
+    if (!true) return;
 
     if (modal !== null ) {
         // Destroy existing modal
@@ -436,7 +283,7 @@ const runMermaid = async (rerun) => {
     modalContent = modal.querySelector('.mermaid-container-fullscreen');
     const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
 
-    const closeModal = () => {
+    closeModal = () => {
         modal.classList.remove('active');
         modalContent.innerHTML = '';
         document.body.style.overflow = ''
@@ -447,12 +294,6 @@ const runMermaid = async (rerun) => {
     modal.addEventListener('click', (e) => {
         if (e.target === modal) closeModal();
     });
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('active')) {
-            closeModal();
-        }
-    });
-
     document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
         if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
             mermaidDiv.closest('.mermaid-fullscreen-modal')) {
@@ -472,8 +313,8 @@ const runMermaid = async (rerun) => {
         const fullscreenBtn = document.createElement('button');
         fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
         fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
-        fullscreenBtn.textContent = '⛶';
-        fullscreenBtn.style.opacity = '50%';
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
 
         // Calculate dynamic position based on diagram's margin and padding
         const diagramStyle = window.getComputedStyle(mermaidDiv);
@@ -485,7 +326,7 @@ const runMermaid = async (rerun) => {
         fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
 
         fullscreenBtn.addEventListener('click', () => {
-            previousScrollOffset = [window.scroll, window.scrollY];
+            previousScrollOffset = [window.scrollX, window.scrollY];
             const clone = mermaidDiv.cloneNode(true);
             modalContent.innerHTML = '';
             modalContent.appendChild(clone);
@@ -497,9 +338,9 @@ const runMermaid = async (rerun) => {
                 svg.style.width = '100%';
                 svg.style.height = 'auto';
                 svg.style.maxWidth = '100%';
-                svg.style.sdisplay = 'block';
+                svg.style.display = 'block';
 
-                if ("False" === "True") {
+                if (false) {
                     setTimeout(() => {
                         const g = svg.querySelector('g');
                         if (g) {
@@ -522,8 +363,11 @@ const runMermaid = async (rerun) => {
     });
 };
 
+
+
 const load = async () => {
     initStyles();
+
 
     await runMermaid(true);
 
@@ -533,10 +377,8 @@ const load = async () => {
             darkTheme = newDarkTheme;
             console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
             await mermaid.initialize(
-                {...JSON.parse(
-                    `{"startOnLoad": false}`
-                ),
-                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
                 }
             );
             await runMermaid(true);
@@ -561,10 +403,8 @@ const load = async () => {
 
 console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
 mermaid.initialize(
-    {...JSON.parse(
-        `{"startOnLoad": false}`
-    ),
-    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
     }
 );
 
@@ -572,7 +412,7 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/pudl/analysis/record_linkage/link_cross_year';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://docs.catalyst.coop/pudl/available_versions.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -582,6 +422,7 @@ window.runMermaid = runMermaid;</script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
   
@@ -631,7 +472,7 @@ window.runMermaid = runMermaid;</script>
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -655,8 +496,8 @@ window.runMermaid = runMermaid;</script>
       
     
     
-    <img src="../../../../_static/catalyst_logo-200x200.png" class="logo__image only-light" alt="PUDL 2023.12.2.dev1585 documentation - Home"/>
-    <img src="../../../../_static/catalyst_logo-200x200.png" class="logo__image only-dark pst-js-only" alt="PUDL 2023.12.2.dev1585 documentation - Home"/>
+    <img src="../../../../_static/catalyst_logo-200x200.png" class="logo__image only-light" alt="PUDL 2023.12.2.dev1780 documentation - Home"/>
+    <img src="../../../../_static/catalyst_logo-200x200.png" class="logo__image only-dark pst-js-only" alt="PUDL 2023.12.2.dev1780 documentation - Home"/>
   
   
 </a></div>
@@ -729,7 +570,7 @@ window.runMermaid = runMermaid;</script>
         <div class="navbar-item navbar-persistent--container">
           
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -740,15 +581,15 @@ window.runMermaid = runMermaid;</script>
         <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -818,7 +659,7 @@ window.runMermaid = runMermaid;</script>
   
     <div class="navbar-persistent--mobile">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -839,7 +680,7 @@ window.runMermaid = runMermaid;</script>
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -895,15 +736,15 @@ window.runMermaid = runMermaid;</script>
           <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -1002,7 +843,7 @@ window.runMermaid = runMermaid;</script>
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -1029,17 +870,20 @@ window.runMermaid = runMermaid;</script>
                 <article class="bd-article">
                   
   <h1>Source code for pudl.analysis.record_linkage.link_cross_year</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Define a record linkage model interface and implement common functionality.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Define a record linkage model interface and implement common functionality."""</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemporaryDirectory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">cast</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">mlflow</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">dagster</span><span class="w"> </span><span class="kn">import</span> <span class="n">Config</span><span class="p">,</span> <span class="n">graph</span><span class="p">,</span> <span class="n">op</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dagster</span><span class="w"> </span><span class="kn">import</span> <span class="n">Config</span><span class="p">,</span> <span class="n">Out</span><span class="p">,</span> <span class="n">graph</span><span class="p">,</span> <span class="n">op</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">numba</span><span class="w"> </span><span class="kn">import</span> <span class="n">njit</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">numba.typed</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">numba.typed.typedlist</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.cluster</span><span class="w"> </span><span class="kn">import</span> <span class="n">DBSCAN</span><span class="p">,</span> <span class="n">AgglomerativeClustering</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">pairwise_distances_chunked</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.neighbors</span><span class="w"> </span><span class="kn">import</span> <span class="n">NearestNeighbors</span>
@@ -1053,15 +897,31 @@ window.runMermaid = runMermaid;</script>
 <span class="n">logger</span> <span class="o">=</span> <span class="n">pudl</span><span class="o">.</span><span class="n">logging_helpers</span><span class="o">.</span><span class="n">get_logger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span></div>
 
 
+<div class="viewcode-block" id="_DISTANCE_DECIMALS">
+<a class="viewcode-back" href="../../../../autoapi/pudl/analysis/record_linkage/link_cross_year/index.html#pudl.analysis.record_linkage.link_cross_year._DISTANCE_DECIMALS">[docs]</a>
+<span class="n">_DISTANCE_DECIMALS</span> <span class="o">=</span> <span class="mi">6</span></div>
+
+<span class="sd">"""Number of decimal places to which distances are rounded.</span>
+
+<span class="sd">Distances are compared against hard thresholds and exact ties are broken by row order,</span>
+<span class="sd">so floating point noise can decide which records get clustered together. The error in</span>
+<span class="sd">a Euclidean distance computed by scikit-learn grows as the true distance shrinks: it is</span>
+<span class="sd">about 1e-8 for records that are identical or nearly so, and under 1e-14 near the</span>
+<span class="sd">thresholds, and it differs between platforms and library builds. A distance between</span>
+<span class="sd">identical records can come out as 1e-8 instead of 0. Rounding snaps that noise away.</span>
+<span class="sd">The meaningful distances between near-duplicate records go down to about 5e-6, so we</span>
+<span class="sd">can't round much more coarsely than this without turning real differences into ties.</span>
+<span class="sd">"""</span>
+
 
 <div class="viewcode-block" id="PenalizeReportYearDistanceConfig">
 <a class="viewcode-back" href="../../../../autoapi/pudl/analysis/record_linkage/link_cross_year/index.html#pudl.analysis.record_linkage.link_cross_year.PenalizeReportYearDistanceConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PenalizeReportYearDistanceConfig</span><span class="p">(</span><span class="n">Config</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute distance between records and add penalty to records from same year.</span>
+<span class="w">    </span><span class="sd">"""Compute distance between records and add penalty to records from same year.</span>
 
 <span class="sd">    The metric can be any string accepted by :func:`scipy.spatial.distance.pdist`, e.g.</span>
 <span class="sd">    ``cosine`` or ``euclidean``.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
 <div class="viewcode-block" id="PenalizeReportYearDistanceConfig.distance_penalty">
 <a class="viewcode-back" href="../../../../autoapi/pudl/analysis/record_linkage/link_cross_year/index.html#pudl.analysis.record_linkage.link_cross_year.PenalizeReportYearDistanceConfig.distance_penalty">[docs]</a>
@@ -1069,7 +929,7 @@ window.runMermaid = runMermaid;</script>
 
 <div class="viewcode-block" id="PenalizeReportYearDistanceConfig.metric">
 <a class="viewcode-back" href="../../../../autoapi/pudl/analysis/record_linkage/link_cross_year/index.html#pudl.analysis.record_linkage.link_cross_year.PenalizeReportYearDistanceConfig.metric">[docs]</a>
-    <span class="n">metric</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;euclidean&quot;</span></div>
+    <span class="n">metric</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"euclidean"</span></div>
 </div>
 
 
@@ -1077,27 +937,27 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="DistanceMatrix">
 <a class="viewcode-back" href="../../../../autoapi/pudl/analysis/record_linkage/link_cross_year/index.html#pudl.analysis.record_linkage.link_cross_year.DistanceMatrix">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DistanceMatrix</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Class to wrap a distance matrix saved in a np.memmap.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Class to wrap a distance matrix saved in a np.memmap."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">feature_matrix</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">feature_matrix</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="n">scipy</span><span class="o">.</span><span class="n">sparse</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">,</span>
         <span class="n">original_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
         <span class="n">config</span><span class="p">:</span> <span class="n">PenalizeReportYearDistanceConfig</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute distance matrix from feature_matrix and write to memmap.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Compute distance matrix from feature_matrix and write to memmap."""</span>
 <div class="viewcode-block" id="DistanceMatrix.file_buffer">
 <a class="viewcode-back" href="../../../../autoapi/pudl/analysis/record_linkage/link_cross_year/index.html#pudl.analysis.record_linkage.link_cross_year.DistanceMatrix.file_buffer">[docs]</a>
         <span class="bp">self</span><span class="o">.</span><span class="n">file_buffer</span> <span class="o">=</span> <span class="n">TemporaryDirectory</span><span class="p">()</span></div>
 
 
-        <span class="n">filename</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_buffer</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="o">/</span> <span class="s2">&quot;distance_matrix.dat&quot;</span>
+        <span class="n">filename</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_buffer</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"distance_matrix.dat"</span>
 <div class="viewcode-block" id="DistanceMatrix.distance_matrix">
 <a class="viewcode-back" href="../../../../autoapi/pudl/analysis/record_linkage/link_cross_year/index.html#pudl.analysis.record_linkage.link_cross_year.DistanceMatrix.distance_matrix">[docs]</a>
         <span class="bp">self</span><span class="o">.</span><span class="n">distance_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">memmap</span><span class="p">(</span>
             <span class="n">filename</span><span class="p">,</span>
-            <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;float32&quot;</span><span class="p">,</span>
-            <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;w+&quot;</span><span class="p">,</span>
+            <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span>
+            <span class="n">mode</span><span class="o">=</span><span class="s2">"w+"</span><span class="p">,</span>
             <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">feature_matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">feature_matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
         <span class="p">)</span></div>
 
@@ -1105,12 +965,16 @@ window.runMermaid = runMermaid;</script>
         <span class="c1"># Compute distances in chunks and write to memmap</span>
         <span class="n">row_start</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">pairwise_distances_chunked</span><span class="p">(</span><span class="n">feature_matrix</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">metric</span><span class="p">):</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">distance_matrix</span><span class="p">[</span><span class="n">row_start</span> <span class="p">:</span> <span class="n">row_start</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">chunk</span><span class="p">),</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">chunk</span><span class="p">[:,</span> <span class="p">:]</span>
+            <span class="c1"># Without a reduce_func each chunk is a dense array of distances.</span>
+            <span class="n">chunk</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">chunk</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">distance_matrix</span><span class="p">[</span><span class="n">row_start</span> <span class="p">:</span> <span class="n">row_start</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">chunk</span><span class="p">),</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span>
+                <span class="n">chunk</span><span class="p">,</span> <span class="n">_DISTANCE_DECIMALS</span>
+            <span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">distance_matrix</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>
             <span class="n">row_start</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
 
         <span class="c1"># Apply distance penalty to records from the same year</span>
-        <span class="n">year_inds</span> <span class="o">=</span> <span class="n">original_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;report_year&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">indices</span>
+        <span class="n">year_inds</span> <span class="o">=</span> <span class="n">original_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"report_year"</span><span class="p">)</span><span class="o">.</span><span class="n">indices</span>
         <span class="k">for</span> <span class="n">inds</span> <span class="ow">in</span> <span class="n">year_inds</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
             <span class="n">matching_year_inds</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">inds</span><span class="p">,</span> <span class="n">inds</span><span class="p">))</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">distance_matrix</span><span class="p">[</span><span class="n">matching_year_inds</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">matching_year_inds</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]]</span> <span class="o">=</span> <span class="p">(</span>
@@ -1123,8 +987,8 @@ window.runMermaid = runMermaid;</script>
         <span class="c1"># Convert distance matrix to read only memory map</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">distance_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">memmap</span><span class="p">(</span>
             <span class="n">filename</span><span class="p">,</span>
-            <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;float32&quot;</span><span class="p">,</span>
-            <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;r&quot;</span><span class="p">,</span>
+            <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span>
+            <span class="n">mode</span><span class="o">=</span><span class="s2">"r"</span><span class="p">,</span>
             <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">feature_matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">feature_matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
         <span class="p">)</span></div>
 
@@ -1135,7 +999,7 @@ window.runMermaid = runMermaid;</script>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_cluster_distance_matrix</span><span class="p">(</span>
     <span class="n">distance_matrix</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">cluster_inds</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a distance matrix with only distances within a cluster.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Return a distance matrix with only distances within a cluster."""</span>
     <span class="n">cluster_size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">cluster_inds</span><span class="p">)</span>
     <span class="n">dist_inds</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">cluster_inds</span><span class="p">,</span> <span class="n">cluster_inds</span><span class="p">))</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">distance_matrix</span><span class="p">[</span><span class="n">dist_inds</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">dist_inds</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span>
@@ -1149,9 +1013,9 @@ window.runMermaid = runMermaid;</script>
 <a class="viewcode-back" href="../../../../autoapi/pudl/analysis/record_linkage/link_cross_year/index.html#pudl.analysis.record_linkage.link_cross_year.get_average_distance_matrix">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_average_distance_matrix</span><span class="p">(</span>
     <span class="n">distance_matrix</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-    <span class="n">cluster_groups</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]],</span>
+    <span class="n">cluster_groups</span><span class="p">:</span> <span class="n">List</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute average distance between two clusters of records given indices of each cluster.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Compute average distance between two clusters of records given indices of each cluster."""</span>
     <span class="c1"># Prepare a distance matrix of (n_clusters x n_clusters)</span>
     <span class="c1"># Distance matrix contains average distance between each cluster</span>
     <span class="n">n_clusters</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">cluster_groups</span><span class="p">)</span>
@@ -1173,7 +1037,7 @@ window.runMermaid = runMermaid;</script>
 
 
 
-<span class="nd">@op</span><span class="p">(</span><span class="n">tags</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;memory-use&quot;</span><span class="p">:</span> <span class="s2">&quot;high&quot;</span><span class="p">})</span>
+<span class="nd">@op</span><span class="p">(</span><span class="n">tags</span><span class="o">=</span><span class="p">{</span><span class="s2">"memory-use"</span><span class="p">:</span> <span class="s2">"high"</span><span class="p">})</span>
 <div class="viewcode-block" id="compute_distance_with_year_penalty">
 <a class="viewcode-back" href="../../../../autoapi/pudl/analysis/record_linkage/link_cross_year/index.html#pudl.analysis.record_linkage.link_cross_year.compute_distance_with_year_penalty">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">compute_distance_with_year_penalty</span><span class="p">(</span>
@@ -1181,8 +1045,8 @@ window.runMermaid = runMermaid;</script>
     <span class="n">feature_matrix</span><span class="p">:</span> <span class="n">FeatureMatrix</span><span class="p">,</span>
     <span class="n">original_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DistanceMatrix</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute a distance matrix and penalize records from the same year.&quot;&quot;&quot;</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Dist metric: </span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">metric</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Compute a distance matrix and penalize records from the same year."""</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Dist metric: </span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">metric</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">DistanceMatrix</span><span class="p">(</span><span class="n">feature_matrix</span><span class="o">.</span><span class="n">matrix</span><span class="p">,</span> <span class="n">original_df</span><span class="p">,</span> <span class="n">config</span><span class="p">)</span></div>
 
 
@@ -1190,7 +1054,7 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="DBSCANConfig">
 <a class="viewcode-back" href="../../../../autoapi/pudl/analysis/record_linkage/link_cross_year/index.html#pudl.analysis.record_linkage.link_cross_year.DBSCANConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DBSCANConfig</span><span class="p">(</span><span class="n">Config</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Configuration for DBSCAN step.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Configuration for DBSCAN step."""</span>
 
     <span class="c1">#: See :class:`sklearn.cluster.DBSCAN` for details.</span>
 <div class="viewcode-block" id="DBSCANConfig.eps">
@@ -1213,28 +1077,28 @@ window.runMermaid = runMermaid;</script>
     <span class="n">original_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="n">experiment_tracker</span><span class="p">:</span> <span class="n">experiment_tracking</span><span class="o">.</span><span class="n">ExperimentTracker</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Generate initial IDs using DBSCAN algorithm.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Generate initial IDs using DBSCAN algorithm."""</span>
     <span class="c1"># DBSCAN is very efficient when passed a sparse radius neighbor graph</span>
-    <span class="n">neighbor_computer</span> <span class="o">=</span> <span class="n">NearestNeighbors</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">eps</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s2">&quot;precomputed&quot;</span><span class="p">)</span>
+    <span class="n">neighbor_computer</span> <span class="o">=</span> <span class="n">NearestNeighbors</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">eps</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s2">"precomputed"</span><span class="p">)</span>
     <span class="n">neighbor_computer</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">distance_matrix</span><span class="o">.</span><span class="n">distance_matrix</span><span class="p">)</span>
-    <span class="n">neighbor_graph</span> <span class="o">=</span> <span class="n">neighbor_computer</span><span class="o">.</span><span class="n">radius_neighbors_graph</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;distance&quot;</span><span class="p">)</span>
+    <span class="n">neighbor_graph</span> <span class="o">=</span> <span class="n">neighbor_computer</span><span class="o">.</span><span class="n">radius_neighbors_graph</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"distance"</span><span class="p">)</span>
 
     <span class="c1"># Classify records</span>
-    <span class="n">classifier</span> <span class="o">=</span> <span class="n">DBSCAN</span><span class="p">(</span><span class="n">metric</span><span class="o">=</span><span class="s2">&quot;precomputed&quot;</span><span class="p">,</span> <span class="n">eps</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">eps</span><span class="p">,</span> <span class="n">min_samples</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">classifier</span> <span class="o">=</span> <span class="n">DBSCAN</span><span class="p">(</span><span class="n">metric</span><span class="o">=</span><span class="s2">"precomputed"</span><span class="p">,</span> <span class="n">eps</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">eps</span><span class="p">,</span> <span class="n">min_samples</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 
     <span class="c1"># Create dataframe containing only report year and label columns</span>
     <span class="n">id_year_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
         <span class="p">{</span>
-            <span class="s2">&quot;report_year&quot;</span><span class="p">:</span> <span class="n">original_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="s2">&quot;report_year&quot;</span><span class="p">],</span>
-            <span class="s2">&quot;record_label&quot;</span><span class="p">:</span> <span class="n">classifier</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">neighbor_graph</span><span class="p">),</span>
+            <span class="s2">"report_year"</span><span class="p">:</span> <span class="n">original_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="s2">"report_year"</span><span class="p">],</span>
+            <span class="s2">"record_label"</span><span class="p">:</span> <span class="n">classifier</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">neighbor_graph</span><span class="p">),</span>
         <span class="p">}</span>
     <span class="p">)</span>
 
     <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">id_year_df</span><span class="o">.</span><span class="n">record_label</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2"> unique record IDs found after DBSCAN step.&quot;</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">id_year_df</span><span class="o">.</span><span class="n">record_label</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2"> unique record IDs found after DBSCAN step."</span>
     <span class="p">)</span>
     <span class="n">experiment_tracker</span><span class="o">.</span><span class="n">execute_logging</span><span class="p">(</span>
-        <span class="k">lambda</span><span class="p">:</span> <span class="n">mlflow</span><span class="o">.</span><span class="n">log_metric</span><span class="p">(</span><span class="s2">&quot;dbscan_unique&quot;</span><span class="p">,</span> <span class="n">id_year_df</span><span class="o">.</span><span class="n">record_label</span><span class="o">.</span><span class="n">nunique</span><span class="p">())</span>
+        <span class="k">lambda</span><span class="p">:</span> <span class="n">mlflow</span><span class="o">.</span><span class="n">log_metric</span><span class="p">(</span><span class="s2">"dbscan_unique"</span><span class="p">,</span> <span class="n">id_year_df</span><span class="o">.</span><span class="n">record_label</span><span class="o">.</span><span class="n">nunique</span><span class="p">())</span>
     <span class="p">)</span>
     <span class="k">return</span> <span class="n">id_year_df</span></div>
 
@@ -1243,7 +1107,7 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="SplitClustersConfig">
 <a class="viewcode-back" href="../../../../autoapi/pudl/analysis/record_linkage/link_cross_year/index.html#pudl.analysis.record_linkage.link_cross_year.SplitClustersConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SplitClustersConfig</span><span class="p">(</span><span class="n">Config</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Configuration for AgglomerativeClustering used to split overmerged clusters.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Configuration for AgglomerativeClustering used to split overmerged clusters."""</span>
 
     <span class="c1">#: See :class:`sklearn.cluster.AgglomerativeClustering` for details.</span>
 <div class="viewcode-block" id="SplitClustersConfig.distance_threshold">
@@ -1262,7 +1126,7 @@ window.runMermaid = runMermaid;</script>
     <span class="n">id_year_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="n">experiment_tracker</span><span class="p">:</span> <span class="n">experiment_tracking</span><span class="o">.</span><span class="n">ExperimentTracker</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Split clusters with multiple records from same report_year.</span>
+<span class="w">    </span><span class="sd">"""Split clusters with multiple records from same report_year.</span>
 
 <span class="sd">    DBSCAN will sometimes match records from the same report year, which breaks the</span>
 <span class="sd">    assumption that there should only be one record for each entity from a single</span>
@@ -1271,24 +1135,24 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    step to avoid these matches in the first place, however, it is very inneficient on</span>
 <span class="sd">    a large number of records, so applying to smaller sets of overmerged records is</span>
 <span class="sd">    much faster and uses much less memory.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_generate_cluster_ids</span><span class="p">(</span><span class="n">max_cluster_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get new unique cluster id.&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_generate_cluster_ids</span><span class="p">(</span><span class="n">max_cluster_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Get new unique cluster id."""</span>
         <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
             <span class="n">max_cluster_id</span> <span class="o">+=</span> <span class="mi">1</span>
             <span class="k">yield</span> <span class="n">max_cluster_id</span>
 
     <span class="n">cluster_id_generator</span> <span class="o">=</span> <span class="n">_generate_cluster_ids</span><span class="p">(</span><span class="n">id_year_df</span><span class="o">.</span><span class="n">record_label</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
     <span class="n">classifier</span> <span class="o">=</span> <span class="n">AgglomerativeClustering</span><span class="p">(</span>
-        <span class="n">metric</span><span class="o">=</span><span class="s2">&quot;precomputed&quot;</span><span class="p">,</span>
-        <span class="n">linkage</span><span class="o">=</span><span class="s2">&quot;average&quot;</span><span class="p">,</span>
+        <span class="n">metric</span><span class="o">=</span><span class="s2">"precomputed"</span><span class="p">,</span>
+        <span class="n">linkage</span><span class="o">=</span><span class="s2">"average"</span><span class="p">,</span>
         <span class="n">distance_threshold</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">distance_threshold</span><span class="p">,</span>
         <span class="n">n_clusters</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">duplicated_ids</span> <span class="o">=</span> <span class="n">id_year_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
-        <span class="n">id_year_df</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;report_year&quot;</span><span class="p">,</span> <span class="s2">&quot;record_label&quot;</span><span class="p">]),</span>
-        <span class="s2">&quot;record_label&quot;</span><span class="p">,</span>
+        <span class="n">id_year_df</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"report_year"</span><span class="p">,</span> <span class="s2">"record_label"</span><span class="p">]),</span>
+        <span class="s2">"record_label"</span><span class="p">,</span>
     <span class="p">]</span>
 
     <span class="k">for</span> <span class="n">duplicated_id</span> <span class="ow">in</span> <span class="n">duplicated_ids</span><span class="o">.</span><span class="n">unique</span><span class="p">():</span>
@@ -1306,14 +1170,14 @@ window.runMermaid = runMermaid;</script>
         <span class="n">new_labels</span> <span class="o">=</span> <span class="n">classifier</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">cluster_distances</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">new_label</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">new_labels</span><span class="p">):</span>
             <span class="n">df_inds</span> <span class="o">=</span> <span class="n">cluster_inds</span><span class="p">[</span><span class="n">new_labels</span> <span class="o">==</span> <span class="n">new_label</span><span class="p">]</span>
-            <span class="n">id_year_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df_inds</span><span class="p">,</span> <span class="s2">&quot;record_label&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">cluster_id_generator</span><span class="p">)</span>
+            <span class="n">id_year_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df_inds</span><span class="p">,</span> <span class="s2">"record_label"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">cluster_id_generator</span><span class="p">)</span>
 
     <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">id_year_df</span><span class="o">.</span><span class="n">record_label</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2"> unique record IDs found after split clusters step.&quot;</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">id_year_df</span><span class="o">.</span><span class="n">record_label</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2"> unique record IDs found after split clusters step."</span>
     <span class="p">)</span>
     <span class="n">experiment_tracker</span><span class="o">.</span><span class="n">execute_logging</span><span class="p">(</span>
         <span class="k">lambda</span><span class="p">:</span> <span class="n">mlflow</span><span class="o">.</span><span class="n">log_metric</span><span class="p">(</span>
-            <span class="s2">&quot;split_clusters_unique&quot;</span><span class="p">,</span> <span class="n">id_year_df</span><span class="o">.</span><span class="n">record_label</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
+            <span class="s2">"split_clusters_unique"</span><span class="p">,</span> <span class="n">id_year_df</span><span class="o">.</span><span class="n">record_label</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
         <span class="p">)</span>
     <span class="p">)</span>
     <span class="k">return</span> <span class="n">id_year_df</span></div>
@@ -1323,7 +1187,7 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="MatchOrphanedRecordsConfig">
 <a class="viewcode-back" href="../../../../autoapi/pudl/analysis/record_linkage/link_cross_year/index.html#pudl.analysis.record_linkage.link_cross_year.MatchOrphanedRecordsConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MatchOrphanedRecordsConfig</span><span class="p">(</span><span class="n">Config</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Configuration for :func:`match_orphaned_records` op.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Configuration for :func:`match_orphaned_records` op."""</span>
 
     <span class="c1">#: See :class:`sklearn.cluster.AgglomerativeClustering` for details.</span>
 <div class="viewcode-block" id="MatchOrphanedRecordsConfig.distance_threshold">
@@ -1333,7 +1197,7 @@ window.runMermaid = runMermaid;</script>
 
 
 
-<span class="nd">@op</span><span class="p">(</span><span class="n">tags</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;memory-use&quot;</span><span class="p">:</span> <span class="s2">&quot;high&quot;</span><span class="p">})</span>
+<span class="nd">@op</span><span class="p">(</span><span class="n">tags</span><span class="o">=</span><span class="p">{</span><span class="s2">"memory-use"</span><span class="p">:</span> <span class="s2">"high"</span><span class="p">})</span>
 <div class="viewcode-block" id="match_orphaned_records">
 <a class="viewcode-back" href="../../../../autoapi/pudl/analysis/record_linkage/link_cross_year/index.html#pudl.analysis.record_linkage.link_cross_year.match_orphaned_records">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">match_orphaned_records</span><span class="p">(</span>
@@ -1342,22 +1206,22 @@ window.runMermaid = runMermaid;</script>
     <span class="n">id_year_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="n">experiment_tracker</span><span class="p">:</span> <span class="n">experiment_tracking</span><span class="o">.</span><span class="n">ExperimentTracker</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;DBSCAN assigns &#39;noisy&#39; records a label of &#39;-1&#39;, which will be labeled by this step.</span>
+<span class="w">    </span><span class="sd">"""DBSCAN assigns 'noisy' records a label of '-1', which will be labeled by this step.</span>
 
 <span class="sd">    To label orphaned records, points are separated into clusters where each orphaned record</span>
 <span class="sd">    is a cluster of a single point. Then, a distance matrix is computed with the average</span>
 <span class="sd">    distance between each cluster, and is used in a round of agglomerative clustering.</span>
-<span class="sd">    This will match orphaned records to existing clusters, or assign them unique ID&#39;s if</span>
-<span class="sd">    they don&#39;t appear close enough to any existing clusters.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    This will match orphaned records to existing clusters, or assign them unique ID's if</span>
+<span class="sd">    they don't appear close enough to any existing clusters.</span>
+<span class="sd">    """</span>
     <span class="n">classifier</span> <span class="o">=</span> <span class="n">AgglomerativeClustering</span><span class="p">(</span>
-        <span class="n">metric</span><span class="o">=</span><span class="s2">&quot;precomputed&quot;</span><span class="p">,</span>
-        <span class="n">linkage</span><span class="o">=</span><span class="s2">&quot;average&quot;</span><span class="p">,</span>
+        <span class="n">metric</span><span class="o">=</span><span class="s2">"precomputed"</span><span class="p">,</span>
+        <span class="n">linkage</span><span class="o">=</span><span class="s2">"average"</span><span class="p">,</span>
         <span class="n">distance_threshold</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">distance_threshold</span><span class="p">,</span>
         <span class="n">n_clusters</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span>
 
-    <span class="n">cluster_inds</span> <span class="o">=</span> <span class="n">id_year_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;record_label&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">indices</span>
+    <span class="n">cluster_inds</span> <span class="o">=</span> <span class="n">id_year_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"record_label"</span><span class="p">)</span><span class="o">.</span><span class="n">indices</span>
 
     <span class="c1"># Orphaned records are considered a cluster of a single record</span>
     <span class="n">cluster_groups</span> <span class="o">=</span> <span class="p">[</span><span class="n">List</span><span class="p">([</span><span class="n">ind</span><span class="p">])</span> <span class="k">for</span> <span class="n">ind</span> <span class="ow">in</span> <span class="n">cluster_inds</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">[])]</span>
@@ -1373,17 +1237,53 @@ window.runMermaid = runMermaid;</script>
     <span class="c1"># Assign new labels to all points</span>
     <span class="n">new_labels</span> <span class="o">=</span> <span class="n">classifier</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">average_dist_matrix</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">inds</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">cluster_groups</span><span class="p">,</span> <span class="n">new_labels</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-        <span class="n">id_year_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">inds</span><span class="p">,</span> <span class="s2">&quot;record_label&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">label</span>
+        <span class="n">id_year_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">inds</span><span class="p">,</span> <span class="s2">"record_label"</span><span class="p">]</span> <span class="o">=</span> <span class="n">label</span>
 
     <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">id_year_df</span><span class="o">.</span><span class="n">record_label</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2"> unique record IDs found after match orphaned records step.&quot;</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">id_year_df</span><span class="o">.</span><span class="n">record_label</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2"> unique record IDs found after match orphaned records step."</span>
     <span class="p">)</span>
     <span class="n">experiment_tracker</span><span class="o">.</span><span class="n">execute_logging</span><span class="p">(</span>
         <span class="k">lambda</span><span class="p">:</span> <span class="n">mlflow</span><span class="o">.</span><span class="n">log_metric</span><span class="p">(</span>
-            <span class="s2">&quot;match_orphaned_unique&quot;</span><span class="p">,</span> <span class="n">id_year_df</span><span class="o">.</span><span class="n">record_label</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
+            <span class="s2">"match_orphaned_unique"</span><span class="p">,</span> <span class="n">id_year_df</span><span class="o">.</span><span class="n">record_label</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
         <span class="p">)</span>
     <span class="p">)</span>
     <span class="k">return</span> <span class="n">id_year_df</span></div>
+
+
+
+<span class="nd">@op</span><span class="p">(</span><span class="n">out</span><span class="o">=</span><span class="p">{</span><span class="s2">"df"</span><span class="p">:</span> <span class="n">Out</span><span class="p">(),</span> <span class="s2">"feature_matrix"</span><span class="p">:</span> <span class="n">Out</span><span class="p">()})</span>
+<div class="viewcode-block" id="sort_records_for_clustering">
+<a class="viewcode-back" href="../../../../autoapi/pudl/analysis/record_linkage/link_cross_year/index.html#pudl.analysis.record_linkage.link_cross_year.sort_records_for_clustering">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">sort_records_for_clustering</span><span class="p">(</span>
+    <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">feature_matrix</span><span class="p">:</span> <span class="n">FeatureMatrix</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">FeatureMatrix</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Put records in a canonical order and give the feature matrix a matching one.</span>
+
+<span class="sd">    Clustering results depend on the order of the input rows, and the other ops in</span>
+<span class="sd">    this graph assume ``df`` and ``feature_matrix.matrix`` share a fresh RangeIndex</span>
+<span class="sd">    in the same row order. Rather than relying on every caller to have already</span>
+<span class="sd">    sorted ``df`` before embedding it (easy to forget, and silently wrong if</span>
+<span class="sd">    missed), sort here and use ``feature_matrix.index`` to reorder its rows to</span>
+<span class="sd">    match, regardless of what order they arrive in.</span>
+<span class="sd">    """</span>
+    <span class="n">sorted_df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"record_id"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"stable"</span><span class="p">)</span>
+    <span class="n">positions</span> <span class="o">=</span> <span class="n">feature_matrix</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">get_indexer</span><span class="p">(</span><span class="n">sorted_df</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+    <span class="n">sorted_matrix</span> <span class="o">=</span> <span class="n">feature_matrix</span><span class="o">.</span><span class="n">matrix</span><span class="p">[</span><span class="n">positions</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">sorted_df</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="n">FeatureMatrix</span><span class="p">(</span>
+        <span class="c1"># csr_matrix fancy indexing is typed as returning sparray in scipy's</span>
+        <span class="c1"># stubs, but actually returns another csr_matrix at runtime.</span>
+        <span class="n">matrix</span><span class="o">=</span><span class="n">sorted_matrix</span><span class="p">,</span>  <span class="c1"># type: ignore[bad-argument-type]</span>
+        <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">RangeIndex</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">sorted_df</span><span class="p">)),</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="nd">@op</span>
+<div class="viewcode-block" id="attach_record_labels">
+<a class="viewcode-back" href="../../../../autoapi/pudl/analysis/record_linkage/link_cross_year/index.html#pudl.analysis.record_linkage.link_cross_year.attach_record_labels">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">attach_record_labels</span><span class="p">(</span><span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">id_year_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Attach final cluster labels to the (sorted) records that were clustered."""</span>
+    <span class="k">return</span> <span class="n">df</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">record_label</span><span class="o">=</span><span class="n">id_year_df</span><span class="p">[</span><span class="s2">"record_label"</span><span class="p">])</span></div>
 
 
 
@@ -1394,8 +1294,10 @@ window.runMermaid = runMermaid;</script>
     <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="n">feature_matrix</span><span class="p">:</span> <span class="n">FeatureMatrix</span><span class="p">,</span>
     <span class="n">experiment_tracker</span><span class="p">:</span> <span class="n">experiment_tracking</span><span class="o">.</span><span class="n">ExperimentTracker</span><span class="p">,</span>
-<span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Apply model and return column of estimated record labels.&quot;&quot;&quot;</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Apply model and return input records annotated with cluster labels."""</span>
+    <span class="n">df</span><span class="p">,</span> <span class="n">feature_matrix</span> <span class="o">=</span> <span class="n">sort_records_for_clustering</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">feature_matrix</span><span class="p">)</span>
+
     <span class="c1"># Compute distances and apply penalty for records from same year</span>
     <span class="n">distance_matrix</span> <span class="o">=</span> <span class="n">compute_distance_with_year_penalty</span><span class="p">(</span><span class="n">feature_matrix</span><span class="p">,</span> <span class="n">df</span><span class="p">)</span>
 
@@ -1404,7 +1306,7 @@ window.runMermaid = runMermaid;</script>
     <span class="n">id_year_df</span> <span class="o">=</span> <span class="n">split_clusters</span><span class="p">(</span><span class="n">distance_matrix</span><span class="p">,</span> <span class="n">id_year_df</span><span class="p">,</span> <span class="n">experiment_tracker</span><span class="p">)</span>
     <span class="n">id_year_df</span> <span class="o">=</span> <span class="n">match_orphaned_records</span><span class="p">(</span><span class="n">distance_matrix</span><span class="p">,</span> <span class="n">id_year_df</span><span class="p">,</span> <span class="n">experiment_tracker</span><span class="p">)</span>
 
-    <span class="k">return</span> <span class="n">id_year_df</span></div>
+    <span class="k">return</span> <span class="n">attach_record_labels</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">id_year_df</span><span class="p">)</span></div>
 
 </pre></div>
 
@@ -1435,8 +1337,8 @@ window.runMermaid = runMermaid;</script>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
-<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1456,8 +1358,7 @@ window.runMermaid = runMermaid;</script>
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
-    <br/>
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
   </p>
 </div>
       
@@ -1470,7 +1371,7 @@ window.runMermaid = runMermaid;</script>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
         <div class="footer-item">

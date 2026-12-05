@@ -5,17 +5,17 @@ Create output tables for RUS-7 and RUS-12.
 ## Attributes
 
 | [`out_rus7_assets`](#pudl.output.rus.out_rus7_assets)   |    |
-|---------------------------------------------------------|----|
-| [`out_rus12_assets`](#pudl.output.rus.out_rus12_assets) |    |
+|--------------------------------------------------------------------|----|
+| [`out_rus12_assets`](#pudl.output.rus.out_rus12_assets)  |    |
 
 ## Functions
 
-| [`out_rus_asset_factory`](#pudl.output.rus.out_rus_asset_factory)(→ dagster.AssetsDefinition)   | An asset factory for finished RUS output tables.   |
-|-------------------------------------------------------------------------------------------------|----------------------------------------------------|
+| [`out_rus_asset_factory`](#pudl.output.rus.out_rus_asset_factory)(core_table_name, borrower_table_name) → dagster.AssetsDefinition   | An asset factory for finished RUS output tables.   |
+|-------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------|
 
 ## Module Contents
 
-### pudl.output.rus.out_rus_asset_factory(core_table_name: [str](https://docs.python.org/3/library/stdtypes.html#str), borrower_table_name: [str](https://docs.python.org/3/library/stdtypes.html#str), io_manager_key: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None) = None) → [dagster.AssetsDefinition](https://docs.dagster.io/api/dagster/assets/#dagster.AssetsDefinition)
+### pudl.output.rus.out_rus_asset_factory(core_table_name: [str](https://docs.python.org/3/builtins/stdtypes.html#str), borrower_table_name: [str](https://docs.python.org/3/builtins/stdtypes.html#str), io_manager_key: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [dagster.AssetsDefinition](https://dagster.io/docs/api/dagster/assets/#dagster.AssetsDefinition)
 
 An asset factory for finished RUS output tables.
 

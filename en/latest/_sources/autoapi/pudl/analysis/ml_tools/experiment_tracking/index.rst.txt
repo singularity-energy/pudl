@@ -87,7 +87,7 @@ Module Contents
 
    .. py:attribute:: tracking_uri
       :type:  str
-      :value: 'sqlite:///Instance of pathlib._local.Path/experiments.sqlite'
+      :value: 'sqlite:///Instance of pathlib.Path/experiments.sqlite'
 
 
 
@@ -180,8 +180,8 @@ Module Contents
 
 
 
-.. py:function:: experiment_tracker_factory(experiment_name: str, model_config: dict) -> ExperimentTracker
+.. py:function:: experiment_tracker_factory(experiment_name: str, model_config: dict) -> dagster.OpDefinition
 
-   Use config to create an experiment tracker.
+   Use config to create an experiment tracker op.
 
 

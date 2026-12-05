@@ -37,6 +37,7 @@ Submodules
    /autoapi/pudl/extract/eiaaeo/index
    /autoapi/pudl/extract/eiaapi/index
    /autoapi/pudl/extract/epacems/index
+   /autoapi/pudl/extract/epamats/index
    /autoapi/pudl/extract/excel/index
    /autoapi/pudl/extract/extractor/index
    /autoapi/pudl/extract/ferc/index
@@ -49,7 +50,6 @@ Submodules
    /autoapi/pudl/extract/ferceqr/index
    /autoapi/pudl/extract/gridpathratoolkit/index
    /autoapi/pudl/extract/nrelatb/index
-   /autoapi/pudl/extract/parquet/index
    /autoapi/pudl/extract/phmsagas/index
    /autoapi/pudl/extract/rus12/index
    /autoapi/pudl/extract/rus7/index

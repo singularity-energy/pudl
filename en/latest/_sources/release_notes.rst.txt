@@ -1,13 +1,1005 @@
 =======================================================================================
 PUDL Release Notes
 =======================================================================================
-.. _release-v2026.8.x:
+
+.. _release-v2026.12.0:
 
 ---------------------------------------------------------------------------------------
-v2026.8.x (2026-08-xx)
+v2026.12.X (2026-12-XX)
 ---------------------------------------------------------------------------------------
 
-This is the upcoming monthly PUDL release.
+Enhancements
+^^^^^^^^^^^^
+
+New Data
+^^^^^^^^
+
+Expanded Data Coverage
+^^^^^^^^^^^^^^^^^^^^^^
+
+EIA-176
+~~~~~~~
+
+* Updated :doc:`EIA-176 <data_sources/eia176>` with 2025 data. See issue
+  :issue:`5805` and PR :pr:`5809`.
+
+EIA-191
+~~~~~~~
+
+* Updated :doc:`EIA-191 <data_sources/eia191>` data through September 2026. See issue
+  :issue:`5806` and PR :pr:`5809`.
+
+EIA-860M
+~~~~~~~~
+
+* Added Puerto Rico generators to the :ref:`core_eia860m__changelog_generators` table.
+  Previously the Puerto Rico tabs of EIA-860M were only included in the EIA-860 tables.
+  See issue :issue:`5370` and PR :pr:`5769`.
+  The EIA-860 data source page now notes that the August through November 2018
+  EIA-860M spreadsheets lack a Puerto Rico retired generators tab.
+* Added :doc:`EIA-860m <data_sources/eia860>` data through October 2026. See issue
+  :issue:`5803` and PR :pr:`5808`.
+
+EIA-861
+~~~~~~~~
+
+* :ref:`core_eia861__yearly_distribution_systems` now covers 2013-2015 as well as 2016
+  onward. The raw files were always in the archives, but our metadata marked them as
+  missing, so about 5,900 rows were never extracted. See :issue:`5289` and :pr:`5724`.
+
+FERC EQR
+~~~~~~~~
+
+* Refreshed the `raw FERC EQR archives <https://doi.org/10.5281/zenodo.24795564>`__ and
+  processed outputs. Only 2022 and later quarters had data changes, but all of the
+  published zipfiles appear to have been regenerated, including new timestamps, so every
+  file in the archive was updated. Data still runs through 2026Q3, but that last
+  quarter grew by about 265 MB (several percent). Issues with the FERC EQR server led
+  us to make some robustness improvements to the archiving workflow. See
+  `this PR <https://github.com/catalyst-cooperative/pudl-archiver/pull/1496>`__ in the
+  PUDL archiver repo. Zenodo DOI update here in :pr:`5818`.
+
+Documentation
+^^^^^^^^^^^^^
+
+* Added data source page for :doc:`EPA MATS <data_sources/epamats>`.
+
+New Data Tests & Validations
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* Added ``dbt`` data validation tests for the FERC EQR tables based on the rules in the
+  EQR Data Dictionary (v3.5, which the data follows; v4.0 is a draft). The
+  ``foreign_key`` ``dbt`` generic test can now tolerate a fraction of failing rows
+  (``max_failing_fraction``, strict by default), restrict the rows checked, and returns
+  a sample of failures with the failure rate instead of every failing row. With
+  ``group_by`` it first counts the distinct combinations of the key columns, which is
+  fast on billions of rows, evaluates the failure rate within each group (with
+  per-group tolerances in ``max_failing_fraction_by_group``), and reports each failing
+  combination with its row count and reproducible example rows. We use that to check
+  that each FERC EQR product is priced in units of a plausible dimension (energy,
+  power, ...). The allowed relationships are in the ``ferceqr_unit_classes`` and
+  ``ferceqr_product_unit_classes`` ``dbt`` seeds. Added the
+  ``expect_mostly_unique_key`` generic test, which checks that a key is unique up to
+  a tolerated fraction of duplicate rows (``max_duplicate_fraction``), to set baselines
+  for FERC EQR tables with no enforced primary key.
+  ``expect_column_fraction_outside_range`` now accepts a one-sided range. FERC company
+  IDs now have a ``[CD]\d{6}`` pattern constraint, and ``rate_units`` is required in
+  ``core_ferceqr__transactions``. The lists of valid FERC EQR products and units now
+  live in :mod:`pudl.metadata.enums`. See :issue:`5770` and
+  PRs :pr:`5772,5807`.
+* Added accounting validation tests for ``core_rus12__yearly_balance_sheet_assets`` and
+  ``out_rus12__yearly_balance_sheet_assets`` to check that balance sheet components sum
+  to their reported totals. See issue :issue:`5728` and PR :pr:`5749`.
+* Validated that the margins and equities, long-term debt, noncurrent obligations,
+  current and accrued liabilities, and total liabilities and other credits in
+  :ref:`core_rus7__yearly_balance_sheet_liabilities` and
+  :ref:`out_rus7__yearly_balance_sheet_liabilities` equal the sum of their
+  subcomponents. Unapplied payments are subtracted from total long-term debt. See
+  issue :issue:`5760` and PR :pr:`5762`.
+* Unit tests check that the mapping files of each CSV and Excel dataset agree with each
+  other, and list the mapping that is still unfinished. An integration test checks that
+  the working and mapped partitions are all in the raw archives. See :issue:`5289` and
+  :pr:`5724`.
+
+Bug Fixes & Data Cleaning
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* The previous plant-level column ``reporting_frequency_code`` was determined to be
+  reported at the level of the primary-key of each original EIA-923 tab, with some
+  plants reporting sub-plant data at more than one reporting frequency. We have made
+  this column a multi-entity column with a suffix delineating the entity (ex:
+  ``reporting_frequency_code_plant`` or ``reporting_frequency_code_generator``).
+  See :issue:`1933` and :pr:`5799`.
+
+Performance Improvements
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+* Fixed ``persist_table_as_parquet`` writing a row group for every tiny batch DuckDB
+  emitted, which bloated FERC EQR files (e.g. 437 MB to 8 MB for
+  ``core_ferceqr__quarterly_identity``) and made them memory-hungry to read. See PR
+  :pr:`5772`.
+
+Developer Experience
+^^^^^^^^^^^^^^^^^^^^
+
+* The files that map the layout of raw spreadsheets and CSVs to our column names are now
+  change logs: a year only needs a row if its layout differs from the year before. Only
+  working partitions are filled in, ``file_map.csv`` lists every year that is mapped,
+  and ``-1`` marks data that doesn't exist. Extractors now take their metadata as a
+  constructor argument. See :issue:`5289` and :pr:`5724`.
+* Pyrefly type checking and a minimum of 80% type coverage are now required, enforced
+  by new ``pyrefly-check`` and ``pyrefly-coverage`` pre-commit hooks and a
+  ``ci-pyrefly`` GitHub Actions job (pre-commit.ci can't run them). The CI logs also
+  summarize the baselined errors and remaining typing gaps. See :pr:`5783`.
+
+.. _release-v2026.11.0:
+
+---------------------------------------------------------------------------------------
+v2026.11.0 (2026-11-10)
+---------------------------------------------------------------------------------------
+
+This is a regular quarterly PUDL release, with updates to
+EIA-860m, EIA-923, EIA-930, EPA CEMS, EPA MATS, and the EIA Bulk API data,
+plus a ton of other incidental updates.
+
+This release upgrades PUDL dependencies to Pandas 3, DuckDB 2, Polars 2, and Splink 5.
+The upgrade to Pandas 3 came with some bonus bugfixes.
+
+We've also got better data validation tests for FERC EQR and RUS,
+and a pile of bug fixes in RUS, EIA-861, EIA-176, and the EIA-860m changelog.
+
+See below for details.
+
+Enhancements
+^^^^^^^^^^^^
+
+* Standardized how distributed ``datapackage.json`` descriptors are produced. FERC EQR
+  now has its own package, ``FERCEQR_PACKAGE``, and a dedicated ``ferceqr_datapackage``
+  asset built with the same factory as ``pudl_datapackage``. Descriptors list only the
+  sources their tables use and describe partitioned tables with per-partition ``bytes``
+  and ``hash`` entries. Each quarterly FERC EQR archive is now verified against the md5
+  checksum in its Zenodo metadata, and downloading archives from remote storage
+  requires setting ``PUDL_FERCEQR_ALLOW_DOWNLOADS``. See :issue:`5279` and :pr:`5693`.
+
+Expanded Data Coverage
+^^^^^^^^^^^^^^^^^^^^^^
+
+EIA-191
+~~~~~~~
+
+* Updated :doc:`EIA-191 <data_sources/eia191>` data through August 2026. See issue
+  :issue:`5742` and PR :pr:`5743`.
+
+EIA-860M
+~~~~~~~~
+
+* Added :doc:`EIA-860m <data_sources/eia860>` data through September 2026. See
+  PR :pr:`5732`.
+
+EIA-923
+~~~~~~~
+
+* Added :doc:`EIA-923 <data_sources/eia923>` data through August 2026. See
+  PR :pr:`5732`.
+
+EIA-930
+~~~~~~~
+
+* Updated :doc:`EIA-930 <data_sources/eia930>` data through the beginning of November
+  2026. See issue :issue:`5742` and PR :pr:`5743`.
+
+EIA API Bulk Electricity Data
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Updated the :doc:`EIA API <data_sources/eiaapi>` bulk electricity data through August
+  2026. See issue :issue:`5742` and PR :pr:`5743`.
+
+EPA CEMS
+~~~~~~~~
+
+* Updated the :doc:`EPA CEMS <data_sources/epacems>` with data through 2026 Q3
+  (September, 2026). See issue :issue:`5742` and PR :pr:`5748`.
+
+EPA MATS
+~~~~~~~~
+
+* Updated the raw EPA MATS archive with data through 2026 Q3 (September, 2026). This
+  data is not yet deeply integrated into PUDL. See issue :issue:`5742` and PR
+  :pr:`5748`.
+
+FERC CID
+~~~~~~~~
+
+* Updated the FERC company identifiers to the October 2026 release. See issue
+  :issue:`5742` and PR :pr:`5743`.
+
+FERC EQR
+~~~~~~~~
+
+* Added full 2026Q3 data for :doc:`FERC EQR <data_sources/ferceqr>`. See issue
+  :issue:`5745` and PR :pr:`5746`.
+
+FERC Forms 2 and 6
+~~~~~~~~~~~~~~~~~~
+
+* Re-archived the raw :ref:`FERC Form 2 <data-ferc2>` and :ref:`FERC Form 6
+  <data-ferc6>` XBRL data. Coverage still ends with 2025. This data is converted to
+  SQLite, but not deeply integrated into PUDL. See issue :issue:`5742` and PR
+  :pr:`5743`.
+
+PHMSA
+~~~~~
+
+* Updated the raw :doc:`PHMSA <data_sources/phmsagas>` archive with revised records.
+  Coverage still ends with 2025. See issue :issue:`5742` and PR :pr:`5743`.
+
+New Data Tests & Validations
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* Updated ``dbt`` data validation now to support FERC EQR data. This requires ``dbt``
+  configuration changes to handle partitioned parquet outputs. See issue :pr:`4864`
+  and PR :pr:`5676`. This PR also applies basic validation tests to FERC EQR tables,
+  including row count tests.
+* Updated ``dbt`` data validation to support FERC EQR, whose partitioned parquet outputs
+  required several configuration changes. The ``external_location`` of each table is now
+  generated automatically, row count tests accept string partition keys such as
+  ``year_quarter``, and ``dbt_helper`` can generate row counts for partitioned tables.
+  Validation tests can also run against remote parquet datasets without downloading the
+  files, and the FERC EQR deployment asset now runs the EQR validations before
+  publishing. All FERC EQR tables get basic validation tests, including row counts. See
+  :issue:`4864` and :pr:`5676`.
+* Validate that the net utility plant, total other property and investments, and total
+  assets in :ref:`core_rus7__yearly_balance_sheet_assets` and
+  :ref:`out_rus7__yearly_balance_sheet_assets` equal the sum of their subcomponents.
+  The existing ``total_utility_plant`` and ``total_current_and_accrued`` tests no longer
+  allow any failures. See :issue:`5566` and :pr:`5729`.
+
+Bug Fixes & Data Cleaning
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* Added a missing US minor outlying islands territory entry to the
+  :ref:`core_pudl__codes_subdivisions` table. See :issue:`5696` and :pr:`5716`.
+* Restored non-utility property (RUS Form 7 Part C, line 6) to
+  :ref:`core_rus7__yearly_balance_sheet_assets` and
+  :ref:`out_rus7__yearly_balance_sheet_assets`. A typo in the column map
+  (``non_utility_property_asset``) meant the transform never picked it up. See
+  :issue:`5566` and :pr:`5729`.
+* Restored non-utility property (RUS Form 12 Section B, line 6) to
+  :ref:`core_rus12__yearly_balance_sheet_assets` and
+  :ref:`out_rus12__yearly_balance_sheet_assets`. As in RUS 7, a typo in the column map
+  (``non_utility_property_asset``) meant the transform never picked it up, and the
+  RUS 12 ``asset_type`` values are corrected to match. See :pr:`5737`, a follow-up to
+  :pr:`5729`.
+* Added ``plant_function`` values to a few factoids in
+  :ref:`out_ferc1__yearly_rate_base`. See :pr:`5690`.
+* Made transforms in FERC 1, FERC 714, SEC 10-K, PHMSA, RUS and the EIA API extractor
+  behave identically under pandas 2 and 3 by replacing in-place, chained and
+  dtype-changing assignments. Along the way: the PHMSA operators cleanup no longer
+  nulls non-string values like numeric zip codes. SEC 10-K ownership percentages no
+  longer misread leader dots (``"...99"`` was 0.0099, now 0.99), and
+  ``fraction_owned`` is now always within 0-1, with out-of-range values (about 9% of
+  non-null values, e.g. adjacent percentages run together) set to null and a field
+  constraint enforcing the range. ``drop_invalid_rows()`` has a new ``dropna`` argument
+  (default True) instead of requiring null values in ``invalid_values``; outputs are
+  unchanged. See :issue:`5616`, :issue:`5623` and :pr:`5720`.
+* ``X`` in the EIA-861 dynamic pricing time-of-use, critical peak, real time and
+  variable peak columns is now treated as ``True`` (a checked box) instead of being
+  turned into a null, which changes four 2018 rows of
+  ``core_eia861__yearly_dynamic_pricing``. All EIA-861 Y/N flag columns now share one
+  case-insensitive conversion to booleans, so a lowercase ``y`` or ``n`` is no longer
+  turned into a null in a few ``core_eia861__yearly_reliability`` rows, and unexpected
+  codes other than Y, N and X raise an error. See :issue:`5617`, :issue:`5601` and
+  :pr:`5718`.
+* Fixed the 2007-2011 EIA-861 advanced metering infrastructure column map, which was
+  loading the utility ownership codes (e.g. ``C`` for cooperative) into ``short_form``
+  and leaving ``entity_type`` null. Those years of
+  ``core_eia861__yearly_advanced_metering_infrastructure`` now have ``entity_type``
+  populated and ``short_form`` null. See :issue:`5617` :pr:`5718`.
+* When EIA-861 rows for the withheld utility 88888 are combined, boolean columns are
+  no longer summed, nulls are now compatible with non-null values, and the row kept
+  when values conflict no longer depends on input row order, which may change a few
+  rows in several EIA-861 tables. See :issue:`5612` and :pr:`5718`.
+* Made the EIA-923 transforms behave the same under pandas 3: date and month columns
+  are now assigned directly instead of through chained ``.loc`` assignment, and the
+  numeric columns summed when de-duplicating EIA-923 generation fuel rows are
+  explicitly cast to ``float64``. See :issue:`5619`, :issue:`5620` and
+  :pr:`5719`.
+* Made null handling in ``stack_generators()``, the EIA-176 "other" gas disposition
+  categorization and the EIA-860 ownership spot-fix behave identically under pandas 2
+  and 3. Pandas 3 changed how nulls are treated by ``stack()``, ``astype(str)`` and
+  string comparisons, which would otherwise have left spurious null energy sources,
+  null primary keys, or unremoved bogus ownership records. See :issue:`5621`,
+  :issue:`5622`, :issue:`5624` and :pr:`5721`.
+* Stop ``make_changelog()`` from dropping records whose values reverted to an earlier
+  state (e.g. ``OP`` -> ``OA`` -> ``OP``), leaving the intermediate value looking like a
+  permanent change. This adds 3-7% more rows to
+  :ref:`core_eia860m__changelog_generators` and the entity resolution forensics tables.
+  It also removes empty ``valid_until_date`` intervals, and ensures every series ends
+  on the same date -- one month past the entity's final report date. See :issue:`5730`
+  and :pr:`5731`.
+* Fixed downstream effects of the FERC EQR datapackage refactor. PUDL ``sources`` again
+  list sources without tables (e.g. ``ferc2``), stale resource source IDs (``rus``,
+  ``ferc``, ``censusdp1``) were corrected, ``censuspep`` and ``eia860m`` were added
+  where used, and ``eiawater`` and ``mshamines`` moved to ``pudl-archiver``. Production
+  FERC EQR builds now also redeploy the Eel Hole data viewer, as PUDL builds do. See
+  :pr:`5746`.
+
+Developer Experience
+^^^^^^^^^^^^^^^^^^^^
+
+* The FERC DBF field types we can't convert to SQL column types are now listed apart
+  from the ones we can, instead of being mixed in as placeholder strings. A field of an
+  unsupported type fails immediately with an error naming the type, field and table.
+  See :pr:`5734`.
+* Plant part record IDs for records with a null ``utility_id_eia`` now end in ``null``
+  instead of ``<NA>`` (or ``<na>``), consistent with the rest of the ID. This changes
+  ``record_id_eia`` and ``plant_part_id_eia`` in ``out_eia__yearly_plant_parts`` and the
+  related plant-part association tables for a few hundred records. See :issue:`5598` and
+  :pr:`5721`.
+* Replaced the standalone ``pixi run unmapped-ids`` pytest task with analogous Dagster
+  assets (:mod:`pudl.dagster.assets.core.unmapped_ids`) that identify FERC1 and EIA
+  plant/utility IDs missing from the manual PUDL ID mapping spreadsheet. CSVs are saved
+  with other build outputs on ``builds.catalyst.coop`` and fail the ETL if they are
+  non-empty. See issue :issue:`4338` and PR :pr:`5539`.
+* Added a ``DATAPACKAGES`` registry of every datapackage PUDL distributes, with
+  ``all_resources()`` and ``find_resource()`` helpers, so asset checks, the docs, the
+  data dictionary, dbt tooling and a DuckDB views database per package cover FERC EQR as
+  well as the main PUDL tables. Every ``<name>_datapackage`` asset now has blocking
+  checks that validate its descriptor and compare the declared fields with the columns
+  in its Parquet files, and Pandera schemas are strict. This exposed a redundant
+  ``filing_quarter`` column in :ref:`core_ferceqr__quarterly_identity` which was
+  removed. The datapackage and ``deploy_ferceqr`` assets also record richer Dagster
+  metadata. See :issue:`5279` and :pr:`5735`.
+
+Major Dependency Updates
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+A bunch of Python tabular data libraries we depend on have had major releases in the
+last month (or finally made it into PUDL in the last month anyway), with big performance
+improvements and new features, but also breaking changes.
+
+Pandas 3
+~~~~~~~~
+
+* Upgraded to ``pandas`` 3 (``pandas>=3.1,<4``) and ``pandas-stubs`` 3.1, adapting PUDL
+  to the new string dtype, stricter ``setitem`` dtype rules, mandatory Copy-on-Write,
+  and ``groupby(...).apply`` no longer including grouping columns. We also fixed
+  transforms that failed when only some years were processed (as in the fast ETL),
+  removed pandas 2-only code and warning suppressions, and consolidated fragmented
+  wide data frames that had caused thousands of warnings and slow transforms. See PRs
+  :pr:`5130`, :pr:`5718`, :pr:`5719`, :pr:`5720`, :pr:`5721` and Epic :issue:`3737`.
+* We aimed to keep the outputs the same, so any difference comes from a deliberate
+  decision rather than from the upgrade. Where pandas 2 was correct or the right value
+  was unclear we preserved its behavior, e.g. missing EIA-860M ``generator_id`` and
+  ``boiler_id`` values stay the string ``"nan"`` (:issue:`5645`), out-of-range dates
+  stay ``NaT`` (:issue:`5644`), and Unicode whitespace is still collapsed in strings
+  (:issue:`5646`).
+* Where pandas 3 changed a value and the right one was clear, we fixed the data. This
+  affects a small number of values: EIA-861 rows for the withheld utility 88888 (and the
+  Texas state demand derived from them), the order of FERC 1 small plants rows and the
+  plant and fuel types that depend on it, one malformed EIA-860M date, the dtype of
+  ``supplier_code_rus`` in the RUS 7 energy purchased table, etc. See PR :pr:`5130`
+  and the commit messages for details.
+* For more on what changed in pandas 3, see the pandas `3.0 announcement
+  <https://pandas.pydata.org/community/blog/pandas-3.0.html>`__, the `3.0.0
+  <https://pandas.pydata.org/docs/whatsnew/v3.0.0.html>`__ and `3.1.0
+  <https://pandas.pydata.org/docs/whatsnew/v3.1.0.html>`__ release notes, and the
+  `migration guides <https://pandas.pydata.org/docs/user_guide/migration.html>`__.
+
+DuckDB 2
+~~~~~~~~
+
+* Upgraded to DuckDB 2.0. Its Python client fetches results differently and the SQL
+  parser is new, requiring small query changes. See PR :pr:`5726`, the `announcement
+  <https://duckdb.org/2026/10/21/announcing-duckdb-200>`__ and `migration guide
+  <https://duckdb.org/docs/2.0/operations_manual/migration.html>`__.
+
+Polars 2
+~~~~~~~~
+
+* Upgraded to Polars 2 (in v2026.10.0). Lazy queries now stream by default without
+  guaranteeing row order, and one ``replace()`` became ``strict_replace()``. See PR
+  :pr:`5689`, the `announcement <https://pola.rs/posts/release-polars-2/>`__ and
+  `upgrade guide <https://docs.pola.rs/releases/upgrade/2/>`__.
+
+Splink 5
+~~~~~~~~
+
+* Upgraded to Splink 5 (in v2026.10.0) and ported the FERC 1 to EIA plant-parts record
+  linkage to its new API. The linkage shifts slightly, as if the random seed had
+  changed. See PR :pr:`5698` and the `Splink 5.0.0 release notes
+  <https://github.com/moj-analytical-services/splink/releases/tag/v5.0.0>`__.
+
+.. _release-v2026.10.0:
+
+---------------------------------------------------------------------------------------
+v2026.10.0 (2026-10-14)
+---------------------------------------------------------------------------------------
+
+This is a regular monthly PUDL data release, primarily motivated by updating the
+EIA-860M monthly data through August 2026. It also brings in final release 2025 data
+for the EIA-860, EIA-861, and EIA-923, plus straggler FERC Form 1 filings from 2025.
+
+We made several important improvements for reproducibility in this release. These
+changes make all outputs fully deterministic, which will make it possible to detect
+specific changes between builds. We've also added the new table
+:ref:`core_epamats__hourly_emissions` brings hourly mercury and hydrogen chloride
+emissions into PUDL. Thanks to :user:`bsousa22` for this contribution! Finally, we
+fixed a longstanding bug in the net generation and fuel allocation that silently
+dropped legitimate data for generators transitioning between
+``proposed``/``existing``/``retired`` status across a multi-year
+ETL run.
+
+Enhancements
+^^^^^^^^^^^^
+
+* Added ``county_id_fips`` and ``state_id_fips`` to the :ref:`core_eia__entity_plants`,
+  :ref:`out_eia__monthly_generators` and :ref:`out_eia__yearly_generators` tables. See
+  PR :pr:`5688`.
+* :ref:`out_eia__yearly_generators_by_ownership` now identifies each generator's
+  operator as well as its owners, via new ``operator_utility_id_eia``,
+  ``operator_utility_id_pudl`` and ``operator_utility_name_eia`` columns, with foreign
+  key checks on the IDs. See issue :issue:`5550` and PR :pr:`5585`.
+
+New Data
+^^^^^^^^
+
+EPA MATS
+~~~~~~~~
+
+* Created the :ref:`core_epamats__hourly_emissions` table, bringing hourly mercury and
+  hydrogen chloride emissions data from the EPA into PUDL. See issue :issue:`5357` and
+  PR :pr:`5572`. Thanks to contributor :user:`bsousa22` for bringing in this data!
+
+Expanded Data Coverage
+^^^^^^^^^^^^^^^^^^^^^^
+
+EIA-860
+~~~~~~~
+* Added final release data from 2025 for :doc:`EIA-860 <data_sources/eia860>`. See
+  issue :issue:`5589` and PR :pr:`5591`.
+
+EIA-860M
+~~~~~~~~
+* Added :doc:`EIA-860m <data_sources/eia860>` data through August 2026. See issue
+  :issue:`5677` and PR :pr:`5680`.
+
+EIA-861
+~~~~~~~
+* Added :doc:`EIA-861 <data_sources/eia861>` final release 2025 data. See issue
+  :issue:`5701` and PR :pr:`5702`.
+
+EIA-923
+~~~~~~~
+* Added final release data from 2025 for :doc:`EIA-923 <data_sources/eia923>`,
+  and monthly release from June 2026. See issue :issue:`5594` and PR :pr:`5599`.
+
+FERC Form 1
+~~~~~~~~~~~
+* Integrated any updates or straggler filings from 2025 for
+  :doc:`FERC Form 1 <data_sources/ferc1>`. See PR :pr:`5668`.
+
+Documentation
+^^^^^^^^^^^^^
+
+* Fixed dbt macro argument documentation in ``dbt/macros/schema.yml`` and
+  ``dbt/tests/data_tests/generic_tests/schema.yml`` to match dbt 1.12's stricter
+  validation of macro ``arguments:`` blocks against their jinja signatures, clearing a
+  long list of spurious ``dbt parse`` warnings. Also standardized on the long-form
+  ``string`` type name (rather than ``str``) throughout, since both are accepted by
+  dbt but were used inconsistently. See PR :pr:`5593`.
+
+New Data Tests & Validations
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* Added unit tests for the ID assignment process that builds
+  :ref:`core_epa__assn_eia_epacamd_subplant_ids`. Fixed several bugs that those tests
+  exposed, including one that could split a physically connected group of generators
+  into separate subplants. Simplified the underlying ID assignment logic to be entirely
+  graph-based. See issue :pr:`5675` and PR :pr:`5543`. Part of an effort to harmonize
+  the `Open Grid Emissions
+  <https://github.com/singularity-energy/open-grid-emissions>`__ initiative and PUDL.
+  See epic :issue:`5439` which is tracking that effort.
+* Added minimum and maximum constraints for plant and Census latitudes and longitudes,
+  to catch impossible locations. EIA-860M coordinates are not cleaned up (about
+  0.04% of its records are obviously wrong), so
+  :ref:`core_eia860m__changelog_generators` is exempt, and new dbt tests cap the number
+  of known bad records in it instead. See PR :pr:`5697`.
+* Added dbt tests that check whether plant coordinates fall in the state and county
+  they report, using the DuckDB spatial extension and Census boundaries. Applied to
+  :ref:`core_eia__entity_plants`, they currently flag 32 plants more than 5 km outside
+  their reported state (including offshore wind farms) and 204 outside their reported
+  county. These are not fixed yet. See PR :pr:`5700`.
+
+Bug Fixes & Data Cleaning
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* Made the :doc:`EIA-930 <data_sources/eia930>` and :doc:`FERC-714
+  <data_sources/ferc714>` hourly demand imputation deterministic. The underlying
+  tensor-completion algorithm previously relied on a unseeded random subsampling
+  mechanism which meant ``demand_imputed_pudl_mwh`` values could shift slightly from one
+  build to the next. For our hourly annual (8760) imputation blocks, the subsampling
+  wasn't any faster than using all the data points, so we removed it. Added a guard
+  against the algorithm stopping prematurely on a transient dip in its convergence
+  metric. This was never observed happening, but seemed uncomfortably close to the set
+  tolerance. Also stopped replacing values that were not flagged for imputation with the
+  values estimated by the tensor completion. They should match the original reported
+  value exactly now, rather than carrying tiny model reconstruction error. Tightened the
+  corresponding dbt tolerance tests accordingly. See :issue:`5649` and :pr:`5656`.
+* Fixed ``allocate_gen_fuel.py`` silently dropping legitimate generation and fuel
+  data for generators transitioning between ``proposed``/``existing`` or
+  ``existing``/``retired`` status across a multi-year ETL run. Unified the slightly
+  different logics of these transitions into a single, shared, symmetric process. This
+  simplification exposed a bug in which one generator's status transition could silently
+  prevent data from another group of generators at the same plant from being allocated.
+  Added extensive unit tests and new dbt data quality tests validating that >=99.7% of
+  all reported generation and fuel survives allocation. Thanks to :user:`grgmiller` for
+  surfacing the issue and initiating the fix. See :issue:`5440` and PRs :pr:`5419,5511`.
+* Fixed a bug where a skipped nightly/release build (i.e. one that found good build
+  outputs for its commit and kicked off the ``deploy-pudl.yml`` workflow) uploaded its
+  own small logfile to the build outputs bucket. This created newer object path with the
+  same commit confusing ``deploy-pudl`` causing deployment to fail. See :issue:`5579`
+  and :pr:`5580`.
+* Fixed a broken metadata override in ``CashFlowsTableTransformer`` that left the
+  ``starting_balance``/``ending_balance`` rows for ``cash_and_cash_equivalents`` in
+  :ref:`core_ferc1__yearly_cash_flows_sched120` without ``row_type_xbrl``,
+  ``is_within_table_calc``, ``balance``, or ``ferc_account`` metadata. See
+  :issue:`5587` and :pr:`5588`.
+* Made ``plant_id_ferc1`` deterministic. The IDs assigned to FERC 1 steam plants used
+  to be reshuffled by tiny changes in the input data, even when the plants themselves
+  were unchanged. They now depend only on which records belong to each plant, so
+  unrelated plants keep their IDs and differences between runs reflect real changes. IDs
+  now start at 1 instead of 0, and are still not stable across data updates. We also
+  corrected several hand-assigned ``plant_id_pudl`` values that split one plant across
+  multiple IDs, which cut the number of ``plant_id_ferc1`` values spanning more than one
+  ``plant_id_pudl`` from 6 to 2. See issue :issue:`5609` and PR :pr:`5642`.
+* Updated the record-linkage which assigns ``plant_id_ferc1`` to make it insensitive to
+  floating point noise. See issue :issue:`5609` and PR :pr:`5687`.
+* Fixed tags for new 2025 XBRL factoids and rescued the ``ferc_account`` field in
+  :ref:`out_ferc1__yearly_rate_base`. See :issue:`5520` and :pr:`5597`.
+* Fixed ``valid_until_date`` in the ``_core_eia__forensics_entity_resolution_*`` and
+  ``_core_rus*__forensics_entity_resolution_borrowers`` tables. Each record's end date
+  was being drawn from an unrelated column of the same entity, and ties were sorted
+  arbitrarily, so values were often wrong and changed between builds. It's now the next
+  change in the same column, and the output is deterministic. See :issue:`5608` and
+  :pr:`5641`.
+* Made the FERC 1 to EIA plant-parts record linkage reproducible. The splink model
+  sampled record pairs without a seed and broke ties between equally probable matches
+  arbitrarily, so about 1% of the matches in
+  :ref:`out_pudl__yearly_assn_eia_ferc1_plant_parts` changed on every run even with
+  identical inputs. The sampling is now seeded and ties are broken by EIA record ID. See
+  :issue:`5610` and :pr:`5643`.
+* Made shared helpers in ``pudl.helpers`` behave identically under pandas 2 and 3.
+  ``standardize_percentages_ratio()`` now accepts numeric strings (as some Excel-sourced
+  columns arrive) and always returns ``float64``; genuinely non-numeric values still
+  raise. ``scale_by_ownership()`` now always returns ``float64`` for the scaled columns,
+  where the dtype previously depended on the data (``Int64`` if every value happened to
+  be integral). String-cleaning, boolean and phone-number helpers were also hardened
+  against pandas 3 dtype behavior changes. See :issue:`5613`, :issue:`5614`,
+  :issue:`5615` and :pr:`5662`.
+* Fixed the integer NERC region code ``25470`` reported by utility 55959 in 2013 and
+  2014 in the EIA-861 tables, which was becoming ``UNK`` instead of ``MRO``. See PR
+  :pr:`5685`.
+* Fixed a bug introduced in PR :pr:`5506` which improperly aggregated generators with
+  multiple owners after an ineffective drop duplicates, resulting in double counting in
+  a small number of :ref:`out_eia__yearly_plant_parts` records. See issue :issue:`5651`
+  and PR :pr:`5703`.
+* Fixed a bug that gave plants with no reported state the state FIPS code ``74`` (U.S.
+  Minor Outlying Islands). Those plants in :ref:`core_eia__entity_plants`, and the
+  generators built from them, now have a null ``state_id_fips``. See PR :pr:`5697`.
+
+Performance Improvements
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+* Sped up the :doc:`FERC EQR <data_sources/ferceqr>` batch deployment to cloud object
+  storage from ~3 hours to ~5 minutes. Uploads to and server-side copies within S3 now
+  go through ``boto3`` in the new :mod:`pudl.deploy.s3_transfer` module, while GCS and
+  all other targets stay on ``fsspec``/``UPath`` and run in a thread pool. Deployment
+  now stages each build under a per-build ``._staging_{BUILD_ID}`` prefix, verifies the
+  staged files by name and size, snapshots the previous outputs into
+  ``._ferceqr_previous`` for manual rollback, and then merges the staged files into the
+  live prefix. Existing files that a build doesn't replace are left in place in
+  anticipation of doing incremental per-file updates. The build VM was also bumped to
+  ``c4d-standard-32`` after an out-of-memory crash. See issue :issue:`5317` and PR
+  :pr:`5561`.
+* Sped up the :doc:`FERC EQR <data_sources/ferceqr>` batch ETL from ~45 minutes to
+  ~25 minutes: a standalone Dagster gRPC code server, newest-quarter-first
+  partitioning, and a bounded ``ferceqr_extract`` concurrency pool. Also fixed an
+  intermittent out-of-memory kill that silently dropped a quarter from the build, by
+  capping DuckDB's resource use per connection and streaming quarterly archive
+  downloads instead of reading them into memory. See issue :issue:`5318` and PR
+  :pr:`5595`.
+* Switched all of PUDL's Parquet outputs from snappy to zstd compression, which makes
+  the files substantially smaller. The codec and compression levels are now set in one
+  place (:data:`pudl.PARQUET_COMPRESSION` and related constants) and used by every
+  Parquet writer. See :issue:`5603` and :pr:`5604`.
+
+Developer Experience
+^^^^^^^^^^^^^^^^^^^^
+
+* Replaced all remaining uses of ``importlib.resources`` with direct ``pathlib.Path``
+  access to files under ``src/pudl/package_data``, since PUDL is only ever run from a
+  git checkout and no longer needs to support being installed as a distributable
+  package. Also removed the now-unneeded dummy ``__init__.py`` files that made
+  ``package_data`` subdirectories importable, which incidentally stops Sphinx from
+  generating documentation pages for these non-code directories. See PR :pr:`5592`.
+* Upgraded to Pyrefly 1.3.0 and adopted its new concise baseline format. Fixed a handful
+  of genuine typing gaps that the upgrade surfaced. Mostly this involved type narrowing
+  in places where an object that might be ``None`` was subject to a regex match, dict
+  lookup, or other operation that would fail on ``None``. See PR :pr:`5583`.
+* Switched to using quieter, more compact ``pytest`` output instead of logging 1000s of
+  tests to the terminal. Fast ETL in pipeline tests will still log. Made ``pixi.lock``
+  drift checking in pre-commit hooks more robust. Fixed open SQLite database warnings
+  coming from FERC SQLite IO Manager. See PR :pr:`5573`.
+
+.. _release-v2026.9.0:
+
+---------------------------------------------------------------------------------------
+v2026.9.0 (2026-09-11)
+---------------------------------------------------------------------------------------
+
+This is a regular monthly PUDL data release, primarily motivated by updating the
+EIA-860M monthly data through August 2026. The biggest change this month is that we've
+started publishing a `DuckDB <https://duckdb.org>`__ version of the PUDL database! We
+will be deprecating the old ``pudl.sqlite`` database in **January, 2027**.
+
+We also closed a gap where Pandera's Polars backend was silently skipping some of the
+schema validation checks declared in our metadata (thankfully they were being enforced
+independently elsewhere!). We've added several new tables (EIA-176 company
+characteristics, EIA-923 fuel stocks and energy storage, PHMSA distribution mains by
+install decade), and extended the new CEMS-derived operational characteristics analysis
+back to 2000. See below for all the details, and the linked PRs and issues for the full
+story.
+
+Output Formats & Distribution
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* **Added a fully processed ``pudl.duckdb`` database.** After the ETL completes we now
+  assemble all of the non-hourly PUDL tables into a single `DuckDB
+  <https://duckdb.org>`__ database named ``pudl.duckdb`` alongside ``pudl.sqlite``,
+  both built directly from the Parquet outputs. It preserves the full set of column
+  checks and primary key constraints. Foreign key constraints are currently omitted due
+  to a handful of column type conflicts outlined in issue :issue:`5552` being addressed
+  in PR :pr:`5554`. Both databases are published to S3, GCS, and Zenodo along with our
+  other outputs. See :doc:`data_access`. See PR :pr:`5538`.
+* **The fully processed ``pudl.sqlite`` database is deprecated.** PUDL's ETL no longer
+  writes SQLite directly; ``pudl.sqlite`` is now built from the Parquet outputs after
+  the ETL purely for backwards compatibility. **We will stop producing SQLite versions
+  of the fully processed PUDL data in 2027.** Please migrate to the Parquet outputs
+  or the new ``pudl.duckdb`` database. This deprecation does not affect the minimally
+  processed raw FERC data, which will continue to be distributed as SQLite for the time
+  being, but will likely transition at some point in the near future as well. See PR
+  :pr:`5538`.
+
+New Data
+^^^^^^^^
+
+EIA-176
+~~~~~~~
+
+* Added :ref:`core_eia176__yearly_company_characteristics` with company operation type,
+  ownership type, and company characteristic fields from EIA Form 176 Part 3 (Lines
+  A-D). Includes ``alternative_fleet_size``, ``customer_choice_residential_eligible``,
+  ``customer_choice_residential_participating``, ``has_sales_or_acquisitions``, and
+  ``natural_gas_pump_price_dollars_per_mcf`` (2014-2016 only). National-level adjustment
+  records (operating_state FX, MX, BL, OO) are excluded. The raw ``is_other_ownership``
+  and ``is_other_ownership_2`` fields (which never co-occur) are merged into a single
+  ``is_other_ownership`` boolean. See :issue:`4697` and :pr:`5412`. Thank's to
+  :user:`MeadBarrel` for all the work on getting natural gas data integrated into PUDL,
+  and the ongoing support from :user:`switchbox-data`.
+
+EIA-923
+~~~~~~~
+
+* Added the :ref:`i_core_eia923__yearly_fuel_stocks` table, which reports end-of-month
+  coal, petroleum liquids, and petroleum coke stocks held at electric power sector
+  generating facilities, aggregated by census division or state. The wide monthly
+  source columns are reshaped into tall monthly records and the reported thousand-unit
+  quantities are converted to base units. See issue :issue:`5081` and PR :pr:`5431`.
+  Thanks to :user:`lazizbekravshanov` for this contribution!
+* Added :ref:`out_eia923__energy_storage` for reported EIA-923 energy storage
+  operations, with :ref:`out_eia923__monthly_energy_storage` and
+  :ref:`out_eia923__yearly_energy_storage` providing monthly and yearly aggregations.
+  All three include plant and utility metadata. See issue :issue:`4311` and PR
+  :pr:`5489`. Shout out to :user:`giovannicozzolongo` for this.
+* Extracted the unprocessed ``raw_eia923__source_and_disposition`` table for further
+  future cleaning, see PR :pr:`5546`. Thanks to contributor :user:`giovannicozzolongo`!
+
+EPA CEMS
+~~~~~~~~
+
+* Added a new analysis output, :ref:`out_epacems__yearly_operational_characteristics`,
+  which estimates generator operational characteristics such as minimum stable operating
+  level, minimum up/down times, ramp rates, and heat rates at maximum and minimum load,
+  inferred from hourly :doc:`EPA CEMS <data_sources/epacems>` gross load and fuel heat
+  content data over a rolling three-year window. This dagsterizes and vectorizes an
+  analysis originally developed by `Sylvan Energy <https://sylvan.energy/>`__, making it
+  available for all reporting states rather than just California. The output is
+  experimental and marked accordingly, since we are soliciting feedback from the
+  community on the underlying methodology. See issue :issue:`5106` and PR :pr:`5190`.
+* :ref:`out_epacems__yearly_operational_characteristics` now reports these estimates for
+  every calendar year with a full three-year trailing window of usable EPA CEMS data,
+  rather than only the most recent year, going back to 2000 (EPA CEMS's first three
+  reporting years, 1995-1997, are excluded due to known poor unit coverage). Also
+  recalibrated the associated dbt data validations against physically grounded bounds
+  (e.g. the 3.412 MMBtu/MWh thermodynamic floor on heat rates, and the exact trailing
+  window length as an upper bound on minimum up/down times) rather than thresholds fit
+  to a single year of data. See PR :pr:`5474`.
+
+PHMSA
+~~~~~
+* Added the ``core_phmsagas__yearly_distribution_by_install_decade`` table, which
+  reports :doc:`PHMSA <data_sources/phmsagas>` gas distribution mains miles and
+  services by installation decade. See issue :issue:`5266` and PR :pr:`5443`.
+
+Expanded Data Coverage
+^^^^^^^^^^^^^^^^^^^^^^
+
+EIA-191
+~~~~~~~
+* Updated :doc:`EIA-191 <data_sources/eia191>` data to include additional records
+  through June 2026. See PR :pr:`5572`.
+
+EIA-860M
+~~~~~~~~
+* Added :doc:`EIA-860M <data_sources/eia860>` data through July 2026. See
+  issue :issue:`5549` and PR :pr:`5547`.
+
+EIA-861
+~~~~~~~
+* Added early release data from 2025 for :doc:`EIA-861 <data_sources/eia861>`.
+  See issue :issue:`5492` and PR :pr:`5493`.
+
+EIA-930
+~~~~~~~
+* Updated :doc:`EIA-930 <data_sources/eia930>` data to include data published up
+  through the beginning of September 2026. See PR :pr:`5572`.
+
+EIA API Bulk Electricity Data
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+* Updated the EIA Bulk Electricity data to include data published up through the
+  beginning of June 2026. See PR :pr:`5572`.
+
+EPA CEMS
+~~~~~~~~
+* Updated the :doc:`EPA CEMS <data_sources/epacems>` data with additional records
+  through June 2026. See PR :pr:`5572`.
+
+EPA MATS
+~~~~~~~~
+* Updated the raw EPA MATS archive with additional records through 2026 Q2 (June
+  2026). This data is not yet deeply integrated into PUDL. See PR :pr:`5572`.
+
+NREL ATB
+~~~~~~~~
+* Updated the NREL ATB extractor and transformer to accommodate changes to the 2024
+  data and format. See issue :issue:`5467` and PR :pr:`5513`.
+* Added NREL ATB 2025 data. See PR :pr:`5569`.
+
+PHMSA
+~~~~~
+* Added 2025 distribution and transmission data for
+  :doc:`PHMSA <data_sources/phmsagas>`. See issue :issue:`5504` and :pr:`5548`.
+
+FERC EQR
+~~~~~~~~
+* Added full 2026Q2 data for :doc:`FERC EQR <data_sources/ferceqr>`. See PR :pr:`5442`.
+
+FERC Form 2
+~~~~~~~~~~~
+* Updated the raw FERC Form 2 archive to include additional 2025 data. This data is
+  converted to SQLite, but not deeply integrated into PUDL. See PR :pr:`5572`.
+
+Vibrant Pattern Futures Resource Adequacy Renewable Energy (RARE) Power Dataset
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Added 2024 data for :doc:`RARE <data_sources/vcerare>`. See issue :issue:`5544` and
+  PR :pr:`5570`.
+
+New Data Tests & Validations
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* The ``subcomponents_sum_to_total`` dbt test can now identify subcomponents and
+  totals by a combination of categorical columns (e.g. ``(cost_group, cost_type)``
+  tuples) rather than values from a single column, enabling validation of
+  calculations that cross more than one categorical column. Used this to complete
+  the totals validations for :ref:`core_rus12__yearly_plant_costs` and
+  :ref:`out_rus12__yearly_plant_costs`, adding maintenance, operations &
+  maintenance, fixed cost, and total power cost checks, and fixing several
+  existing checks that referenced non-existent cost categories. The test also
+  gained an opt-in ``minimum_total_coverage`` argument that catches totals
+  which silently match no records at all (e.g. a misspelled ``total_label`` or
+  a category renamed in a future data update), enabled for all of the plant
+  costs checks. See issues :issue:`5378,5154` and PR :pr:`5510`.
+* Calibrated per-year error thresholds for the heat-rate outlier checks on
+  :ref:`out_epacems__yearly_operational_characteristics`, since the multi-year
+  extension in PR :pr:`5474` introduced report years whose data quality, and thus
+  expected outlier rate, varies considerably over the 2000-2025 span. See PR
+  :pr:`5571`.
+
+Bug Fixes & Data Cleaning
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* Fixed a bug in :ref:`out_eia__yearly_generators_by_ownership` where every ownership
+  record for a jointly owned generator reported the plant operator's
+  ``utility_id_pudl`` and ``utility_name_eia`` instead of the owner's. When ownership
+  slices are generated, the owner's PUDL utility ID and EIA utility name are now
+  swapped in alongside the owner's ``utility_id_eia``. See issue :issue:`5430` and PR
+  :pr:`5506`.
+* Fixed ``set_gcs_temporary_hold`` only protecting the top level of a versioned
+  release path from deletion. It shelled out to ``gcloud storage objects update
+  gs://bucket/prefix/*``, and that glob only matches one path segment, so anything
+  nested in a subdirectory was silently left unheld. Updated the function to use the
+  ``google-cloud-storage`` API to recursively hold every object under the prefix and
+  verify after the fact that none were missed. Manually re-applied the hold to 4,000+
+  previously published versioned release objects that had been missed by the original
+  bug. See PR :pr:`5477`.
+* Fixed EIA-176 extraction bug where ``raw_eia176__operation_types_and_sector_items``
+  was always empty due to a mismatched page key. See :issue:`4697` and :pr:`5412`.
+* Recovered dbt data validation tests that were being silently dropped from several
+  tables as their source ``schema.human.yml`` files still used the deprecated ``tests:``
+  key instead of ``data_tests:``, meaning ``dbt_helper`` silently discarded the tests
+  they contained instead of merging them into the generated ``schema.yml``. See PR
+  :pr:`5458`.
+* Fixed several sources of non-deterministic row counts, where identical code and data
+  produced different results on different machines (e.g. local macOS vs. nightly Linux
+  builds) because several functions resolved ties among candidate values using
+  incidental pandas/numpy sort or dedup behavior instead of an explicit, deterministic
+  rule. Affected tables now use the standard, exact ``check_row_counts_per_partition``
+  dbt test in place of the looser row-count range checks previously used to work around
+  the instability. See :issue:`4574`, :issue:`4254`, and :pr:`5503`.
+* Fixed ``add_null_overrides()`` in the FERC1-EIA record linkage nulling out the
+  condensed ``report_date``, ``report_year``, ``plant_id_pudl``, and ``utility_id_pudl``
+  columns for every known-unmatched FERC1 record, instead of only the EIA match columns.
+  With the fix, 788 records in ``out_pudl__yearly_assn_eia_ferc1_plant_parts`` which
+  used to have a NULL ``report_date`` now appear with correct date information. See
+  issue :issue:`4130` and PR :pr:`5503`
+* Improved the robustness of :doc:`FERC EQR <data_sources/ferceqr>` raw data extraction.
+  Filings that are missing one or more of the expected CSV files, or whose company
+  identity information is missing or unparsable, now have as much of their data
+  extracted as possible instead of being dropped entirely. Parquet outputs for FERC
+  EQR's constrained categorical columns also now preserve their full set of allowed
+  values, matching the behavior of other PUDL categorical columns. See PR :pr:`5442`.
+* Disabled primary key uniqueness enforcement on
+  :ref:`core_ferceqr__quarterly_index_pub`, which was found to contain duplicate primary
+  key values in FERC EQR filings from 2023 onward. See PR :pr:`5442`.
+* Fixed a race condition that intermittently failed the docs build due to the HTML and
+  Markdown builds attempting to clean up the same dynamically generated output files at
+  the end of their build. Fixed by setting ``llms_txt_build_parallel = False``. See
+  issue :issue:`5502` and PR :pr:`5516`.
+* Changed ``subplant_id`` in :ref:`core_epa__assn_eia_epacamd_subplant_ids` to be
+  1-indexed instead of 0-indexed within each ``plant_id_eia``, so the first subplant at
+  a plant is now ``1`` rather than ``0``. See issue :issue:`5499` and PR :pr:`5541`.
+* Retired the interim output ``_core_phmsagas__yearly_distribution_by_install_decade``,
+  which was replaced by the cleaned and validated
+  :ref:`core_phmsagas__yearly_distribution_by_install_decade`. See :issue:`5504` and
+  :pr:`5548`.
+* Fixed the DuckDB examples in :doc:`data_access` and the per-table access snippets in
+  the data dictionary. Because our S3 bucket name contains dots, DuckDB's default
+  virtual-host addressing hit a TLS certificate mismatch; the examples now create an
+  anonymous path-style S3 secret (``CREATE SECRET (TYPE s3, PROVIDER config, REGION
+  'us-west-2', URL_STYLE 'path')``) before querying. See PR :pr:`5538`.
+* Added a data validation test that checks ``pudl.sqlite``, ``pudl.duckdb``, and the
+  Parquet outputs are mutually consistent: every table defined in ``PUDL_PACKAGE`` is
+  present in both databases, neither database has extra tables, and every table has the
+  same columns and the same row count in SQLite, DuckDB, and its source Parquet file.
+  See PR :pr:`5538`.
+* Closed a long-standing gap in which Pandera's Polars backend only checked column
+  presence and dtype for ``pl.LazyFrame`` assets, silently skipping every range, enum,
+  nullability, regex, and uniqueness check declared in our metadata for the vast
+  majority of PUDL tables. Content validation is now explicitly enabled for these
+  assets, checked one column at a time to keep memory bounded even on PUDL's largest
+  tables. Thankfully these schema checks were also being enforced through independent
+  mechanisms, so no data quality issues resulted from this gap. See PR :pr:`5432`.
+* Corrected the ``last_annual_meeting_date`` field in
+  :ref:`core_rus7__yearly_meeting_and_board` and
+  :ref:`core_rus12__yearly_meeting_and_board` from a ``datetime`` to a ``date`` type.
+  See PR :pr:`5518`.
+
+Performance Improvements
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+* Fixed a performance regression resulting from the update to Numpy 2.5, which ended up
+  using complex arithmetic in calculating eigenvalues due to floating point noise in the
+  imaginary components of the matrix math we were doing in our timeseries imputations.
+  See PR :pr:`5503`.
+* Sped up VCE RARE, EIA-930, and FERC EQR raw data extraction. VCE RARE's very wide CSVs
+  no longer make DuckDB sniff column types on every read, cutting extraction time from
+  about 5 to 1.5 minutes. EIA-930 and FERC EQR extraction switched back to DuckDB's
+  native multi-threaded Parquet writer for untyped/ENUM-free tables, undoing a
+  performance regression introduced in :pr:`5570` when we switched to the
+  single-threaded Arrow writer to preserve Categorical types. This change cuts
+  extraction time by ~25% on the largest tables. See PR :pr:`5575`.
+
+Developer Experience
+^^^^^^^^^^^^^^^^^^^^
+
+* Added ``ferceqr_pipeline_diagnostics``, a metadata-only Dagster asset that
+  compiles the extraction stats and schema-check results already recorded for
+  every :doc:`FERC EQR <data_sources/ferceqr>` quarter into one wide table, so
+  anomalies like missing tables, rejected records, or primary-key violations
+  are visible across the whole backfill without opening each quarter's
+  materialization individually. See PR :pr:`5457`.
+* Reworked how the Google Batch jobs launched by the ``build-pudl``,
+  ``deploy-pudl``, and ``build-deploy-ferceqr`` GitHub workflows are configured. The
+  Batch config generator moved from ``devtools/`` into the package as the
+  ``batch_config`` script (:mod:`pudl.scripts.batch_config`); the workflows now
+  select an explicit VM machine type and boot disk rather than passing raw resource
+  counts, and every VM and its logs are tagged with the pipeline that launched them
+  so a shared Cloud Monitoring dashboard can filter resource-usage metrics by
+  pipeline. VM sizes and the ETL's process and thread parallelism were tuned to
+  match measured resource usage and stop oversubscribing the CPUs. See :pr:`5545`.
+* Branch builds (``build-pudl`` runs triggered via ``workflow_dispatch``) now skip
+  the S3 deployment by default and only deploy to GCS. S3 egress fees cost more than
+  a full ETL run, and the nightly build already exercises the real S3 deployment
+  every night. The ``build-pudl`` and ``deploy-pudl`` workflow-dispatch forms expose
+  ``deploy_to_gcs`` / ``deploy_to_s3`` checkboxes to override this per run, and when
+  neither target is enabled ``build-pudl`` skips triggering ``deploy-pudl``
+  altogether (e.g. a build run only to regenerate row counts). Nightly and stable
+  deployments are unchanged and still deploy to both. See issue :issue:`5557` and PR
+  :pr:`5558`.
+* Fixed several issues with how ``dbt_helper update-tables`` renders ``schema.yml``
+  (:mod:`pudl.dbt_schema`): long ``description:`` fields are now wrapped into readable
+  paragraph blocks and strings that need quoting prefer double quotes. This now matches
+  Prettier's YAML conventions, minimizing the need for reformatting after generation.
+  Standardized multi-line ``description:`` fields across all ``schema.human.yml``
+  inputs. ``dbt_helper update-tables --schema --clobber all`` is now idempotent across
+  all tables. See PR :pr:`5458`.
+* Pydantic models representing ``dbt`` structures defined in  :mod:`pudl.dbt_schema`
+  now reject any unrecognized keys (like stray ``tests:`` instead of ``data_tests:``) at
+  parse time instead of silently discarding them. Whitespace in description fields is
+  also normalized at parse-time to avoid spurious diffs. See PR :pr:`5458`.
+* Reorganized ``tests/`` into four tiers by run-time: fast unit tests run as a
+  pre-commit hook, slower integration tests run on every push, and slower ETL-dependent
+  pipeline and data validation tests run in the merge queue. Previously
+  ``tests/integration`` mixed ETL and integration tests together, so many lightweight
+  tests weren't getting run until the merge queue, leading to unexpected late-stage
+  failures. A pytest collection hook enforces the ETL/no-ETL split. Also fixed a live
+  Zulip notification firing from the test suite and tightened the dbt ``schema.yml``
+  round-trip test. See issue :issue:`5508` and PR :pr:`5507`.
+* Validate foreign key constraints with dbt instead of SQLite. Update our
+  ``dbt_helper`` script to autogenerate FK constraint tests based on the PUDL metadata.
+  Remove the SQLite based FK checking infrastructure. Also add sensible defaults for
+  our row-count expectation checking test so we can remove boilerplate test specs.
+  See issues :issue:`4564,5208` and PR :pr:`5519`.
+* Automated updating the Zenodo deposition metadata (creators, keywords, version,
+  description, and structured resource links) for monthly PUDL data releases, which
+  previously had to be hand-edited in the Zenodo web UI every month. Creators and
+  keywords are now read from ``.zenodo.json``, and the description is assembled from
+  the built release notes for that version plus a footer of release-specific resource
+  links (versioned docs, data dictionary, S3/GCS paths, the GitHub release, and the
+  corresponding GitHub-repo Zenodo software archive), which are also populated as
+  structured ``related_identifiers`` for better DataCite/OpenAIRE indexing. See issue
+  :issue:`3326` and PR :pr:`5484`.
+* Removed Alembic and the PUDL SQLite schema migrations. With PUDL's own tables no
+  longer written to SQLite during the ETL, there is no schema for Alembic to manage, so
+  ``alembic.ini``, the ``migrations/`` directory, and the ``alembic`` dependency have
+  been removed. See PR :pr:`5538`.
+* Replaced the ``pudl_engine`` pytest fixture (a SQLAlchemy engine) with
+  ``pudl_sqlite_connection`` alongside a ``pudl_duckdb_connection``. Both of which are
+  DuckDB connections. One dedicated to reading ``pudl.sqlite`` via DuckDB's ``sqlite``
+  extension, so tests query both build outputs through one API as PUDL moves toward
+  DuckDB. See PR :pr:`5538`.
+
+
+New Data Tests & Validations
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* Add validation tests for ``core_rus12__yearly_sources_and_distribution``
+  and ``out_rus12__yearly_sources_and_distribution``. See issue :issue:`5368`,
+  PR :pr:`5479`, and PR :pr:`5564`.
+
+.. _release-v2026.8.0:
+
+---------------------------------------------------------------------------------------
+v2026.8.0 (2026-08-07)
+---------------------------------------------------------------------------------------
+
+This is a regular quarterly PUDL release with a bunch of dataset updates. We've also
+added a new raw EPA MATS dataset, and Puerto Rico is now included in our EIA-860/860M
+data thanks to first-time contributor :user:`bsousa22`. We also tracked down and fixed a
+longstanding bug that had FERC Form 714 balancing authority data crossed between the
+Desert Southwest and Upper Great Plains West regions. See below for all the details.
 
 New Data
 ^^^^^^^^
@@ -19,9 +1011,75 @@ EIA-860M
   issue :issue:`4352` and PR :pr:`5360`. Shoutout to :user:`bsousa22` for making his
   first PUDL contribution!
 
+EPA MATS
+~~~~~~~~
+
+* Added the EPA Mercury and Air Toxics Standards (MATS) dataset, extracted into a raw
+  table with additional records through end of June 2026. This data is not yet deeply
+  integrated into PUDL. See issue :issue:`5358` and PRs :pr:`5389`, :pr:`5464`. Also
+  a contribution from :user:`bsousa22`.
+
+Expanded Data Coverage
+^^^^^^^^^^^^^^^^^^^^^^
+
+EIA-191
+~~~~~~~
+
+* Updated :doc:`EIA-191 <data_sources/eia191>` data. See PR :pr:`5464`.
+
+EIA-860M
+~~~~~~~~
+
+* Added :doc:`EIA-860M <data_sources/eia860>` data through June 2026. See
+  issue :issue:`5459` and PR :pr:`5468`.
+
+EIA-923
+~~~~~~~
+
+* Added early release data for EIA-923 2025. See issue :issue:`5372` and PR :pr:`5391`.
+* Added :doc:`EIA-923M <data_sources/eia923>` data for April and May 2026. See issue
+  :issue:`5460` and PRs :pr:`5391,5468`.
+
+EIA-930
+~~~~~~~
+
+* Updated :doc:`EIA-930 <data_sources/eia930>` data. See PRs :pr:`5445,5464`.
+
+FERC-714
+~~~~~~~~
+
+* Added 2025 XBRL data for :doc:`FERC-714 <data_sources/ferc714>`. See :issue:`5424` and
+  PRs :pr:`5436,5464`.
+
+EIA Electricity API
+~~~~~~~~~~~~~~~~~~~
+
+* Updated the :doc:`bulk EIA Electricity API <data_sources/eiaapi>` data used to fill in
+  redacted fuel prices. See PRs :pr:`5441,5464`.
+
+EPA CEMS
+~~~~~~~~
+
+* Updated the :doc:`EPA CEMS <data_sources/epacems>` data with additional records
+  through end of June 2026. See PRs :pr:`5441,5464`.
+
+PHMSA Natural Gas data
+~~~~~~~~~~~~~~~~~~~~~~
+
+* Updated the :doc:`PHMSA natural gas <data_sources/phmsagas>` data. See PR :pr:`5464`.
+
+FERC Form 6
+~~~~~~~~~~~
+
+* Updated the raw FERC Form 6 archives to include additional 2025 data. This data is
+  converted to SQLite, but not deeply integrated into PUDL. See PR :pr:`5441`.
+
 Documentation
 ^^^^^^^^^^^^^
 
+* Added LLM use guidelines and best practices to the
+  :doc:`contributor guide <CONTRIBUTING>` and :doc:`dev guide <dev/llm_best_practices>`.
+  See PR :pr:`5395`.
 * Set up the `sphinx_llm <https://github.com/NVIDIA/sphinx-llm>`__ Sphinx extension to
   generate a Markdown version of the PUDL documentation, suitable for consumption by
   LLMs, based on the `llms.txt <https://llmstxt.org/>`__ convention. Each page now
@@ -36,11 +1094,32 @@ Bug Fixes & Data Cleaning
 * Fixed incorrectly mapped Western Area Power Authority BA codes in FERC 714
   data - previously, the Upper Great Plains West region FERC respondent was mapped
   to the Desert Southwest region EIA balancing authority information, and vice
-  versa. See :issue:`4644 and :pr:`5408`.
+  versa. See :issue:`4644` and :pr:`5408`.
+* Fixed an exact-float merge bug in FERC1 "exploded tables" corrections. The
+  :meth:`~pudl.output.ferc1.Exploder.add_sizable_minority_corrections` method matched
+  correction candidates by merging directly on floating point columns. Exact float
+  equality is extremely brittle, and moving from 32- to 64-bit floats
+  changed which utility/year pairs matched, producing extra rows and different
+  ``ending_balance`` sums in :ref:`out_ferc1__yearly_detailed_balance_sheet_assets` and
+  :ref:`out_ferc1__yearly_rate_base`. These were real matches being lost
+  due to the limited precision of 32-bit floats, on top of the brittleness of of merging
+  on floating point numbers. These are now being captured deterministically by merging
+  on values within a fixed tolerance of $5. See PR :pr:`5350`.
+* Fixed the Dagster asset graph for :doc:`EIA-860 <data_sources/eia860>` to correctly
+  depend on :doc:`EIA-860M <data_sources/eia860>`, so selecting the ``raw_eia860m``
+  asset group and its downstream assets now also captures the EIA-860 assets that
+  rely on it, instead of silently leaving them stale. See :issue:`4327` and
+  PR :pr:`5409`.
 
 Performance Improvements
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
+* Switched from using ``pl.Enum`` to unconstrained ``pl.Categorical`` types to preserve
+  lazy execution in :func:`~pudl.helpers.get_parquet_table_polars`. This allows running
+  schema checks on large tables, and Pandera's Polars backend never actually enforced
+  data content checks on ``pl.LazyFrame`` assets (99% of assets in PUDL). See PR
+  :pr:`5434`. Implementing efficient content validation for ``pl.LazyFrame`` assets is
+  left to PR :pr:`5432`.
 * The fast ETL now processes only two representative
   :doc:`EIA-861 <data_sources/eia861>` years instead of the entire time series, bringing
   it in line with how every other dataset is already handled and speeding up both local
@@ -54,6 +1133,17 @@ Performance Improvements
   gracefully when only a subset of years is present, and is substantially easier to
   read, test, and extend than the compact form it replaces. See :issue:`2628` and
   :pr:`4568`.
+
+Developer Experience
+^^^^^^^^^^^^^^^^^^^^
+
+* Standardized numeric dtypes to always use 64-bit values, and datetime types to use
+  microsecond resolution in :mod:`pudl.metadata.dtypes`. The unused ``compact`` argument
+  to :meth:`~pudl.metadata.classes.Field.to_pandas_dtype` was retired. See PR
+  :pr:`5350`.
+* Sanitized the batch job IDs used by the deploy and build workflows so they always
+  meet Google Batch's naming requirements, fixing failures we had previously worked
+  around by making the IDs more generic. See :issue:`5411` and PR :pr:`5429`.
 
 .. _release-v2026.7.2:
 
@@ -101,12 +1191,6 @@ EIA-176
 
 Expanded Data Coverage
 ^^^^^^^^^^^^^^^^^^^^^^
-
-EIA-923
-~~~~~~~
-
-* Added early release data for EIA-923 2025. See issue :issue:`5372` and PR :pr:`5391`.
-* Added 2026 data through April for EIA-923. See :pr:`5391`.
 
 EIA-191
 ~~~~~~~

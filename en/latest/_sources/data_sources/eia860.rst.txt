@@ -116,6 +116,9 @@ multiple tables.
    * - :ref:`i_core_eia__forensics_entity_resolution_plants`
      - https://data.catalyst.coop/preview/pudl/_core_eia__forensics_entity_resolution_plants
    
+   * - :ref:`i_core_eia__forensics_entity_resolution_prime_mover_energy_sources`
+     - https://data.catalyst.coop/preview/pudl/_core_eia__forensics_entity_resolution_prime_mover_energy_sources
+   
    * - :ref:`i_core_eia__forensics_entity_resolution_utilities`
      - https://data.catalyst.coop/preview/pudl/_core_eia__forensics_entity_resolution_utilities
    
@@ -166,6 +169,8 @@ Download additional documentation
 * :download:`Eia860 Instructions 2017-05-31 (PDF) <eia860/eia860_instructions_2017-05-31.pdf>`
 * :download:`Eia860 Instructions 2020-03-31 (PDF) <eia860/eia860_instructions_2020-03-31.pdf>`
 * :download:`Eia860 Instructions 2023-05-31 (PDF) <eia860/eia860_instructions_2023-05-31.pdf>`
+* :download:`Eia860 Instructions 2026-07-31 (PDF) <eia860/eia860_instructions_2026-07-31.pdf>`
+* :download:`Eia860 Instructions 2029-07-31 (PDF) <eia860/eia860_instructions_2029-07-31.pdf>`
 
 
 
@@ -232,12 +237,22 @@ Notable Irregularities
 * The Boiler Generator tab of Schedule 6.1 describes the associations between boilers and
   generators. These associations are important for calculating generation unit heat rates and
   thus fuel costs, because in EIA 923 net generation is reported by generators and fuel
-  consumption is reported by boilers.
+  consumption is reported by boilers. Unfortunately, the reported associations are
+  incomplete. We've been able to infer many
+  more associations than those reported directly by EIA, and currently cover more than
+  95% of the generation reported in the :ref:`core_eia923__monthly_generation` table.
+  The associations themselves are found in the :ref:`core_eia860__assn_boiler_generator`
+  table.
+* In August 2026, the EIA confirmed through email communication that they added data
+  from their `nuclear shutdown list <https://web.archive.org/web/20260522053808/https://www.eia.gov/nuclear/reactors/shutdown/>`__
+  to the retired generators tab of the EIA-860M data release. Some of these reactors
+  did not contain plant or utility IDs. All these records (several dozen) have been
+  dropped because their data collection did not occur through the submission of Form 860-M
+  by the operators, and EIA indicated that they would not be updating their IDs.
+* For unclear reasons, the EIA-860M spreadsheets for August through November 2018 lack
+  a retired generators tab for Puerto Rico data. The Puerto Rico operating and planned
+  generator tabs are present for those same months.
 
-Unfortunately, the reported associations are incomplete. We've been able to infer many
-more associations than those reported directly by EIA, and currently cover more than 95%
-of the generation reported in the :ref:`core_eia923__monthly_generation` table. The associations
-themselves are found in the :ref:`core_eia860__assn_boiler_generator` table.
 
 
 PUDL Data Transformations

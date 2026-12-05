@@ -33,32 +33,19 @@ from your fork to your local computer where you’ll be editing the code or docs
 will download the whole history of the project, including the most recent version, and
 put it in a local directory where you can make changes.
 
-After cloning, you need to configure git to use the “ours” merge strategy for the
-lockfile. Run this command once from within the cloned repository:
-
-```console
-$ git config --local merge.ours.driver true
-```
-
 #### WARNING
-**Never manually merge pixi.lock!** The lockfile (`pixi.lock`) is a
-generated file that must be regenerated programmatically. The git configuration
-above will automatically keep your version of the lockfile during merge conflicts,
-but you must then regenerate it to reflect the merged dependencies.
+**Never manually merge pixi.lock!** The lockfile (`pixi.lock`) is a generated file
+that must be regenerated programmatically. A conflicting merge or rebase keeps *your*
+version of the file instead of attempting a textual merge that could corrupt it.
+`prek` (see [Set Up Code Linting](#linting) below) should automatically regenerate `pixi.lock` if
+it is out of sync with `pyproject.toml` before you are allowed to commit or push
+your changes.
 
-After merging changes from another branch (e.g. `main`) that modified
-`pyproject.toml`:
-
-1. Complete the merge (the lockfile will keep your version due to the merge strategy)
-2. Regenerate the lockfile to match the merged dependencies:
+If you ever need to re-solve the lockfile by hand:
 
 ```console
-$ pixi update
+$ pixi lock
 ```
-
-1. Commit the regenerated lockfile
-
-This ensures your lockfile is consistent with the merged dependency specifications.
 
 ## Create the PUDL Dev Environment
 
@@ -100,7 +87,7 @@ When defining a new task, make sure the name doesn’t clash with a generic shel
 otherwise the named task will take precedence and make it impossible to run the shell
 command in the pixi environment.
 
-There’s additional information about running tests in the [Testing PUDL](testing.md) documentation.
+There’s additional information about running tests in the [Testing PUDL](testing.html.md) documentation.
 
 Once your environment is installed, a good quick sanity check is to confirm that the
 Dagster project loads successfully:
@@ -181,7 +168,7 @@ update just that dependency:
 
 ```console
 $ pixi add "package-name>=version"  # For new dependencies
-$ pixi update package-name           # To update an existing dependency
+$ pixi update package-name          # To update an existing dependency
 ```
 
 Our automated GitHub Action handles weekly updates to all dependencies. You should
@@ -214,7 +201,7 @@ $ pixi install
 
 If you are working with locally processed data and there have been changes to the
 expectations about that data in the PUDL software, you may also need to regenerate your
-PUDL SQLite database or other outputs. See [Running the ETL Pipeline](run_the_etl.md) for more details.
+PUDL SQLite database or other outputs. See [Running the ETL Pipeline](run_the_etl.html.md) for more details.
 
 If you’re using an AI coding agent, you will want to install some project
 skills:
@@ -227,6 +214,21 @@ If you want to add or update a skill to the project, run:
 
 ```console
 $ pixi run npx skills add <source>
+```
+
+### Pixi dev environment
+
+Pixi can manage a number of different python environments as part of the same project.
+These can be entirely separate from or build on the `default` environment. In PUDL we
+have a `dev` environment that adds some additional developer tooling that’s not
+required to run the ETL or the tests and validations that run in the nightly builds.
+The `dev` dependencies are defined under `[tool.pixi.feature.dev.dependencies]` in
+`pyproject.toml` and there are a handful of pixi tasks which run in that environment.
+
+To run a command with pixi inside of the `dev` environment you use `-e dev` e.g.:
+
+```console
+$ pixi run -e dev pyrefly check src/pudl/path/to/file.py
 ```
 
 <a id="linting"></a>
@@ -292,6 +294,76 @@ pre-commit written in Rust.
   that corrects a typos), add `# spellchecker:ignore` as a comment to the end of the
   line.
 
+<a id="type-checking"></a>
+
+### Type Checking with pyrefly
+
+We use [pyrefly](https://pyrefly.org/), a fast Rust-based Python type checker, to
+catch type errors and keep our type annotations accurate. The checks are run in two
+places:
+
+* Locally, as the `pyrefly-check` and `pyrefly-coverage` hooks in
+  `.pre-commit-config.yaml`. Like the other pre-commit hooks, they run on every
+  commit once you’ve run `pixi run prek-install`.
+* In the `ci-pyrefly` job in `.github/workflows/pytest.yml`, which runs on every
+  pull request. The pre-commit.ci service can’t run the local hooks because it doesn’t
+  have the PUDL pixi environment, so the hooks are skipped there and this job is what
+  enforces them for PRs.
+
+#### Running the checks
+
+Currently `pyrefly` is a dev-only dependency, so always run it through the `dev`
+pixi environment:
+
+```console
+$ pixi run pyrefly-check                                  # whole project, against the baseline
+$ pixi run -e dev pyrefly check src/pudl/path/to/file.py  # quick check of one file
+```
+
+To check that type coverage of `src/` is at or above the required minimum run the task
+below. It’s quiet, and reports only a one-line summary and a pass or fail exit status:
+
+```console
+$ pixi run pyrefly-coverage
+```
+
+The minimum is defined in the `pyrefly-coverage` task in `pyproject.toml`. Both the
+pre-commit hook and CI call that task. Coverage is only measured for `src/`.
+
+To see which type errors and untyped code remain, run pyrefly directly:
+
+```console
+$ pixi run -e dev pyrefly check               # also shows errors in the baseline
+$ pixi run -e dev pyrefly coverage check src  # every untyped symbol (very long)
+```
+
+#### The baseline
+
+The few type errors that remain and can’t (yet) be fixed are recorded in
+`.pyrefly-baseline.json`. `pixi run pyrefly-check` only fails on errors *not already
+in the baseline*. This lets us require that type checking pass without waiting on
+upstream fixes.
+
+Update the baseline after fixing pre-existing errors, or after a pyrefly version bump,
+by running the following commands:
+
+```console
+$ pixi run pyrefly-prune-baseline    # drop stale entries, for a clean diff
+$ pixi run pyrefly-update-baseline   # record and deduplicate present errors
+$ pixi run pyrefly-diff-baseline     # sanity-check the result before committing
+```
+
+`pyrefly-diff-baseline` compares by `(file, error code, description)` so version
+bumps and code motion don’t drown out real changes. Check its “fixed” and “newly
+baselined” lists before committing: “newly baselined” should only ever contain
+pre-existing issues you’re knowingly deferring (e.g. surfaced by a version bump,
+possibly just reformatted error text), never something your own change introduced.
+
+Never hand-edit `.pyrefly-baseline.json`, and never regenerate it just to make a
+*newly introduced* error in your own change disappear – that defeats its purpose as a
+ratchet against regressions. Fix the error instead, unless you’re confident that it
+should be deferred.
+
 ### Linting Within Your Editor
 
 If you are using an editor designed for Python development many of these code linting
@@ -299,6 +371,7 @@ and formatting tools can be run automatically in the background while you write 
 documentation. Popular editors that work with the above tools include:
 
 * [Visual Studio Code](https://code.visualstudio.com/), from Microsoft (free, but…)
+* [Zed](https://zed.dev/), (fast and modern, with good AI support, written in Rust)
 * [NeoVim](https://neovim.io/), (free and open source; for diehard Unix lovers)
 * [PyCharm](https://www.jetbrains.com/pycharm/) (paid).
 * [Sublime Text](https://www.sublimetext.com/) (paid).

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 
@@ -16,7 +15,7 @@
         gtag('config', 'G-EXWBBTVMWK');
     </script>
     
-    <title>pudl.glue.ferc1_eia &#8212; PUDL 2023.12.2.dev1585 documentation</title>
+    <title>pudl.glue.ferc1_eia &#8212; PUDL 2023.12.2.dev1780 documentation</title>
   
   
   
@@ -35,25 +34,24 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=7e24c9f5" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=5e2a037b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=2edcc2b6"></script>
+    <script src="../../../_static/documentation_options.js?v=8691cd03"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
-    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
 
 
@@ -62,173 +60,11 @@
 
 const initStyles = () => {
     const defaultStyle = document.createElement('style');
-    defaultStyle.textContent = `pre.mermaid {
-    /* Same as .mermaid-container > pre */
-    display: block;
-    width: 100%;
-}
-
-pre.mermaid > svg {
-    /* Same as .mermaid-container > pre > svg */
-    height: 500px;
-    width: 100%;
-    max-width: 100% !important;
-}`;
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
     document.head.appendChild(defaultStyle);
 
     const fullscreenStyle = document.createElement('style');
-    fullscreenStyle.textContent = `.mermaid-container {
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-}
-
-.mermaid-container > pre {
-    display: block;
-    width: 100%;
-}
-
-.mermaid-container > pre > svg {
-    height: 500px;
-    width: 100%;
-    max-width: 100% !important;
-}
-
-.mermaid-fullscreen-btn {
-    width: 28px;
-    height: 28px;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid rgba(0, 0, 0, 0.3);
-    border-radius: 4px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-    font-size: 14px;
-    line-height: 1;
-    padding: 0;
-    color: #333;
-}
-
-.mermaid-fullscreen-btn:hover {
-    opacity: 100% !important;
-    background: rgba(255, 255, 255, 1);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
-    transform: scale(1.1);
-}
-
-.mermaid-fullscreen-btn.dark-theme {
-    background: rgba(50, 50, 50, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: #e0e0e0;
-}
-
-.mermaid-fullscreen-btn.dark-theme:hover {
-    background: rgba(60, 60, 60, 1);
-    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
-}
-
-.mermaid-fullscreen-modal {
-    display: none;
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 95vw;
-    height: 100vh;
-    background: rgba(255, 255, 255, 0.98);
-    z-index: 9999;
-    padding: 20px;
-    overflow: auto;
-}
-
-.mermaid-fullscreen-modal.dark-theme {
-    background: rgba(0, 0, 0, 0.98);
-}
-
-.mermaid-fullscreen-modal.active {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mermaid-container-fullscreen {
-    position: relative;
-    width: 95vw;
-    height: 90vh;
-    max-width: 95vw;
-    max-height: 90vh;
-    background: white;
-    border-radius: 8px;
-    padding: 20px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-    overflow: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mermaid-container-fullscreen.dark-theme {
-    background: #1a1a1a;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
-}
-
-.mermaid-container-fullscreen pre.mermaid {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mermaid-container-fullscreen .mermaid svg {
-    height: 100% !important;
-    width: 100% !important;
-    cursor: grab;
-}
-
-.mermaid-fullscreen-close {
-    position: fixed !important;
-    top: 20px !important;
-    right: 20px !important;
-    width: 40px;
-    height: 40px;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid rgba(0, 0, 0, 0.2);
-    border-radius: 50%;
-    cursor: pointer;
-    z-index: 10000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-    transition: all 0.2s;
-    font-size: 24px;
-    line-height: 1;
-    color: #333;
-}
-
-.mermaid-fullscreen-close:hover {
-    background: white;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-    transform: scale(1.1);
-}
-
-.mermaid-fullscreen-close.dark-theme {
-    background: rgba(50, 50, 50, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #e0e0e0;
-}
-
-.mermaid-fullscreen-close.dark-theme:hover {
-    background: rgba(60, 60, 60, 1);
-    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
-}
-
-.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
-    display: none !important;
-}`;
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
     document.head.appendChild(fullscreenStyle);
 }
 
@@ -275,6 +111,13 @@ let modalContent = null;
 let previousScrollOffset = [window.scrollX, window.scrollY];
 let _lazyObserver = null;
 let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
 
 // Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
 // so this is safe to call both for the initial batch and for diagrams that
@@ -371,8 +214,10 @@ const runMermaid = async (rerun) => {
                                     el.removeAttribute('data-mermaid-deferred');
                                     // Apply zoom to the now-rendered diagram, matching
                                     // the decoration visible diagrams receive.
-                                    if ("False" === "True") {
-                                        addZoomToSvgs(d3.selectAll(""));
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
                                     }
                                 } catch (e) {
                                     console.error("Mermaid deferred rendering failed:", e);
@@ -393,10 +238,12 @@ const runMermaid = async (rerun) => {
     const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
     const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
 
-    if ("False" === "True") {
-        const mermaids_to_add_zoom = -1 === -1 ? mermaids_active.length : -1;
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
         if(mermaids_to_add_zoom > 0) {
-            var svgs = d3.selectAll("");
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
             // Wait until every active (visible) diagram has rendered. Deferred
             // diagrams are excluded, so a fixed d3_node_count that counts a
             // hidden diagram no longer loops forever waiting for its SVG.
@@ -413,7 +260,7 @@ const runMermaid = async (rerun) => {
     }
 
     // Stop here if not adding fullscreen capability
-    if ("True" !== "True") return;
+    if (!true) return;
 
     if (modal !== null ) {
         // Destroy existing modal
@@ -436,7 +283,7 @@ const runMermaid = async (rerun) => {
     modalContent = modal.querySelector('.mermaid-container-fullscreen');
     const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
 
-    const closeModal = () => {
+    closeModal = () => {
         modal.classList.remove('active');
         modalContent.innerHTML = '';
         document.body.style.overflow = ''
@@ -447,12 +294,6 @@ const runMermaid = async (rerun) => {
     modal.addEventListener('click', (e) => {
         if (e.target === modal) closeModal();
     });
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('active')) {
-            closeModal();
-        }
-    });
-
     document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
         if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
             mermaidDiv.closest('.mermaid-fullscreen-modal')) {
@@ -472,8 +313,8 @@ const runMermaid = async (rerun) => {
         const fullscreenBtn = document.createElement('button');
         fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
         fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
-        fullscreenBtn.textContent = '⛶';
-        fullscreenBtn.style.opacity = '50%';
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
 
         // Calculate dynamic position based on diagram's margin and padding
         const diagramStyle = window.getComputedStyle(mermaidDiv);
@@ -485,7 +326,7 @@ const runMermaid = async (rerun) => {
         fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
 
         fullscreenBtn.addEventListener('click', () => {
-            previousScrollOffset = [window.scroll, window.scrollY];
+            previousScrollOffset = [window.scrollX, window.scrollY];
             const clone = mermaidDiv.cloneNode(true);
             modalContent.innerHTML = '';
             modalContent.appendChild(clone);
@@ -497,9 +338,9 @@ const runMermaid = async (rerun) => {
                 svg.style.width = '100%';
                 svg.style.height = 'auto';
                 svg.style.maxWidth = '100%';
-                svg.style.sdisplay = 'block';
+                svg.style.display = 'block';
 
-                if ("False" === "True") {
+                if (false) {
                     setTimeout(() => {
                         const g = svg.querySelector('g');
                         if (g) {
@@ -522,8 +363,11 @@ const runMermaid = async (rerun) => {
     });
 };
 
+
+
 const load = async () => {
     initStyles();
+
 
     await runMermaid(true);
 
@@ -533,10 +377,8 @@ const load = async () => {
             darkTheme = newDarkTheme;
             console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
             await mermaid.initialize(
-                {...JSON.parse(
-                    `{"startOnLoad": false}`
-                ),
-                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
                 }
             );
             await runMermaid(true);
@@ -561,10 +403,8 @@ const load = async () => {
 
 console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
 mermaid.initialize(
-    {...JSON.parse(
-        `{"startOnLoad": false}`
-    ),
-    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
     }
 );
 
@@ -572,7 +412,7 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/pudl/glue/ferc1_eia';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://docs.catalyst.coop/pudl/available_versions.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -582,6 +422,7 @@ window.runMermaid = runMermaid;</script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
   
@@ -631,7 +472,7 @@ window.runMermaid = runMermaid;</script>
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -655,8 +496,8 @@ window.runMermaid = runMermaid;</script>
       
     
     
-    <img src="../../../_static/catalyst_logo-200x200.png" class="logo__image only-light" alt="PUDL 2023.12.2.dev1585 documentation - Home"/>
-    <img src="../../../_static/catalyst_logo-200x200.png" class="logo__image only-dark pst-js-only" alt="PUDL 2023.12.2.dev1585 documentation - Home"/>
+    <img src="../../../_static/catalyst_logo-200x200.png" class="logo__image only-light" alt="PUDL 2023.12.2.dev1780 documentation - Home"/>
+    <img src="../../../_static/catalyst_logo-200x200.png" class="logo__image only-dark pst-js-only" alt="PUDL 2023.12.2.dev1780 documentation - Home"/>
   
   
 </a></div>
@@ -729,7 +570,7 @@ window.runMermaid = runMermaid;</script>
         <div class="navbar-item navbar-persistent--container">
           
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -740,15 +581,15 @@ window.runMermaid = runMermaid;</script>
         <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -818,7 +659,7 @@ window.runMermaid = runMermaid;</script>
   
     <div class="navbar-persistent--mobile">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -839,7 +680,7 @@ window.runMermaid = runMermaid;</script>
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -895,15 +736,15 @@ window.runMermaid = runMermaid;</script>
           <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -1002,7 +843,7 @@ window.runMermaid = runMermaid;</script>
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -1029,11 +870,11 @@ window.runMermaid = runMermaid;</script>
                 <article class="bd-article">
                   
   <h1>Source code for pudl.glue.ferc1_eia</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Extract and transform glue tables between FERC Form 1 and EIA 860/923.</span>
+<span></span><span class="sd">"""Extract and transform glue tables between FERC Form 1 and EIA 860/923.</span>
 
 <span class="sd">FERC1 and EIA report on many of the same plants and utilities, but have no embedded</span>
 <span class="sd">connection. We have combed through the FERC and EIA plants and utilities to generate</span>
-<span class="sd">id&#39;s which can connect these datasets. The resulting fields in the PUDL tables are</span>
+<span class="sd">id's which can connect these datasets. The resulting fields in the PUDL tables are</span>
 <span class="sd">``plant_id_pudl`` and ``utility_id_pudl``, respectively. This was done by hand in a</span>
 <span class="sd">spreadsheet which is in the ``package_data/glue`` directory. When mapping plants, we</span>
 <span class="sd">considered a plant a co-located collection of electricity generation equipment. If a</span>
@@ -1041,7 +882,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">plant.  This module simply reads in the mapping spreadsheet and converts it to a</span>
 <span class="sd">dictionary of dataframes.</span>
 
-<span class="sd">Because these mappings were done by hand and for every one of FERC Form 1&#39;s thousands of</span>
+<span class="sd">Because these mappings were done by hand and for every one of FERC Form 1's thousands of</span>
 <span class="sd">reported plants, we know there are probably some incorrect or incomplete mappings. If</span>
 <span class="sd">you see a ``plant_id_pudl`` or ``utility_id_pudl`` mapping that you think is incorrect,</span>
 <span class="sd">please open an issue on our Github!</span>
@@ -1050,43 +891,30 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">you need to find a particular plant or utility reliably, you should use its</span>
 <span class="sd">``plant_id_eia``, ``utility_id_eia``, or ``utility_id_ferc1``.</span>
 
-<span class="sd">Another note about these id&#39;s: these id&#39;s map our definition of plants, which is not the</span>
+<span class="sd">Another note about these id's: these id's map our definition of plants, which is not the</span>
 <span class="sd">most granular level of plant unit. The generators are typically the smaller, more</span>
 <span class="sd">interesting unit. FERC does not typically report in units (although it sometimes does),</span>
 <span class="sd">but it does often break up gas units from coal units. EIA reports on the generator and</span>
-<span class="sd">boiler level. When trying to use these PUDL id&#39;s, consider the granularity that you</span>
+<span class="sd">boiler level. When trying to use these PUDL id's, consider the granularity that you</span>
 <span class="sd">desire and the potential implications of using a co-located set of plant infrastructure</span>
 <span class="sd">as an id.</span>
-<span class="sd">&quot;&quot;&quot;</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">importlib.resources</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sqlalchemy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sa</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">dagster</span><span class="w"> </span><span class="kn">import</span> <span class="n">AssetIn</span><span class="p">,</span> <span class="n">Definitions</span><span class="p">,</span> <span class="n">JobDefinition</span><span class="p">,</span> <span class="n">asset</span><span class="p">,</span> <span class="n">define_asset_job</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pudl.helpers</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pudl.logging_helpers</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pudl.dagster.io_managers</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">ferc1_dbf_sqlite_io_manager</span><span class="p">,</span>
-    <span class="n">ferc1_xbrl_sqlite_io_manager</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pudl.dagster.resources</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">global_data_config_resource</span><span class="p">,</span>
-    <span class="n">pudl_paths_resource</span><span class="p">,</span>
-    <span class="n">zenodo_doi_settings_resource</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pudl.extract.ferc1</span><span class="w"> </span><span class="kn">import</span> <span class="n">raw_ferc1_assets</span><span class="p">,</span> <span class="n">raw_ferc1_xbrl__metadata_json</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pudl.helpers</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_parquet_table</span><span class="p">,</span> <span class="n">simplify_strings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pudl</span><span class="w"> </span><span class="kn">import</span> <span class="n">PUDL_PACKAGE_DATA_PATH</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pudl.helpers</span><span class="w"> </span><span class="kn">import</span> <span class="n">simplify_strings</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pudl.metadata.classes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Package</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pudl.metadata.dtypes</span><span class="w"> </span><span class="kn">import</span> <span class="n">apply_pudl_dtypes</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pudl.transform.classes</span><span class="w"> </span><span class="kn">import</span> <span class="n">StringNormalization</span><span class="p">,</span> <span class="n">normalize_strings_multicol</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pudl.transform.ferc1</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">Ferc1AbstractTableTransformer</span><span class="p">,</span>
-    <span class="n">TableIdFerc1</span><span class="p">,</span>
-    <span class="n">_core_ferc1_xbrl__metadata_json</span><span class="p">,</span>
-    <span class="n">ferc1_transform_asset_factory</span><span class="p">,</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pudl.transform.classes</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">InvalidRows</span><span class="p">,</span>
+    <span class="n">StringNormalization</span><span class="p">,</span>
+    <span class="n">normalize_strings_multicol</span><span class="p">,</span>
 <span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pudl.transform.ferc1</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ferc1AbstractTableTransformer</span><span class="p">,</span> <span class="n">TableIdFerc1</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pudl.transform.params.ferc1</span><span class="w"> </span><span class="kn">import</span> <span class="n">FERC1_STRING_NORM</span>
 
 <div class="viewcode-block" id="logger">
@@ -1096,27 +924,21 @@ window.runMermaid = runMermaid;</script>
 
 <div class="viewcode-block" id="PUDL_ID_MAP_XLSX">
 <a class="viewcode-back" href="../../../autoapi/pudl/glue/ferc1_eia/index.html#pudl.glue.ferc1_eia.PUDL_ID_MAP_XLSX">[docs]</a>
-<span class="n">PUDL_ID_MAP_XLSX</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="n">importlib</span><span class="o">.</span><span class="n">resources</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="s2">&quot;pudl.package_data.glue&quot;</span><span class="p">)</span> <span class="o">/</span> <span class="s2">&quot;pudl_id_mapping.xlsx&quot;</span>
-<span class="p">)</span></div>
+<span class="n">PUDL_ID_MAP_XLSX</span> <span class="o">=</span> <span class="n">PUDL_PACKAGE_DATA_PATH</span> <span class="o">/</span> <span class="s2">"glue"</span> <span class="o">/</span> <span class="s2">"pudl_id_mapping.xlsx"</span></div>
 
-<span class="sd">&quot;&quot;&quot;Path to the PUDL ID mapping sheet with the plant map.&quot;&quot;&quot;</span>
+<span class="sd">"""Path to the PUDL ID mapping sheet with the plant map."""</span>
 
 <div class="viewcode-block" id="UTIL_ID_PUDL_MAP_CSV">
 <a class="viewcode-back" href="../../../autoapi/pudl/glue/ferc1_eia/index.html#pudl.glue.ferc1_eia.UTIL_ID_PUDL_MAP_CSV">[docs]</a>
-<span class="n">UTIL_ID_PUDL_MAP_CSV</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="n">importlib</span><span class="o">.</span><span class="n">resources</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="s2">&quot;pudl.package_data.glue&quot;</span><span class="p">)</span> <span class="o">/</span> <span class="s2">&quot;utility_id_pudl.csv&quot;</span>
-<span class="p">)</span></div>
+<span class="n">UTIL_ID_PUDL_MAP_CSV</span> <span class="o">=</span> <span class="n">PUDL_PACKAGE_DATA_PATH</span> <span class="o">/</span> <span class="s2">"glue"</span> <span class="o">/</span> <span class="s2">"utility_id_pudl.csv"</span></div>
 
-<span class="sd">&quot;&quot;&quot;Path to the PUDL utility ID mapping CSV.&quot;&quot;&quot;</span>
+<span class="sd">"""Path to the PUDL utility ID mapping CSV."""</span>
 
 <div class="viewcode-block" id="UTIL_ID_FERC_MAP_CSV">
 <a class="viewcode-back" href="../../../autoapi/pudl/glue/ferc1_eia/index.html#pudl.glue.ferc1_eia.UTIL_ID_FERC_MAP_CSV">[docs]</a>
-<span class="n">UTIL_ID_FERC_MAP_CSV</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="n">importlib</span><span class="o">.</span><span class="n">resources</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="s2">&quot;pudl.package_data.glue&quot;</span><span class="p">)</span> <span class="o">/</span> <span class="s2">&quot;utility_id_ferc1.csv&quot;</span>
-<span class="p">)</span></div>
+<span class="n">UTIL_ID_FERC_MAP_CSV</span> <span class="o">=</span> <span class="n">PUDL_PACKAGE_DATA_PATH</span> <span class="o">/</span> <span class="s2">"glue"</span> <span class="o">/</span> <span class="s2">"utility_id_ferc1.csv"</span></div>
 
-<span class="sd">&quot;&quot;&quot;Path to the PUDL-assign FERC1 utility ID mapping CSV.&quot;&quot;&quot;</span>
+<span class="sd">"""Path to the PUDL-assign FERC1 utility ID mapping CSV."""</span>
 
 <div class="viewcode-block" id="MIN_PLANT_CAPACITY_MW">
 <a class="viewcode-back" href="../../../autoapi/pudl/glue/ferc1_eia/index.html#pudl.glue.ferc1_eia.MIN_PLANT_CAPACITY_MW">[docs]</a>
@@ -1138,32 +960,32 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="get_plant_map">
 <a class="viewcode-back" href="../../../autoapi/pudl/glue/ferc1_eia/index.html#pudl.glue.ferc1_eia.get_plant_map">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_plant_map</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read in the manual FERC to EIA plant mapping data.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Read in the manual FERC to EIA plant mapping data."""</span>
     <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_excel</span><span class="p">(</span>
         <span class="n">PUDL_ID_MAP_XLSX</span><span class="p">,</span>
-        <span class="n">sheet_name</span><span class="o">=</span><span class="s2">&quot;plants_output&quot;</span><span class="p">,</span>
-        <span class="n">na_values</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+        <span class="n">sheet_name</span><span class="o">=</span><span class="s2">"plants_output"</span><span class="p">,</span>
+        <span class="n">na_values</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
         <span class="n">keep_default_na</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">converters</span><span class="o">=</span><span class="p">{</span>
-            <span class="s2">&quot;plant_id_pudl&quot;</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-            <span class="s2">&quot;plant_name_pudl&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-            <span class="s2">&quot;utility_id_ferc1&quot;</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-            <span class="s2">&quot;utility_name_ferc1&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-            <span class="s2">&quot;plant_name_ferc1&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-            <span class="s2">&quot;plant_id_eia&quot;</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-            <span class="s2">&quot;plant_name_eia&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-            <span class="s2">&quot;utility_name_eia&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-            <span class="s2">&quot;utility_id_eia&quot;</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+            <span class="s2">"plant_id_pudl"</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+            <span class="s2">"plant_name_pudl"</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+            <span class="s2">"utility_id_ferc1"</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+            <span class="s2">"utility_name_ferc1"</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+            <span class="s2">"plant_name_ferc1"</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+            <span class="s2">"plant_id_eia"</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+            <span class="s2">"plant_name_eia"</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+            <span class="s2">"utility_name_eia"</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+            <span class="s2">"utility_id_eia"</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
         <span class="p">},</span>
-        <span class="n">engine</span><span class="o">=</span><span class="s2">&quot;calamine&quot;</span><span class="p">,</span>
+        <span class="n">engine</span><span class="o">=</span><span class="s2">"calamine"</span><span class="p">,</span>
     <span class="p">)</span><span class="o">.</span><span class="n">pipe</span><span class="p">(</span>
         <span class="n">simplify_strings</span><span class="p">,</span>
         <span class="p">[</span>
-            <span class="s2">&quot;plant_name_pudl&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;plant_name_ferc1&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;plant_name_eia&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;utility_name_ferc1&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;utility_name_eia&quot;</span><span class="p">,</span>
+            <span class="s2">"plant_name_pudl"</span><span class="p">,</span>
+            <span class="s2">"plant_name_ferc1"</span><span class="p">,</span>
+            <span class="s2">"plant_name_eia"</span><span class="p">,</span>
+            <span class="s2">"utility_name_ferc1"</span><span class="p">,</span>
+            <span class="s2">"utility_name_eia"</span><span class="p">,</span>
         <span class="p">],</span>
     <span class="p">)</span></div>
 
@@ -1172,7 +994,7 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="get_utility_map_pudl">
 <a class="viewcode-back" href="../../../autoapi/pudl/glue/ferc1_eia/index.html#pudl.glue.ferc1_eia.get_utility_map_pudl">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_utility_map_pudl</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read in the manual FERC to EIA utility mapping data.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Read in the manual FERC to EIA utility mapping data."""</span>
     <span class="n">utility_map</span> <span class="o">=</span> <span class="p">(</span>
         <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">UTIL_ID_PUDL_MAP_CSV</span><span class="p">)</span>
         <span class="o">.</span><span class="n">convert_dtypes</span><span class="p">()</span>
@@ -1182,17 +1004,17 @@ window.runMermaid = runMermaid;</script>
     <span class="p">)</span>
 
     <span class="c1"># Ensure that none of the utility IDs are mapped to more than one unique PUDL ID</span>
-    <span class="n">duplicated_ferc_ids</span> <span class="o">=</span> <span class="n">utility_map</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;utility_id_ferc1&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
-        <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">&quot;utility_id_pudl&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">x</span><span class="p">[</span><span class="s2">&quot;utility_id_pudl&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
+    <span class="n">duplicated_ferc_ids</span> <span class="o">=</span> <span class="n">utility_map</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"utility_id_ferc1"</span><span class="p">)</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+        <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"utility_id_pudl"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">x</span><span class="p">[</span><span class="s2">"utility_id_pudl"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
     <span class="p">)</span>
-    <span class="n">duplicated_eia_ids</span> <span class="o">=</span> <span class="n">utility_map</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;utility_id_eia&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
-        <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">&quot;utility_id_pudl&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">x</span><span class="p">[</span><span class="s2">&quot;utility_id_pudl&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
+    <span class="n">duplicated_eia_ids</span> <span class="o">=</span> <span class="n">utility_map</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"utility_id_eia"</span><span class="p">)</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+        <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"utility_id_pudl"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">x</span><span class="p">[</span><span class="s2">"utility_id_pudl"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
     <span class="p">)</span>
     <span class="k">assert</span> <span class="n">duplicated_ferc_ids</span><span class="o">.</span><span class="n">empty</span><span class="p">,</span> <span class="p">(</span>
-        <span class="sa">f</span><span class="s2">&quot;Expected each FERC ID to be assigned to only one utility ID PUDL, instead found:</span><span class="se">\n</span><span class="si">{</span><span class="n">duplicated_ferc_ids</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="sa">f</span><span class="s2">"Expected each FERC ID to be assigned to only one utility ID PUDL, instead found:</span><span class="se">\n</span><span class="si">{</span><span class="n">duplicated_ferc_ids</span><span class="si">}</span><span class="s2">"</span>
     <span class="p">)</span>
     <span class="k">assert</span> <span class="n">duplicated_eia_ids</span><span class="o">.</span><span class="n">empty</span><span class="p">,</span> <span class="p">(</span>
-        <span class="sa">f</span><span class="s2">&quot;Expected each EIA ID to be assigned to only one utility ID PUDL, instead found:</span><span class="se">\n</span><span class="si">{</span><span class="n">duplicated_eia_ids</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="sa">f</span><span class="s2">"Expected each EIA ID to be assigned to only one utility ID PUDL, instead found:</span><span class="se">\n</span><span class="si">{</span><span class="n">duplicated_eia_ids</span><span class="si">}</span><span class="s2">"</span>
     <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">utility_map</span></div>
@@ -1202,7 +1024,7 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="get_utility_map_ferc1">
 <a class="viewcode-back" href="../../../autoapi/pudl/glue/ferc1_eia/index.html#pudl.glue.ferc1_eia.get_utility_map_ferc1">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_utility_map_ferc1</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read in the manual XBRL to DBF FERC1 utility mapping data.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Read in the manual XBRL to DBF FERC1 utility mapping data."""</span>
     <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">UTIL_ID_FERC_MAP_CSV</span><span class="p">)</span><span class="o">.</span><span class="n">convert_dtypes</span><span class="p">()</span></div>
 
 
@@ -1210,7 +1032,7 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="get_mapped_plants_eia">
 <a class="viewcode-back" href="../../../autoapi/pudl/glue/ferc1_eia/index.html#pudl.glue.ferc1_eia.get_mapped_plants_eia">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_mapped_plants_eia</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get a list of all EIA plants that have been assigned PUDL Plant IDs.</span>
+<span class="w">    </span><span class="sd">"""Get a list of all EIA plants that have been assigned PUDL Plant IDs.</span>
 
 <span class="sd">    Read in the list of already mapped EIA plants from the FERC 1 / EIA plant</span>
 <span class="sd">    and utility mapping spreadsheet kept in the package_data.</span>
@@ -1219,14 +1041,14 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        A DataFrame listing the plant_id_eia and plant_name_eia values for every EIA</span>
 <span class="sd">        plant which has already been assigned a PUDL Plant ID.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">mapped_plants_eia</span> <span class="o">=</span> <span class="p">(</span>
         <span class="n">get_plant_map</span><span class="p">()</span>
-        <span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">[</span><span class="s2">&quot;plant_id_eia&quot;</span><span class="p">,</span> <span class="s2">&quot;plant_name_eia&quot;</span><span class="p">]]</span>
-        <span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;plant_id_eia&quot;</span><span class="p">])</span>
-        <span class="o">.</span><span class="n">astype</span><span class="p">({</span><span class="s2">&quot;plant_id_eia&quot;</span><span class="p">:</span> <span class="nb">int</span><span class="p">})</span>
-        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="s2">&quot;plant_id_eia&quot;</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;plant_id_eia&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">[</span><span class="s2">"plant_id_eia"</span><span class="p">,</span> <span class="s2">"plant_name_eia"</span><span class="p">]]</span>
+        <span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"plant_id_eia"</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">astype</span><span class="p">({</span><span class="s2">"plant_id_eia"</span><span class="p">:</span> <span class="nb">int</span><span class="p">})</span>
+        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="s2">"plant_id_eia"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"plant_id_eia"</span><span class="p">)</span>
     <span class="p">)</span>
     <span class="k">return</span> <span class="n">mapped_plants_eia</span></div>
 
@@ -1238,23 +1060,23 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="get_util_ids_ferc1_raw_xbrl">
 <a class="viewcode-back" href="../../../autoapi/pudl/glue/ferc1_eia/index.html#pudl.glue.ferc1_eia.get_util_ids_ferc1_raw_xbrl">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_util_ids_ferc1_raw_xbrl</span><span class="p">(</span><span class="n">ferc1_engine_xbrl</span><span class="p">:</span> <span class="n">sa</span><span class="o">.</span><span class="n">Engine</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Grab the utility ids (reported as `entity_id`) in the FERC1 XBRL database.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Grab the utility ids (reported as `entity_id`) in the FERC1 XBRL database."""</span>
     <span class="n">all_utils_ferc1_xbrl</span> <span class="o">=</span> <span class="p">(</span>
         <span class="n">pd</span><span class="o">.</span><span class="n">read_sql</span><span class="p">(</span>
-            <span class="s2">&quot;SELECT entity_id, respondent_legal_name FROM identification_001_duration&quot;</span><span class="p">,</span>
+            <span class="s2">"SELECT entity_id, respondent_legal_name FROM identification_001_duration"</span><span class="p">,</span>
             <span class="n">ferc1_engine_xbrl</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="o">.</span><span class="n">rename</span><span class="p">(</span>
             <span class="n">columns</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">&quot;entity_id&quot;</span><span class="p">:</span> <span class="s2">&quot;utility_id_ferc1_xbrl&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;respondent_legal_name&quot;</span><span class="p">:</span> <span class="s2">&quot;utility_name_ferc1&quot;</span><span class="p">,</span>
+                <span class="s2">"entity_id"</span><span class="p">:</span> <span class="s2">"utility_id_ferc1_xbrl"</span><span class="p">,</span>
+                <span class="s2">"respondent_legal_name"</span><span class="p">:</span> <span class="s2">"utility_name_ferc1"</span><span class="p">,</span>
             <span class="p">}</span>
         <span class="p">)</span>
         <span class="o">.</span><span class="n">pipe</span><span class="p">(</span>
             <span class="n">normalize_strings_multicol</span><span class="p">,</span>
-            <span class="p">{</span><span class="s2">&quot;utility_name_ferc1&quot;</span><span class="p">:</span> <span class="n">StringNormalization</span><span class="p">(</span><span class="o">**</span><span class="n">FERC1_STRING_NORM</span><span class="p">)},</span>
+            <span class="p">{</span><span class="s2">"utility_name_ferc1"</span><span class="p">:</span> <span class="n">StringNormalization</span><span class="p">(</span><span class="o">**</span><span class="n">FERC1_STRING_NORM</span><span class="p">)},</span>
         <span class="p">)</span>
-        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;utility_id_ferc1_xbrl&quot;</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"utility_id_ferc1_xbrl"</span><span class="p">])</span>
     <span class="p">)</span>
     <span class="k">return</span> <span class="n">all_utils_ferc1_xbrl</span></div>
 
@@ -1263,21 +1085,21 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="get_util_ids_ferc1_raw_dbf">
 <a class="viewcode-back" href="../../../autoapi/pudl/glue/ferc1_eia/index.html#pudl.glue.ferc1_eia.get_util_ids_ferc1_raw_dbf">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_util_ids_ferc1_raw_dbf</span><span class="p">(</span><span class="n">ferc1_engine_dbf</span><span class="p">:</span> <span class="n">sa</span><span class="o">.</span><span class="n">Engine</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Grab the utility ids (reported as `respondent_id`) in the FERC1 DBF database.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Grab the utility ids (reported as `respondent_id`) in the FERC1 DBF database."""</span>
     <span class="n">all_utils_ferc1_dbf</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">pd</span><span class="o">.</span><span class="n">read_sql_table</span><span class="p">(</span><span class="s2">&quot;f1_respondent_id&quot;</span><span class="p">,</span> <span class="n">ferc1_engine_dbf</span><span class="p">)</span>
+        <span class="n">pd</span><span class="o">.</span><span class="n">read_sql_table</span><span class="p">(</span><span class="s2">"f1_respondent_id"</span><span class="p">,</span> <span class="n">ferc1_engine_dbf</span><span class="p">)</span>
         <span class="o">.</span><span class="n">rename</span><span class="p">(</span>
             <span class="n">columns</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">&quot;respondent_id&quot;</span><span class="p">:</span> <span class="s2">&quot;utility_id_ferc1_dbf&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;respondent_name&quot;</span><span class="p">:</span> <span class="s2">&quot;utility_name_ferc1&quot;</span><span class="p">,</span>
+                <span class="s2">"respondent_id"</span><span class="p">:</span> <span class="s2">"utility_id_ferc1_dbf"</span><span class="p">,</span>
+                <span class="s2">"respondent_name"</span><span class="p">:</span> <span class="s2">"utility_name_ferc1"</span><span class="p">,</span>
             <span class="p">}</span>
         <span class="p">)</span>
         <span class="o">.</span><span class="n">pipe</span><span class="p">(</span>
             <span class="n">normalize_strings_multicol</span><span class="p">,</span>
-            <span class="p">{</span><span class="s2">&quot;utility_name_ferc1&quot;</span><span class="p">:</span> <span class="n">StringNormalization</span><span class="p">(</span><span class="o">**</span><span class="n">FERC1_STRING_NORM</span><span class="p">)},</span>
+            <span class="p">{</span><span class="s2">"utility_name_ferc1"</span><span class="p">:</span> <span class="n">StringNormalization</span><span class="p">(</span><span class="o">**</span><span class="n">FERC1_STRING_NORM</span><span class="p">)},</span>
         <span class="p">)</span>
-        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;utility_id_ferc1_dbf&quot;</span><span class="p">])</span>
-        <span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">[</span><span class="s2">&quot;utility_id_ferc1_dbf&quot;</span><span class="p">,</span> <span class="s2">&quot;utility_name_ferc1&quot;</span><span class="p">]]</span>
+        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"utility_id_ferc1_dbf"</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">[</span><span class="s2">"utility_id_ferc1_dbf"</span><span class="p">,</span> <span class="s2">"utility_name_ferc1"</span><span class="p">]]</span>
     <span class="p">)</span>
     <span class="k">return</span> <span class="n">all_utils_ferc1_dbf</span></div>
 
@@ -1286,13 +1108,13 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="GenericPlantFerc1TableTransformer">
 <a class="viewcode-back" href="../../../autoapi/pudl/glue/ferc1_eia/index.html#pudl.glue.ferc1_eia.GenericPlantFerc1TableTransformer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">GenericPlantFerc1TableTransformer</span><span class="p">(</span><span class="n">Ferc1AbstractTableTransformer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Generic plant table transformer.</span>
+<span class="w">    </span><span class="sd">"""Generic plant table transformer.</span>
 
 <span class="sd">    Intended for use in compiling all plant names for manual ID mapping.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">table_id</span><span class="p">:</span> <span class="n">TableIdFerc1</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize generic table transformer with table_id.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Initialize generic table transformer with table_id."""</span>
 <div class="viewcode-block" id="GenericPlantFerc1TableTransformer.table_id">
 <a class="viewcode-back" href="../../../autoapi/pudl/glue/ferc1_eia/index.html#pudl.glue.ferc1_eia.GenericPlantFerc1TableTransformer.table_id">[docs]</a>
         <span class="bp">self</span><span class="o">.</span><span class="n">table_id</span> <span class="o">=</span> <span class="n">table_id</span></div>
@@ -1306,14 +1128,14 @@ window.runMermaid = runMermaid;</script>
         <span class="n">raw_dbf_dfs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">],</span>
         <span class="n">raw_xbrl_dfs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">],</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Only apply the generic :meth:``transform_start``.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Only apply the generic :meth:``transform_start``."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">transform_start</span><span class="p">(</span><span class="n">raw_dbf_dfs</span><span class="p">,</span> <span class="n">raw_xbrl_dfs</span><span class="p">)</span><span class="o">.</span><span class="n">pipe</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">transform_main</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="GenericPlantFerc1TableTransformer.transform_main">
 <a class="viewcode-back" href="../../../autoapi/pudl/glue/ferc1_eia/index.html#pudl.glue.ferc1_eia.GenericPlantFerc1TableTransformer.transform_main">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">transform_main</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Basic name normalization and dropping of invalid rows.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Basic name normalization and dropping of invalid rows."""</span>
         <span class="k">return</span> <span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">normalize_strings</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
             <span class="o">.</span><span class="n">pipe</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">drop_invalid_rows</span><span class="p">)</span>
@@ -1323,19 +1145,21 @@ window.runMermaid = runMermaid;</script>
 
 <div class="viewcode-block" id="GenericPlantFerc1TableTransformer.drop_invalid_rows">
 <a class="viewcode-back" href="../../../autoapi/pudl/glue/ferc1_eia/index.html#pudl.glue.ferc1_eia.GenericPlantFerc1TableTransformer.drop_invalid_rows">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">drop_invalid_rows</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Add required valid columns before running standard drop_invalid_rows.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">drop_invalid_rows</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">params</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">InvalidRows</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Add required valid columns before running standard drop_invalid_rows.</span>
 
-<span class="sd">        This parent classes&#39; method drops the whole df if all of the</span>
-<span class="sd">        ``require_valid_columns`` don&#39;t exist in the df. For the glue tests only, we add</span>
+<span class="sd">        This parent classes' method drops the whole df if all of the</span>
+<span class="sd">        ``require_valid_columns`` don't exist in the df. For the glue tests only, we add</span>
 <span class="sd">        in empty required columns because we know that the real ETL adds columns during</span>
 <span class="sd">        the full transform step.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">params</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">params</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">drop_invalid_rows</span>
         <span class="c1"># ensure the required columns are actually in the df</span>
         <span class="n">list_of_lists_of_required_valid_cols</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="n">param</span><span class="o">.</span><span class="n">required_valid_cols</span>
-            <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">drop_invalid_rows</span>
-            <span class="k">if</span> <span class="n">param</span><span class="o">.</span><span class="n">required_valid_cols</span>
+            <span class="n">param</span><span class="o">.</span><span class="n">required_valid_cols</span> <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">params</span> <span class="k">if</span> <span class="n">param</span><span class="o">.</span><span class="n">required_valid_cols</span>
         <span class="p">]</span>
         <span class="n">required_valid_cols</span> <span class="o">=</span> <span class="n">pudl</span><span class="o">.</span><span class="n">helpers</span><span class="o">.</span><span class="n">dedupe_n_flatten_list_of_lists</span><span class="p">(</span>
             <span class="n">list_of_lists_of_required_valid_cols</span>
@@ -1344,97 +1168,76 @@ window.runMermaid = runMermaid;</script>
             <span class="n">missing_required_cols</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">required_valid_cols</span><span class="p">)</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">missing_required_cols</span><span class="p">:</span>
                 <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">table_id</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">: Found required columns for &quot;</span>
-                    <span class="s2">&quot;`drop_invalid_rows`. Adding empty columns for: &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">missing_required_cols</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">table_id</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">: Found required columns for "</span>
+                    <span class="s2">"`drop_invalid_rows`. Adding empty columns for: "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">missing_required_cols</span><span class="si">}</span><span class="s2">"</span>
                 <span class="p">)</span>
                 <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="nb">list</span><span class="p">(</span><span class="n">missing_required_cols</span><span class="p">)]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">NA</span>
-        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">drop_invalid_rows</span><span class="p">(</span><span class="n">df</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">drop_invalid_rows</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">params</span><span class="p">)</span></div>
 </div>
 
 
 
-<div class="viewcode-block" id="get_plants_ferc1_raw_job">
-<a class="viewcode-back" href="../../../autoapi/pudl/glue/ferc1_eia/index.html#pudl.glue.ferc1_eia.get_plants_ferc1_raw_job">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">get_plants_ferc1_raw_job</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">JobDefinition</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Pull all plants in the FERC Form 1 DBF and XBRL DB for given years.</span>
+<div class="viewcode-block" id="GENERIC_FERC1_PLANT_TABLES">
+<a class="viewcode-back" href="../../../autoapi/pudl/glue/ferc1_eia/index.html#pudl.glue.ferc1_eia.GENERIC_FERC1_PLANT_TABLES">[docs]</a>
+<span class="n">GENERIC_FERC1_PLANT_TABLES</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"core_ferc1__yearly_hydroelectric_plants_sched406"</span><span class="p">,</span>
+    <span class="s2">"core_ferc1__yearly_small_plants_sched410"</span><span class="p">,</span>
+    <span class="s2">"core_ferc1__yearly_pumped_storage_plants_sched408"</span><span class="p">,</span>
+    <span class="s2">"core_ferc1__yearly_steam_plants_sched402"</span><span class="p">,</span>
+    <span class="s2">"core_ferc1__yearly_steam_plants_fuel_sched402"</span><span class="p">,</span>  <span class="c1"># bc it has plants/is associated w/ the steam table</span>
+<span class="p">)</span></div>
 
-<span class="sd">    This job expects ferc1_dbf.sqlite and ferc_xbrl.sqlite databases to be populated.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">plant_tables</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="s2">&quot;core_ferc1__yearly_hydroelectric_plants_sched406&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;core_ferc1__yearly_small_plants_sched410&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;core_ferc1__yearly_pumped_storage_plants_sched408&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;core_ferc1__yearly_steam_plants_sched402&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;core_ferc1__yearly_steam_plants_fuel_sched402&quot;</span><span class="p">,</span>  <span class="c1"># bc it has plants/is associated w/ the steam table</span>
-    <span class="p">]</span>
+<span class="sd">"""FERC1 tables used to compile the full raw list of FERC1 plants for ID mapping.</span>
 
-    <span class="nd">@asset</span><span class="p">(</span><span class="n">ins</span><span class="o">=</span><span class="p">{</span><span class="n">table_name</span><span class="p">:</span> <span class="n">AssetIn</span><span class="p">()</span> <span class="k">for</span> <span class="n">table_name</span> <span class="ow">in</span> <span class="n">plant_tables</span><span class="p">})</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">plants_ferc1_raw</span><span class="p">(</span><span class="o">**</span><span class="n">transformed_plant_tables</span><span class="p">):</span>
-        <span class="n">plant_dfs</span> <span class="o">=</span> <span class="n">transformed_plant_tables</span><span class="o">.</span><span class="n">values</span><span class="p">()</span>
-        <span class="n">all_plants</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">plant_dfs</span><span class="p">)</span>
-        <span class="c1"># add the utility_name_ferc1</span>
-        <span class="n">util_map</span> <span class="o">=</span> <span class="n">get_utility_map_pudl</span><span class="p">()</span>
-        <span class="n">unique_utils_ferc1</span> <span class="o">=</span> <span class="n">util_map</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
-            <span class="n">util_map</span><span class="o">.</span><span class="n">utility_id_ferc1</span><span class="o">.</span><span class="n">notnull</span><span class="p">(),</span>
-            <span class="p">[</span><span class="s2">&quot;utility_id_ferc1&quot;</span><span class="p">,</span> <span class="s2">&quot;utility_name_ferc1&quot;</span><span class="p">],</span>
-        <span class="p">]</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;utility_id_ferc1&quot;</span><span class="p">])</span>
-        <span class="n">all_plants</span> <span class="o">=</span> <span class="n">all_plants</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
-            <span class="n">unique_utils_ferc1</span><span class="p">,</span>
-            <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;utility_id_ferc1&quot;</span><span class="p">],</span>
-            <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">,</span>
-            <span class="n">validate</span><span class="o">=</span><span class="s2">&quot;m:1&quot;</span><span class="p">,</span>
-        <span class="p">)</span>
-        <span class="c1"># grab the most recent plant record</span>
-        <span class="n">all_plants</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">all_plants</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">&quot;report_year&quot;</span><span class="p">],</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-            <span class="o">.</span><span class="n">loc</span><span class="p">[</span>
-                <span class="p">:,</span>
-                <span class="p">[</span>
-                    <span class="s2">&quot;utility_id_ferc1&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;utility_name_ferc1&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;plant_name_ferc1&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;utility_id_ferc1_dbf&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;utility_id_ferc1_xbrl&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;capacity_mw&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;report_year&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;plant_table&quot;</span><span class="p">,</span>
-                <span class="p">],</span>
-            <span class="p">]</span>
-            <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">([</span><span class="s2">&quot;utility_id_ferc1&quot;</span><span class="p">,</span> <span class="s2">&quot;plant_name_ferc1&quot;</span><span class="p">])</span>
-            <span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">&quot;utility_id_ferc1&quot;</span><span class="p">,</span> <span class="s2">&quot;plant_name_ferc1&quot;</span><span class="p">])</span>
-        <span class="p">)</span>
-        <span class="k">return</span> <span class="n">all_plants</span>
+<span class="sd">Transformed using :class:`GenericPlantFerc1TableTransformer` rather than the real</span>
+<span class="sd">per-table transformers, since plants that haven't been manually assigned a</span>
+<span class="sd">``plant_id_pudl`` yet would otherwise fail the real transformers' FK/validity checks.</span>
+<span class="sd">"""</span>
 
-    <span class="n">transform_assets</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="n">ferc1_transform_asset_factory</span><span class="p">(</span>
-            <span class="n">table_name</span><span class="p">,</span>
-            <span class="n">GenericPlantFerc1TableTransformer</span><span class="p">,</span>
-            <span class="n">io_manager_key</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-            <span class="n">convert_dtypes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-            <span class="n">generic</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="p">)</span>
-        <span class="k">for</span> <span class="n">table_name</span> <span class="ow">in</span> <span class="n">plant_tables</span>
-    <span class="p">]</span>
 
-    <span class="n">defs</span> <span class="o">=</span> <span class="n">Definitions</span><span class="p">(</span>
-        <span class="n">assets</span><span class="o">=</span><span class="n">transform_assets</span>
-        <span class="o">+</span> <span class="n">raw_ferc1_assets</span>
-        <span class="o">+</span> <span class="p">[</span>
-            <span class="n">plants_ferc1_raw</span><span class="p">,</span>
-            <span class="n">raw_ferc1_xbrl__metadata_json</span><span class="p">,</span>
-            <span class="n">_core_ferc1_xbrl__metadata_json</span><span class="p">,</span>
-        <span class="p">],</span>
-        <span class="n">resources</span><span class="o">=</span><span class="p">{</span>
-            <span class="s2">&quot;ferc1_dbf_sqlite_io_manager&quot;</span><span class="p">:</span> <span class="n">ferc1_dbf_sqlite_io_manager</span><span class="p">,</span>
-            <span class="s2">&quot;ferc1_xbrl_sqlite_io_manager&quot;</span><span class="p">:</span> <span class="n">ferc1_xbrl_sqlite_io_manager</span><span class="p">,</span>
-            <span class="s2">&quot;global_data_config&quot;</span><span class="p">:</span> <span class="n">global_data_config_resource</span><span class="p">,</span>
-            <span class="s2">&quot;pudl_paths&quot;</span><span class="p">:</span> <span class="n">pudl_paths_resource</span><span class="p">,</span>
-            <span class="s2">&quot;zenodo_dois&quot;</span><span class="p">:</span> <span class="n">zenodo_doi_settings_resource</span><span class="p">,</span>
-        <span class="p">},</span>
-        <span class="n">jobs</span><span class="o">=</span><span class="p">[</span><span class="n">define_asset_job</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;get_plants_ferc1_raw&quot;</span><span class="p">)],</span>
+<div class="viewcode-block" id="compile_plants_ferc1_raw">
+<a class="viewcode-back" href="../../../autoapi/pudl/glue/ferc1_eia/index.html#pudl.glue.ferc1_eia.compile_plants_ferc1_raw">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">compile_plants_ferc1_raw</span><span class="p">(</span><span class="n">plant_dfs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Compile a full list of raw FERC1 plants for manual ID mapping.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        plant_dfs: one dataframe per table in :data:`GENERIC_FERC1_PLANT_TABLES`,</span>
+<span class="sd">            each produced by :class:`GenericPlantFerc1TableTransformer`.</span>
+<span class="sd">    """</span>
+    <span class="n">all_plants</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">plant_dfs</span><span class="p">)</span>
+    <span class="c1"># add the utility_name_ferc1</span>
+    <span class="n">util_map</span> <span class="o">=</span> <span class="n">get_utility_map_pudl</span><span class="p">()</span>
+    <span class="n">unique_utils_ferc1</span> <span class="o">=</span> <span class="n">util_map</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
+        <span class="n">util_map</span><span class="o">.</span><span class="n">utility_id_ferc1</span><span class="o">.</span><span class="n">notnull</span><span class="p">(),</span>
+        <span class="p">[</span><span class="s2">"utility_id_ferc1"</span><span class="p">,</span> <span class="s2">"utility_name_ferc1"</span><span class="p">],</span>
+    <span class="p">]</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"utility_id_ferc1"</span><span class="p">])</span>
+    <span class="n">all_plants</span> <span class="o">=</span> <span class="n">all_plants</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
+        <span class="n">unique_utils_ferc1</span><span class="p">,</span>
+        <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"utility_id_ferc1"</span><span class="p">],</span>
+        <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span>
+        <span class="n">validate</span><span class="o">=</span><span class="s2">"m:1"</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="k">return</span> <span class="n">defs</span><span class="o">.</span><span class="n">resolve_job_def</span><span class="p">(</span><span class="s2">&quot;get_plants_ferc1_raw&quot;</span><span class="p">)</span></div>
+    <span class="c1"># grab the most recent plant record</span>
+    <span class="n">all_plants</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">all_plants</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">"report_year"</span><span class="p">],</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">loc</span><span class="p">[</span>
+            <span class="p">:,</span>
+            <span class="p">[</span>
+                <span class="s2">"utility_id_ferc1"</span><span class="p">,</span>
+                <span class="s2">"utility_name_ferc1"</span><span class="p">,</span>
+                <span class="s2">"plant_name_ferc1"</span><span class="p">,</span>
+                <span class="s2">"utility_id_ferc1_dbf"</span><span class="p">,</span>
+                <span class="s2">"utility_id_ferc1_xbrl"</span><span class="p">,</span>
+                <span class="s2">"capacity_mw"</span><span class="p">,</span>
+                <span class="s2">"report_year"</span><span class="p">,</span>
+                <span class="s2">"plant_table"</span><span class="p">,</span>
+            <span class="p">],</span>
+        <span class="p">]</span>
+        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">([</span><span class="s2">"utility_id_ferc1"</span><span class="p">,</span> <span class="s2">"plant_name_ferc1"</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">"utility_id_ferc1"</span><span class="p">,</span> <span class="s2">"plant_name_ferc1"</span><span class="p">])</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">all_plants</span></div>
 
 
 
@@ -1448,7 +1251,7 @@ window.runMermaid = runMermaid;</script>
     <span class="n">ids_right</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="n">id_cols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Identify IDs that are missing from the left df but show up in the right df.</span>
+<span class="w">    </span><span class="sd">"""Identify IDs that are missing from the left df but show up in the right df.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        ids_left: table which contains ``id_cols`` to be used as left table in join.</span>
@@ -1458,7 +1261,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    Return:</span>
 <span class="sd">        index of unique values in ``id_cols`` that exist in ``ids_right`` but not</span>
 <span class="sd">        ``ids_left``.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">ids_left</span> <span class="o">=</span> <span class="n">ids_left</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="n">id_cols</span><span class="p">)</span>
     <span class="n">ids_right</span> <span class="o">=</span> <span class="n">ids_right</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="n">id_cols</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">ids_right</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">ids_left</span><span class="o">.</span><span class="n">index</span><span class="p">)</span></div>
@@ -1470,7 +1273,7 @@ window.runMermaid = runMermaid;</script>
 <span class="k">def</span><span class="w"> </span><span class="nf">label_missing_ids_for_manual_mapping</span><span class="p">(</span>
     <span class="n">missing_ids</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">,</span> <span class="n">label_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Label unmapped IDs for manual mapping.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Label unmapped IDs for manual mapping."""</span>
     <span class="c1"># the index name for single indexes are accessed differently than for multi-indexes</span>
     <span class="k">return</span> <span class="n">label_df</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="n">missing_ids</span><span class="o">.</span><span class="n">name</span> <span class="ow">or</span> <span class="n">missing_ids</span><span class="o">.</span><span class="n">names</span><span class="p">)</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">missing_ids</span><span class="p">]</span></div>
 
@@ -1482,37 +1285,37 @@ window.runMermaid = runMermaid;</script>
     <span class="n">out_eia__yearly_plants</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="n">out_eia__yearly_generators</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Label plants with columns helpful in manual mapping.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Label plants with columns helpful in manual mapping."""</span>
     <span class="c1"># generator table for capacity</span>
     <span class="n">plant_capacity</span> <span class="o">=</span> <span class="p">(</span>
         <span class="n">out_eia__yearly_generators</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span>
-            <span class="p">[</span><span class="s2">&quot;plant_id_eia&quot;</span><span class="p">,</span> <span class="s2">&quot;report_date&quot;</span><span class="p">],</span> <span class="n">as_index</span><span class="o">=</span><span class="kc">False</span>
-        <span class="p">)[[</span><span class="s2">&quot;capacity_mw&quot;</span><span class="p">]]</span>
+            <span class="p">[</span><span class="s2">"plant_id_eia"</span><span class="p">,</span> <span class="s2">"report_date"</span><span class="p">],</span> <span class="n">as_index</span><span class="o">=</span><span class="kc">False</span>
+        <span class="p">)[[</span><span class="s2">"capacity_mw"</span><span class="p">]]</span>
         <span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">min_count</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">pipe</span><span class="p">(</span><span class="n">apply_pudl_dtypes</span><span class="p">,</span> <span class="n">field_namespace</span><span class="o">=</span><span class="s2">&quot;eia&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">pipe</span><span class="p">(</span><span class="n">apply_pudl_dtypes</span><span class="p">,</span> <span class="n">field_namespace</span><span class="o">=</span><span class="s2">"eia"</span><span class="p">)</span>
     <span class="p">)</span>
     <span class="n">plants_w_capacity</span> <span class="o">=</span> <span class="p">(</span>
         <span class="n">out_eia__yearly_plants</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
             <span class="n">plant_capacity</span><span class="p">,</span>
-            <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;plant_id_eia&quot;</span><span class="p">,</span> <span class="s2">&quot;report_date&quot;</span><span class="p">],</span>
-            <span class="n">how</span><span class="o">=</span><span class="s2">&quot;outer&quot;</span><span class="p">,</span>
-            <span class="n">validate</span><span class="o">=</span><span class="s2">&quot;1:1&quot;</span><span class="p">,</span>
+            <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"plant_id_eia"</span><span class="p">,</span> <span class="s2">"report_date"</span><span class="p">],</span>
+            <span class="n">how</span><span class="o">=</span><span class="s2">"outer"</span><span class="p">,</span>
+            <span class="n">validate</span><span class="o">=</span><span class="s2">"1:1"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">link_to_ferc1</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">capacity_mw</span> <span class="o">&gt;=</span> <span class="n">MIN_PLANT_CAPACITY_MW</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">&quot;report_date&quot;</span><span class="p">],</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">"report_date"</span><span class="p">],</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="o">.</span><span class="n">loc</span><span class="p">[</span>
             <span class="p">:,</span>
             <span class="p">[</span>
-                <span class="s2">&quot;plant_id_eia&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;plant_name_eia&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;utility_id_eia&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;utility_name_eia&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;link_to_ferc1&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;state&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;capacity_mw&quot;</span><span class="p">,</span>
+                <span class="s2">"plant_id_eia"</span><span class="p">,</span>
+                <span class="s2">"plant_name_eia"</span><span class="p">,</span>
+                <span class="s2">"utility_id_eia"</span><span class="p">,</span>
+                <span class="s2">"utility_name_eia"</span><span class="p">,</span>
+                <span class="s2">"link_to_ferc1"</span><span class="p">,</span>
+                <span class="s2">"state"</span><span class="p">,</span>
+                <span class="s2">"capacity_mw"</span><span class="p">,</span>
             <span class="p">],</span>
         <span class="p">]</span>
-        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;plant_id_eia&quot;</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"plant_id_eia"</span><span class="p">])</span>
     <span class="p">)</span>
     <span class="k">return</span> <span class="n">plants_w_capacity</span></div>
 
@@ -1524,9 +1327,9 @@ window.runMermaid = runMermaid;</script>
     <span class="n">core_pudl__assn_ferc1_dbf_pudl_utilities</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="n">util_ids_ferc1_raw_dbf</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get the DBF FERC1 utilities with their names.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Get the DBF FERC1 utilities with their names."""</span>
     <span class="k">return</span> <span class="n">core_pudl__assn_ferc1_dbf_pudl_utilities</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
-        <span class="n">util_ids_ferc1_raw_dbf</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;outer&quot;</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">&quot;utility_id_ferc1_dbf&quot;</span>
+        <span class="n">util_ids_ferc1_raw_dbf</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"outer"</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"utility_id_ferc1_dbf"</span>
     <span class="p">)</span></div>
 
 
@@ -1537,48 +1340,65 @@ window.runMermaid = runMermaid;</script>
     <span class="n">core_pudl__assn_ferc1_xbrl_pudl_utilities</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="n">util_ids_ferc1_raw_xbrl</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get the XBRL FERC1 utilities with their names.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Get the XBRL FERC1 utilities with their names."""</span>
     <span class="k">return</span> <span class="n">core_pudl__assn_ferc1_xbrl_pudl_utilities</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
-        <span class="n">util_ids_ferc1_raw_xbrl</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;outer&quot;</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">&quot;utility_id_ferc1_xbrl&quot;</span>
+        <span class="n">util_ids_ferc1_raw_xbrl</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"outer"</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"utility_id_ferc1_xbrl"</span>
     <span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="get_utility_most_recent_capacity">
 <a class="viewcode-back" href="../../../autoapi/pudl/glue/ferc1_eia/index.html#pudl.glue.ferc1_eia.get_utility_most_recent_capacity">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">get_utility_most_recent_capacity</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate total generation capacity by utility in most recent reported year.&quot;&quot;&quot;</span>
-    <span class="n">gen_caps</span> <span class="o">=</span> <span class="n">get_parquet_table</span><span class="p">(</span>
-        <span class="s2">&quot;core_eia860__scd_generators&quot;</span><span class="p">,</span>
-        <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;utility_id_eia&quot;</span><span class="p">,</span> <span class="s2">&quot;capacity_mw&quot;</span><span class="p">,</span> <span class="s2">&quot;report_date&quot;</span><span class="p">],</span>
-    <span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_utility_most_recent_capacity</span><span class="p">(</span>
+    <span class="n">core_eia860__scd_generators</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Calculate total generation capacity by utility in most recent reported year."""</span>
+    <span class="n">gen_caps</span> <span class="o">=</span> <span class="n">core_eia860__scd_generators</span><span class="p">[</span>
+        <span class="p">[</span><span class="s2">"utility_id_eia"</span><span class="p">,</span> <span class="s2">"capacity_mw"</span><span class="p">,</span> <span class="s2">"report_date"</span><span class="p">]</span>
+    <span class="p">]</span>
 
     <span class="n">most_recent_gens_idx</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">gen_caps</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;utility_id_eia&quot;</span><span class="p">)[</span><span class="s2">&quot;report_date&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s2">&quot;max&quot;</span><span class="p">)</span>
-        <span class="o">==</span> <span class="n">gen_caps</span><span class="p">[</span><span class="s2">&quot;report_date&quot;</span><span class="p">]</span>
+        <span class="n">gen_caps</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"utility_id_eia"</span><span class="p">)[</span><span class="s2">"report_date"</span><span class="p">]</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s2">"max"</span><span class="p">)</span>
+        <span class="o">==</span> <span class="n">gen_caps</span><span class="p">[</span><span class="s2">"report_date"</span><span class="p">]</span>
     <span class="p">)</span>
     <span class="n">most_recent_gens</span> <span class="o">=</span> <span class="n">gen_caps</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">most_recent_gens_idx</span><span class="p">]</span>
-    <span class="n">utility_caps</span> <span class="o">=</span> <span class="n">most_recent_gens</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;utility_id_eia&quot;</span><span class="p">)[</span><span class="s2">&quot;capacity_mw&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">utility_caps</span> <span class="o">=</span> <span class="n">most_recent_gens</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"utility_id_eia"</span><span class="p">)[</span><span class="s2">"capacity_mw"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">utility_caps</span></div>
+
+
+
+<div class="viewcode-block" id="get_core_eia923_plant_id_tables">
+<a class="viewcode-back" href="../../../autoapi/pudl/glue/ferc1_eia/index.html#pudl.glue.ferc1_eia.get_core_eia923_plant_id_tables">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_core_eia923_plant_id_tables</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Get the names of core_eia923 tables that contain plant_id_eia.</span>
+
+<span class="sd">    This is a purely metadata-based lookup (no data is read) so it can be used at</span>
+<span class="sd">    Dagster asset-definition time to build a dynamic set of upstream dependencies.</span>
+<span class="sd">    """</span>
+    <span class="n">pudl_pkg</span> <span class="o">=</span> <span class="n">Package</span><span class="o">.</span><span class="n">from_resource_ids</span><span class="p">()</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span>
+        <span class="nb">sorted</span><span class="p">(</span>
+            <span class="n">r</span><span class="o">.</span><span class="n">name</span>
+            <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">pudl_pkg</span><span class="o">.</span><span class="n">resources</span>
+            <span class="k">if</span> <span class="s2">"core_eia923"</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">name</span>
+            <span class="ow">and</span> <span class="s2">"plant_id_eia"</span> <span class="ow">in</span> <span class="p">[</span><span class="n">field</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">schema</span><span class="o">.</span><span class="n">fields</span><span class="p">]</span>
+        <span class="p">)</span>
+    <span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="get_core_eia923_plant_ids">
 <a class="viewcode-back" href="../../../autoapi/pudl/glue/ferc1_eia/index.html#pudl.glue.ferc1_eia.get_core_eia923_plant_ids">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">get_core_eia923_plant_ids</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compile Plant IDs for all plants that appear in core EIA-923 tables.&quot;&quot;&quot;</span>
-    <span class="n">pudl_pkg</span> <span class="o">=</span> <span class="n">Package</span><span class="o">.</span><span class="n">from_resource_ids</span><span class="p">()</span>
-    <span class="n">core_eia923_plants</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="n">r</span><span class="o">.</span><span class="n">name</span>
-        <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">pudl_pkg</span><span class="o">.</span><span class="n">resources</span>
-        <span class="k">if</span> <span class="s2">&quot;core_eia923&quot;</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">name</span>
-        <span class="ow">and</span> <span class="s2">&quot;plant_id_eia&quot;</span> <span class="ow">in</span> <span class="p">[</span><span class="n">field</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">schema</span><span class="o">.</span><span class="n">fields</span><span class="p">]</span>
-    <span class="p">]</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_core_eia923_plant_ids</span><span class="p">(</span><span class="n">eia923_dfs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Compile Plant IDs for all plants that appear in core EIA-923 tables.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        eia923_dfs: mapping of table name to DataFrame for every table named by</span>
+<span class="sd">            :func:`get_core_eia923_plant_id_tables`.</span>
+<span class="sd">    """</span>
     <span class="n">all_plant_ids</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
-    <span class="k">for</span> <span class="n">table</span> <span class="ow">in</span> <span class="n">core_eia923_plants</span><span class="p">:</span>
-        <span class="n">all_plant_ids</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
-            <span class="n">get_parquet_table</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;plant_id_eia&quot;</span><span class="p">])[</span><span class="s2">&quot;plant_id_eia&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
-        <span class="p">)</span>
+    <span class="k">for</span> <span class="n">df</span> <span class="ow">in</span> <span class="n">eia923_dfs</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="n">all_plant_ids</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"plant_id_eia"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
     <span class="k">return</span> <span class="n">all_plant_ids</span></div>
 
 
@@ -1589,8 +1409,10 @@ window.runMermaid = runMermaid;</script>
     <span class="n">out_eia__yearly_utilities</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="n">out_eia__yearly_generators</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="n">utilities_eia_mapped</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">eia923_plant_ids</span><span class="p">:</span> <span class="nb">set</span><span class="p">,</span>
+    <span class="n">util_recent_cap</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get a list of all the EIA Utilities in the PUDL DB without PUDL IDs.</span>
+<span class="w">    </span><span class="sd">"""Get a list of all the EIA Utilities in the PUDL DB without PUDL IDs.</span>
 
 <span class="sd">    Identify any EIA Utility that appears in the data but does not have a</span>
 <span class="sd">    utility_id_pudl associated with it in our ID mapping spreadsheet. Label some of</span>
@@ -1599,47 +1421,54 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    that do have plants reporting in EIA-923, sum up the total capacity of all of their</span>
 <span class="sd">    plants and include that in the output dataframe so that we can effectively</span>
 <span class="sd">    prioritize mapping them.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        out_eia__yearly_utilities: the output EIA utilities table.</span>
+<span class="sd">        out_eia__yearly_generators: the output EIA generators table.</span>
+<span class="sd">        utilities_eia_mapped: the core_pudl__assn_eia_pudl_utilities glue table.</span>
+<span class="sd">        eia923_plant_ids: set of all plant_id_eia values that appear in the core</span>
+<span class="sd">            EIA-923 tables, from :func:`get_core_eia923_plant_ids`.</span>
+<span class="sd">        util_recent_cap: total generation capacity by utility in the most recent</span>
+<span class="sd">            reported year, from :func:`get_utility_most_recent_capacity`.</span>
+<span class="sd">    """</span>
     <span class="n">utilities_eia_db</span> <span class="o">=</span> <span class="n">out_eia__yearly_utilities</span><span class="p">[</span>
-        <span class="p">[</span><span class="s2">&quot;utility_id_eia&quot;</span><span class="p">,</span> <span class="s2">&quot;utility_name_eia&quot;</span><span class="p">]</span>
-    <span class="p">]</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">([</span><span class="s2">&quot;utility_id_eia&quot;</span><span class="p">])</span>
+        <span class="p">[</span><span class="s2">"utility_id_eia"</span><span class="p">,</span> <span class="s2">"utility_name_eia"</span><span class="p">]</span>
+    <span class="p">]</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">([</span><span class="s2">"utility_id_eia"</span><span class="p">])</span>
     <span class="n">unmapped_utils_eia_index</span> <span class="o">=</span> <span class="n">get_missing_ids</span><span class="p">(</span>
-        <span class="n">utilities_eia_mapped</span><span class="p">,</span> <span class="n">utilities_eia_db</span><span class="p">,</span> <span class="n">id_cols</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;utility_id_eia&quot;</span><span class="p">]</span>
+        <span class="n">utilities_eia_mapped</span><span class="p">,</span> <span class="n">utilities_eia_db</span><span class="p">,</span> <span class="n">id_cols</span><span class="o">=</span><span class="p">[</span><span class="s2">"utility_id_eia"</span><span class="p">]</span>
     <span class="p">)</span>
 
     <span class="c1"># Get the most recent total capacity for the unmapped utils.</span>
-    <span class="n">utilities_eia_db</span> <span class="o">=</span> <span class="n">utilities_eia_db</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s2">&quot;utility_id_eia&quot;</span><span class="p">])</span>
+    <span class="n">utilities_eia_db</span> <span class="o">=</span> <span class="n">utilities_eia_db</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s2">"utility_id_eia"</span><span class="p">])</span>
     <span class="n">unmapped_utils_eia</span> <span class="o">=</span> <span class="n">utilities_eia_db</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">unmapped_utils_eia_index</span><span class="p">]</span>
-    <span class="n">util_recent_cap</span> <span class="o">=</span> <span class="n">get_utility_most_recent_capacity</span><span class="p">()</span>
 
     <span class="n">unmapped_utils_eia</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
         <span class="n">unmapped_utils_eia</span><span class="p">,</span>
         <span class="n">util_recent_cap</span><span class="p">,</span>
         <span class="n">left_index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">right_index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">,</span>
+        <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span>
     <span class="p">)</span>
 
-    <span class="n">plant_ids_in_eia923</span> <span class="o">=</span> <span class="n">get_core_eia923_plant_ids</span><span class="p">()</span>
     <span class="n">utils_with_plants</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">out_eia__yearly_generators</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">[</span><span class="s2">&quot;utility_id_eia&quot;</span><span class="p">,</span> <span class="s2">&quot;plant_id_eia&quot;</span><span class="p">]]</span>
+        <span class="n">out_eia__yearly_generators</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">[</span><span class="s2">"utility_id_eia"</span><span class="p">,</span> <span class="s2">"plant_id_eia"</span><span class="p">]]</span>
         <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span>
         <span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
     <span class="p">)</span>
     <span class="n">utils_with_data_in_eia923</span> <span class="o">=</span> <span class="n">utils_with_plants</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
-        <span class="n">utils_with_plants</span><span class="p">[</span><span class="s2">&quot;plant_id_eia&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">plant_ids_in_eia923</span><span class="p">),</span> <span class="s2">&quot;utility_id_eia&quot;</span>
+        <span class="n">utils_with_plants</span><span class="p">[</span><span class="s2">"plant_id_eia"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">eia923_plant_ids</span><span class="p">),</span> <span class="s2">"utility_id_eia"</span>
     <span class="p">]</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
 
-    <span class="c1"># Most unmapped utilities have no EIA 923 data and so don&#39;t need to be linked:</span>
-    <span class="n">unmapped_utils_eia</span><span class="p">[</span><span class="s2">&quot;link_to_ferc1&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
-    <span class="c1"># Any utility ID that&#39;s both unmapped and has EIA 923 data should get linked:</span>
+    <span class="c1"># Most unmapped utilities have no EIA 923 data and so don't need to be linked:</span>
+    <span class="n">unmapped_utils_eia</span><span class="p">[</span><span class="s2">"link_to_ferc1"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="c1"># Any utility ID that's both unmapped and has EIA 923 data should get linked:</span>
     <span class="n">idx_to_link</span> <span class="o">=</span> <span class="n">unmapped_utils_eia</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span>
-        <span class="n">utils_with_data_in_eia923</span><span class="p">[</span><span class="s2">&quot;utility_id_eia&quot;</span><span class="p">]</span>
+        <span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">utils_with_data_in_eia923</span><span class="p">[</span><span class="s2">"utility_id_eia"</span><span class="p">])</span>
     <span class="p">)</span>
-    <span class="n">unmapped_utils_eia</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">idx_to_link</span><span class="p">,</span> <span class="s2">&quot;link_to_ferc1&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">unmapped_utils_eia</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">idx_to_link</span><span class="p">,</span> <span class="s2">"link_to_ferc1"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
 
     <span class="n">unmapped_utils_eia</span> <span class="o">=</span> <span class="n">unmapped_utils_eia</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span>
-        <span class="n">by</span><span class="o">=</span><span class="s2">&quot;capacity_mw&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span>
+        <span class="n">by</span><span class="o">=</span><span class="s2">"capacity_mw"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span>
     <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">unmapped_utils_eia</span></div>
@@ -1652,7 +1481,7 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="glue">
 <a class="viewcode-back" href="../../../autoapi/pudl/glue/ferc1_eia/index.html#pudl.glue.ferc1_eia.glue">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">glue</span><span class="p">(</span><span class="n">ferc1</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">eia</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Generates a dictionary of dataframes for glue tables between FERC1, EIA.</span>
+<span class="w">    </span><span class="sd">"""Generates a dictionary of dataframes for glue tables between FERC1, EIA.</span>
 
 <span class="sd">    That data is primarily stored in the plant_output and</span>
 <span class="sd">    utility_output tabs of package_data/glue/pudl_id_mapping.xlsx in the</span>
@@ -1677,7 +1506,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">          somewhat fluid, and more scrutiny will likely be required for use in</span>
 <span class="sd">          analysis.</span>
 
-<span class="sd">    Presently, the &#39;glue&#39; tables are a very basic piece of infrastructure for</span>
+<span class="sd">    Presently, the 'glue' tables are a very basic piece of infrastructure for</span>
 <span class="sd">    the PUDL DB, because they contain the primary key fields for utilities and</span>
 <span class="sd">    plants in FERC1.</span>
 
@@ -1687,9 +1516,9 @@ window.runMermaid = runMermaid;</script>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        A dictionary of glue table DataFrames.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># ferc glue tables are structurally entity tables w/ foreign key</span>
-    <span class="c1"># relationships to ferc datatables, so we need some of the eia/ferc &#39;glue&#39;</span>
+    <span class="c1"># relationships to ferc datatables, so we need some of the eia/ferc 'glue'</span>
     <span class="c1"># even when only ferc is ingested into the database.</span>
 
     <span class="c1"># We need to standardize plant names -- same capitalization and no leading</span>
@@ -1699,64 +1528,64 @@ window.runMermaid = runMermaid;</script>
     <span class="n">plant_map</span> <span class="o">=</span> <span class="n">get_plant_map</span><span class="p">()</span>
 
     <span class="n">core_pudl__entity_plants_pudl</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">plant_map</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">[</span><span class="s2">&quot;plant_id_pudl&quot;</span><span class="p">,</span> <span class="s2">&quot;plant_name_pudl&quot;</span><span class="p">]]</span>
-        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="s2">&quot;plant_id_pudl&quot;</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">how</span><span class="o">=</span><span class="s2">&quot;all&quot;</span><span class="p">)</span>
+        <span class="n">plant_map</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">[</span><span class="s2">"plant_id_pudl"</span><span class="p">,</span> <span class="s2">"plant_name_pudl"</span><span class="p">]]</span>
+        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="s2">"plant_id_pudl"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">how</span><span class="o">=</span><span class="s2">"all"</span><span class="p">)</span>
     <span class="p">)</span>
     <span class="n">core_pudl__assn_eia_pudl_plants</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">plant_map</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">[</span><span class="s2">&quot;plant_id_eia&quot;</span><span class="p">,</span> <span class="s2">&quot;plant_name_eia&quot;</span><span class="p">,</span> <span class="s2">&quot;plant_id_pudl&quot;</span><span class="p">]]</span>
-        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="s2">&quot;plant_id_eia&quot;</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;plant_id_eia&quot;</span><span class="p">])</span>
+        <span class="n">plant_map</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">[</span><span class="s2">"plant_id_eia"</span><span class="p">,</span> <span class="s2">"plant_name_eia"</span><span class="p">,</span> <span class="s2">"plant_id_pudl"</span><span class="p">]]</span>
+        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="s2">"plant_id_eia"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"plant_id_eia"</span><span class="p">])</span>
     <span class="p">)</span>
     <span class="n">core_pudl__assn_ferc1_pudl_plants</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">plant_map</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">[</span><span class="s2">&quot;plant_name_ferc1&quot;</span><span class="p">,</span> <span class="s2">&quot;utility_id_ferc1&quot;</span><span class="p">,</span> <span class="s2">&quot;plant_id_pudl&quot;</span><span class="p">]]</span>
-        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">([</span><span class="s2">&quot;plant_name_ferc1&quot;</span><span class="p">,</span> <span class="s2">&quot;utility_id_ferc1&quot;</span><span class="p">])</span>
-        <span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;utility_id_ferc1&quot;</span><span class="p">,</span> <span class="s2">&quot;plant_name_ferc1&quot;</span><span class="p">])</span>
+        <span class="n">plant_map</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">[</span><span class="s2">"plant_name_ferc1"</span><span class="p">,</span> <span class="s2">"utility_id_ferc1"</span><span class="p">,</span> <span class="s2">"plant_id_pudl"</span><span class="p">]]</span>
+        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">([</span><span class="s2">"plant_name_ferc1"</span><span class="p">,</span> <span class="s2">"utility_id_ferc1"</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"utility_id_ferc1"</span><span class="p">,</span> <span class="s2">"plant_name_ferc1"</span><span class="p">])</span>
     <span class="p">)</span>
 
     <span class="n">utility_map_pudl</span> <span class="o">=</span> <span class="n">get_utility_map_pudl</span><span class="p">()</span>
     <span class="n">core_pudl__entity_utilities_pudl</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">utility_map_pudl</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">[</span><span class="s2">&quot;utility_id_pudl&quot;</span><span class="p">,</span> <span class="s2">&quot;utility_name_pudl&quot;</span><span class="p">]]</span>
-        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="s2">&quot;utility_id_pudl&quot;</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">how</span><span class="o">=</span><span class="s2">&quot;all&quot;</span><span class="p">)</span>
+        <span class="n">utility_map_pudl</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">[</span><span class="s2">"utility_id_pudl"</span><span class="p">,</span> <span class="s2">"utility_name_pudl"</span><span class="p">]]</span>
+        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="s2">"utility_id_pudl"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">how</span><span class="o">=</span><span class="s2">"all"</span><span class="p">)</span>
     <span class="p">)</span>
     <span class="n">core_pudl__assn_eia_pudl_utilities</span> <span class="o">=</span> <span class="p">(</span>
         <span class="n">utility_map_pudl</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
-            <span class="p">:,</span> <span class="p">[</span><span class="s2">&quot;utility_id_eia&quot;</span><span class="p">,</span> <span class="s2">&quot;utility_name_eia&quot;</span><span class="p">,</span> <span class="s2">&quot;utility_id_pudl&quot;</span><span class="p">]</span>
+            <span class="p">:,</span> <span class="p">[</span><span class="s2">"utility_id_eia"</span><span class="p">,</span> <span class="s2">"utility_name_eia"</span><span class="p">,</span> <span class="s2">"utility_id_pudl"</span><span class="p">]</span>
         <span class="p">]</span>
-        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">([</span><span class="s2">&quot;utility_id_pudl&quot;</span><span class="p">,</span> <span class="s2">&quot;utility_id_eia&quot;</span><span class="p">])</span>
-        <span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;utility_id_eia&quot;</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">([</span><span class="s2">"utility_id_pudl"</span><span class="p">,</span> <span class="s2">"utility_id_eia"</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"utility_id_eia"</span><span class="p">])</span>
     <span class="p">)</span>
     <span class="n">core_pudl__assn_ferc1_pudl_utilities</span> <span class="o">=</span> <span class="p">(</span>
         <span class="n">utility_map_pudl</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
-            <span class="p">:,</span> <span class="p">[</span><span class="s2">&quot;utility_id_ferc1&quot;</span><span class="p">,</span> <span class="s2">&quot;utility_name_ferc1&quot;</span><span class="p">,</span> <span class="s2">&quot;utility_id_pudl&quot;</span><span class="p">]</span>
+            <span class="p">:,</span> <span class="p">[</span><span class="s2">"utility_id_ferc1"</span><span class="p">,</span> <span class="s2">"utility_name_ferc1"</span><span class="p">,</span> <span class="s2">"utility_id_pudl"</span><span class="p">]</span>
         <span class="p">]</span>
-        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">([</span><span class="s2">&quot;utility_id_pudl&quot;</span><span class="p">,</span> <span class="s2">&quot;utility_id_ferc1&quot;</span><span class="p">])</span>
-        <span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;utility_id_ferc1&quot;</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">([</span><span class="s2">"utility_id_pudl"</span><span class="p">,</span> <span class="s2">"utility_id_ferc1"</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"utility_id_ferc1"</span><span class="p">])</span>
     <span class="p">)</span>
 
     <span class="n">utility_map_ferc1</span> <span class="o">=</span> <span class="n">get_utility_map_ferc1</span><span class="p">()</span>
     <span class="n">core_pudl__assn_ferc1_dbf_pudl_utilities</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">utility_map_ferc1</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">[</span><span class="s2">&quot;utility_id_ferc1&quot;</span><span class="p">,</span> <span class="s2">&quot;utility_id_ferc1_dbf&quot;</span><span class="p">]]</span>
-        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="s2">&quot;utility_id_ferc1_dbf&quot;</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;utility_id_ferc1_dbf&quot;</span><span class="p">])</span>
+        <span class="n">utility_map_ferc1</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">[</span><span class="s2">"utility_id_ferc1"</span><span class="p">,</span> <span class="s2">"utility_id_ferc1_dbf"</span><span class="p">]]</span>
+        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="s2">"utility_id_ferc1_dbf"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"utility_id_ferc1_dbf"</span><span class="p">])</span>
     <span class="p">)</span>
     <span class="n">core_pudl__assn_ferc1_xbrl_pudl_utilities</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">utility_map_ferc1</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">[</span><span class="s2">&quot;utility_id_ferc1&quot;</span><span class="p">,</span> <span class="s2">&quot;utility_id_ferc1_xbrl&quot;</span><span class="p">]]</span>
-        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="s2">&quot;utility_id_ferc1_xbrl&quot;</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;utility_id_ferc1_xbrl&quot;</span><span class="p">])</span>
+        <span class="n">utility_map_ferc1</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">[</span><span class="s2">"utility_id_ferc1"</span><span class="p">,</span> <span class="s2">"utility_id_ferc1_xbrl"</span><span class="p">]]</span>
+        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="s2">"utility_id_ferc1_xbrl"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"utility_id_ferc1_xbrl"</span><span class="p">])</span>
     <span class="p">)</span>
 
     <span class="c1"># Now we need to create a table that indicates which plants are associated</span>
     <span class="c1"># with every utility.</span>
 
     <span class="c1"># These dataframes map our plant_id to FERC respondents and EIA</span>
-    <span class="c1"># operators -- the equivalents of our &quot;utilities&quot;</span>
+    <span class="c1"># operators -- the equivalents of our "utilities"</span>
     <span class="n">plants_utilities_ferc1</span> <span class="o">=</span> <span class="n">plant_map</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
-        <span class="p">:,</span> <span class="p">[</span><span class="s2">&quot;plant_id_pudl&quot;</span><span class="p">,</span> <span class="s2">&quot;utility_id_ferc1&quot;</span><span class="p">]</span>
-    <span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;utility_id_ferc1&quot;</span><span class="p">])</span>
-    <span class="n">plants_utilities_eia</span> <span class="o">=</span> <span class="n">plant_map</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">[</span><span class="s2">&quot;plant_id_pudl&quot;</span><span class="p">,</span> <span class="s2">&quot;utility_id_eia&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span>
-        <span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;utility_id_eia&quot;</span><span class="p">]</span>
+        <span class="p">:,</span> <span class="p">[</span><span class="s2">"plant_id_pudl"</span><span class="p">,</span> <span class="s2">"utility_id_ferc1"</span><span class="p">]</span>
+    <span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"utility_id_ferc1"</span><span class="p">])</span>
+    <span class="n">plants_utilities_eia</span> <span class="o">=</span> <span class="n">plant_map</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">[</span><span class="s2">"plant_id_pudl"</span><span class="p">,</span> <span class="s2">"utility_id_eia"</span><span class="p">]]</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span>
+        <span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"utility_id_eia"</span><span class="p">]</span>
     <span class="p">)</span>
 
     <span class="c1"># Here we treat the dataframes like database tables, and join on the</span>
@@ -1769,19 +1598,19 @@ window.runMermaid = runMermaid;</script>
             <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
                 <span class="n">core_pudl__assn_eia_pudl_utilities</span><span class="p">,</span>
                 <span class="n">plants_utilities_eia</span><span class="p">,</span>
-                <span class="n">on</span><span class="o">=</span><span class="s2">&quot;utility_id_eia&quot;</span><span class="p">,</span>
+                <span class="n">on</span><span class="o">=</span><span class="s2">"utility_id_eia"</span><span class="p">,</span>
             <span class="p">),</span>
             <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
                 <span class="n">core_pudl__assn_ferc1_pudl_utilities</span><span class="p">,</span>
                 <span class="n">plants_utilities_ferc1</span><span class="p">,</span>
-                <span class="n">on</span><span class="o">=</span><span class="s2">&quot;utility_id_ferc1&quot;</span><span class="p">,</span>
+                <span class="n">on</span><span class="o">=</span><span class="s2">"utility_id_ferc1"</span><span class="p">,</span>
             <span class="p">),</span>
         <span class="p">],</span>
         <span class="n">sort</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="n">core_pudl__assn_utilities_plants</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">core_pudl__assn_utilities_plants</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">[</span><span class="s2">&quot;plant_id_pudl&quot;</span><span class="p">,</span> <span class="s2">&quot;utility_id_pudl&quot;</span><span class="p">]]</span>
+        <span class="n">core_pudl__assn_utilities_plants</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">[</span><span class="s2">"plant_id_pudl"</span><span class="p">,</span> <span class="s2">"utility_id_pudl"</span><span class="p">]]</span>
         <span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
         <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span>
     <span class="p">)</span>
@@ -1790,9 +1619,9 @@ window.runMermaid = runMermaid;</script>
     <span class="c1"># frames with NaN values after we drop_duplicates in each. This is because</span>
     <span class="c1"># there will be some plants and utilities that only exist in FERC, or only</span>
     <span class="c1"># exist in EIA, and while they will have PUDL IDs, they may not have</span>
-    <span class="c1"># FERC/EIA info (and it&#39;ll get pulled in as NaN)</span>
+    <span class="c1"># FERC/EIA info (and it'll get pulled in as NaN)</span>
     <span class="c1"># Is this check still meaningful with all the EIA plants and utilities that</span>
-    <span class="c1"># we&#39;re harvesting IDs for, with no names?</span>
+    <span class="c1"># we're harvesting IDs for, with no names?</span>
     <span class="k">for</span> <span class="n">df</span><span class="p">,</span> <span class="n">df_n</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span>
         <span class="p">[</span>
             <span class="n">core_pudl__assn_eia_pudl_plants</span><span class="p">,</span>
@@ -1800,18 +1629,18 @@ window.runMermaid = runMermaid;</script>
             <span class="n">core_pudl__assn_eia_pudl_utilities</span><span class="p">,</span>
             <span class="n">core_pudl__assn_ferc1_pudl_utilities</span><span class="p">,</span>
         <span class="p">],</span>
-        <span class="p">[</span><span class="s2">&quot;plants_eia&quot;</span><span class="p">,</span> <span class="s2">&quot;plants_ferc1&quot;</span><span class="p">,</span> <span class="s2">&quot;utilities_eia&quot;</span><span class="p">,</span> <span class="s2">&quot;utilities_ferc1&quot;</span><span class="p">],</span>
+        <span class="p">[</span><span class="s2">"plants_eia"</span><span class="p">,</span> <span class="s2">"plants_ferc1"</span><span class="p">,</span> <span class="s2">"utilities_eia"</span><span class="p">,</span> <span class="s2">"utilities_ferc1"</span><span class="p">],</span>
         <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="p">):</span>
-        <span class="k">if</span> <span class="n">df</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">isnull</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">&quot;columns&quot;</span><span class="p">)]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">df</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">isnull</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"columns"</span><span class="p">)]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;FERC to EIA glue breaking in </span><span class="si">{</span><span class="n">df_n</span><span class="si">}</span><span class="s2">. There are too many null &quot;</span>
-                <span class="s2">&quot;fields. Check the mapping spreadsheet.&quot;</span>
+                <span class="sa">f</span><span class="s2">"FERC to EIA glue breaking in </span><span class="si">{</span><span class="n">df_n</span><span class="si">}</span><span class="s2">. There are too many null "</span>
+                <span class="s2">"fields. Check the mapping spreadsheet."</span>
             <span class="p">)</span>
         <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
 
-    <span class="c1"># Before we start inserting records into the database, let&#39;s do some basic</span>
-    <span class="c1"># sanity checks to ensure that it&#39;s (at least kind of) clean.</span>
+    <span class="c1"># Before we start inserting records into the database, let's do some basic</span>
+    <span class="c1"># sanity checks to ensure that it's (at least kind of) clean.</span>
     <span class="c1"># INSERT SANITY HERE</span>
 
     <span class="c1"># Any FERC respondent_id that appears in core_pudl__assn_ferc1_pudl_plants must also exist in</span>
@@ -1819,15 +1648,15 @@ window.runMermaid = runMermaid;</script>
     <span class="c1"># INSERT MORE SANITY HERE</span>
 
     <span class="n">glue_dfs</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;core_pudl__entity_plants_pudl&quot;</span><span class="p">:</span> <span class="n">core_pudl__entity_plants_pudl</span><span class="p">,</span>
-        <span class="s2">&quot;core_pudl__entity_utilities_pudl&quot;</span><span class="p">:</span> <span class="n">core_pudl__entity_utilities_pudl</span><span class="p">,</span>
-        <span class="s2">&quot;core_pudl__assn_ferc1_pudl_plants&quot;</span><span class="p">:</span> <span class="n">core_pudl__assn_ferc1_pudl_plants</span><span class="p">,</span>
-        <span class="s2">&quot;core_pudl__assn_ferc1_pudl_utilities&quot;</span><span class="p">:</span> <span class="n">core_pudl__assn_ferc1_pudl_utilities</span><span class="p">,</span>
-        <span class="s2">&quot;core_pudl__assn_ferc1_dbf_pudl_utilities&quot;</span><span class="p">:</span> <span class="n">core_pudl__assn_ferc1_dbf_pudl_utilities</span><span class="p">,</span>
-        <span class="s2">&quot;core_pudl__assn_ferc1_xbrl_pudl_utilities&quot;</span><span class="p">:</span> <span class="n">core_pudl__assn_ferc1_xbrl_pudl_utilities</span><span class="p">,</span>
-        <span class="s2">&quot;core_pudl__assn_eia_pudl_plants&quot;</span><span class="p">:</span> <span class="n">core_pudl__assn_eia_pudl_plants</span><span class="p">,</span>
-        <span class="s2">&quot;core_pudl__assn_eia_pudl_utilities&quot;</span><span class="p">:</span> <span class="n">core_pudl__assn_eia_pudl_utilities</span><span class="p">,</span>
-        <span class="s2">&quot;core_pudl__assn_utilities_plants&quot;</span><span class="p">:</span> <span class="n">core_pudl__assn_utilities_plants</span><span class="p">,</span>
+        <span class="s2">"core_pudl__entity_plants_pudl"</span><span class="p">:</span> <span class="n">core_pudl__entity_plants_pudl</span><span class="p">,</span>
+        <span class="s2">"core_pudl__entity_utilities_pudl"</span><span class="p">:</span> <span class="n">core_pudl__entity_utilities_pudl</span><span class="p">,</span>
+        <span class="s2">"core_pudl__assn_ferc1_pudl_plants"</span><span class="p">:</span> <span class="n">core_pudl__assn_ferc1_pudl_plants</span><span class="p">,</span>
+        <span class="s2">"core_pudl__assn_ferc1_pudl_utilities"</span><span class="p">:</span> <span class="n">core_pudl__assn_ferc1_pudl_utilities</span><span class="p">,</span>
+        <span class="s2">"core_pudl__assn_ferc1_dbf_pudl_utilities"</span><span class="p">:</span> <span class="n">core_pudl__assn_ferc1_dbf_pudl_utilities</span><span class="p">,</span>
+        <span class="s2">"core_pudl__assn_ferc1_xbrl_pudl_utilities"</span><span class="p">:</span> <span class="n">core_pudl__assn_ferc1_xbrl_pudl_utilities</span><span class="p">,</span>
+        <span class="s2">"core_pudl__assn_eia_pudl_plants"</span><span class="p">:</span> <span class="n">core_pudl__assn_eia_pudl_plants</span><span class="p">,</span>
+        <span class="s2">"core_pudl__assn_eia_pudl_utilities"</span><span class="p">:</span> <span class="n">core_pudl__assn_eia_pudl_utilities</span><span class="p">,</span>
+        <span class="s2">"core_pudl__assn_utilities_plants"</span><span class="p">:</span> <span class="n">core_pudl__assn_utilities_plants</span><span class="p">,</span>
     <span class="p">}</span>
 
     <span class="k">return</span> <span class="n">glue_dfs</span></div>
@@ -1861,8 +1690,8 @@ window.runMermaid = runMermaid;</script>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1882,8 +1711,7 @@ window.runMermaid = runMermaid;</script>
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
-    <br/>
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
   </p>
 </div>
       
@@ -1896,7 +1724,7 @@ window.runMermaid = runMermaid;</script>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
         <div class="footer-item">

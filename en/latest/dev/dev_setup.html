@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 
@@ -18,7 +17,9 @@
     </script>
     
 <link rel="alternate" type="text/markdown" title="Markdown version of this page" href="dev_setup.html.md" />
-    <title>Development Setup &#8212; PUDL 2023.12.2.dev1585 documentation</title>
+<link rel="alternate" type="text/markdown" href="dev_setup.html.md">
+<link rel="describedby" href="llms.txt">
+    <title>Development Setup &#8212; PUDL 2023.12.2.dev1780 documentation</title>
   
   
   
@@ -37,27 +38,27 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7e24c9f5" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5e2a037b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=2edcc2b6"></script>
+    <script src="../_static/documentation_options.js?v=8691cd03"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'dev/dev_setup';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://docs.catalyst.coop/pudl/available_versions.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -69,6 +70,7 @@
     <link rel="next" title="Running the ETL Pipeline" href="run_the_etl.html" />
     <link rel="prev" title="Developer Guide" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
   
@@ -118,7 +120,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -142,8 +144,8 @@
       
     
     
-    <img src="../_static/catalyst_logo-200x200.png" class="logo__image only-light" alt="PUDL 2023.12.2.dev1585 documentation - Home"/>
-    <img src="../_static/catalyst_logo-200x200.png" class="logo__image only-dark pst-js-only" alt="PUDL 2023.12.2.dev1585 documentation - Home"/>
+    <img src="../_static/catalyst_logo-200x200.png" class="logo__image only-light" alt="PUDL 2023.12.2.dev1780 documentation - Home"/>
+    <img src="../_static/catalyst_logo-200x200.png" class="logo__image only-dark pst-js-only" alt="PUDL 2023.12.2.dev1780 documentation - Home"/>
   
   
 </a></div>
@@ -216,7 +218,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -227,15 +229,15 @@
         <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -305,7 +307,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -314,7 +316,7 @@
   
 
   
-    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -328,7 +330,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -384,15 +386,15 @@
           <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -460,7 +462,7 @@
   </div>
   
     <div class="sidebar-primary-items__start sidebar-primary__section">
-        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
   <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
     <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
   </svg>
@@ -484,6 +486,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/analysis/ml_tools/models/index.html">pudl.analysis.ml_tools.models</a></li>
 </ul>
 </details></li>
+<li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/analysis/operational_characteristics/index.html">pudl.analysis.operational_characteristics</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/analysis/plant_parts_eia/index.html">pudl.analysis.plant_parts_eia</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../autoapi/pudl/analysis/record_linkage/index.html">pudl.analysis.record_linkage</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/analysis/record_linkage/classify_plants_ferc1/index.html">pudl.analysis.record_linkage.classify_plants_ferc1</a></li>
@@ -508,6 +511,7 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../autoapi/pudl/dagster/assets/index.html">pudl.dagster.assets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/dagster/assets/core/index.html">pudl.dagster.assets.core</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/dagster/assets/deploy/index.html">pudl.dagster.assets.deploy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/dagster/assets/output/index.html">pudl.dagster.assets.output</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/dagster/assets/raw/index.html">pudl.dagster.assets.raw</a></li>
 </ul>
 </details></li>
@@ -524,7 +528,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../autoapi/pudl/dbt_schema/index.html">pudl.dbt_schema</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../autoapi/pudl/definitions/index.html">pudl.definitions</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../autoapi/pudl/deploy/index.html">pudl.deploy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/deploy/github/index.html">pudl.deploy.github</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/deploy/pudl/index.html">pudl.deploy.pudl</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/deploy/s3_transfer/index.html">pudl.deploy.s3_transfer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/deploy/zenodo_metadata/index.html">pudl.deploy.zenodo_metadata</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../autoapi/pudl/extract/index.html">pudl.extract</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -543,6 +550,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/extract/eiaaeo/index.html">pudl.extract.eiaaeo</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/extract/eiaapi/index.html">pudl.extract.eiaapi</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/extract/epacems/index.html">pudl.extract.epacems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/extract/epamats/index.html">pudl.extract.epamats</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/extract/excel/index.html">pudl.extract.excel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/extract/extractor/index.html">pudl.extract.extractor</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/extract/ferc/index.html">pudl.extract.ferc</a></li>
@@ -555,7 +563,6 @@
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/extract/ferceqr/index.html">pudl.extract.ferceqr</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/extract/gridpathratoolkit/index.html">pudl.extract.gridpathratoolkit</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/extract/nrelatb/index.html">pudl.extract.nrelatb</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/extract/parquet/index.html">pudl.extract.parquet</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/extract/phmsagas/index.html">pudl.extract.phmsagas</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/extract/rus12/index.html">pudl.extract.rus12</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/extract/rus7/index.html">pudl.extract.rus7</a></li>
@@ -598,6 +605,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/metadata/resources/eiaaeo/index.html">pudl.metadata.resources.eiaaeo</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/metadata/resources/eiaapi/index.html">pudl.metadata.resources.eiaapi</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/metadata/resources/epacems/index.html">pudl.metadata.resources.epacems</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/metadata/resources/epamats/index.html">pudl.metadata.resources.epamats</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/metadata/resources/ferc1/index.html">pudl.metadata.resources.ferc1</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/metadata/resources/ferc1_eia_record_linkage/index.html">pudl.metadata.resources.ferc1_eia_record_linkage</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/metadata/resources/ferc714/index.html">pudl.metadata.resources.ferc714</a></li>
@@ -633,80 +641,22 @@
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/output/sec10k/index.html">pudl.output.sec10k</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../autoapi/pudl/package_data/index.html">pudl.package_data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../autoapi/pudl/package_data/censuspep/index.html">pudl.package_data.censuspep</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/package_data/censuspep/column_maps/index.html">pudl.package_data.censuspep.column_maps</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../autoapi/pudl/package_data/eia176/index.html">pudl.package_data.eia176</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/package_data/eia176/column_maps/index.html">pudl.package_data.eia176.column_maps</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../autoapi/pudl/package_data/eia191/index.html">pudl.package_data.eia191</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/package_data/eia191/column_maps/index.html">pudl.package_data.eia191.column_maps</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../autoapi/pudl/package_data/eia757a/index.html">pudl.package_data.eia757a</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/package_data/eia757a/column_maps/index.html">pudl.package_data.eia757a.column_maps</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../autoapi/pudl/package_data/eia860/index.html">pudl.package_data.eia860</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/package_data/eia860/column_maps/index.html">pudl.package_data.eia860.column_maps</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../autoapi/pudl/package_data/eia860m/index.html">pudl.package_data.eia860m</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/package_data/eia860m/column_maps/index.html">pudl.package_data.eia860m.column_maps</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../autoapi/pudl/package_data/eia861/index.html">pudl.package_data.eia861</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/package_data/eia861/column_maps/index.html">pudl.package_data.eia861.column_maps</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../autoapi/pudl/package_data/eia923/index.html">pudl.package_data.eia923</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/package_data/eia923/column_maps/index.html">pudl.package_data.eia923.column_maps</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../autoapi/pudl/package_data/eia930/index.html">pudl.package_data.eia930</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/package_data/eia930/column_maps/index.html">pudl.package_data.eia930.column_maps</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/package_data/epacems/index.html">pudl.package_data.epacems</a></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../autoapi/pudl/package_data/ferc1/index.html">pudl.package_data.ferc1</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/package_data/ferc1/row_maps/index.html">pudl.package_data.ferc1.row_maps</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/package_data/glue/index.html">pudl.package_data.glue</a></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../autoapi/pudl/package_data/phmsagas/index.html">pudl.package_data.phmsagas</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/package_data/phmsagas/column_maps/index.html">pudl.package_data.phmsagas.column_maps</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../autoapi/pudl/package_data/rus12/index.html">pudl.package_data.rus12</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/package_data/rus12/column_maps/index.html">pudl.package_data.rus12.column_maps</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/package_data/rus7/index.html">pudl.package_data.rus7</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/package_data/settings/index.html">pudl.package_data.settings</a></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../autoapi/pudl/package_data/test/index.html">pudl.package_data.test</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../autoapi/pudl/package_data/test/column_maps/index.html">pudl.package_data.test.column_maps</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/package_data/vcerare/index.html">pudl.package_data.vcerare</a></li>
-</ul>
-</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../autoapi/pudl/scripts/index.html">pudl.scripts</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/scripts/auto_match_utilities/index.html">pudl.scripts.auto_match_utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/scripts/batch_config/index.html">pudl.scripts.batch_config</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/scripts/check_path_permissions/index.html">pudl.scripts.check_path_permissions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/scripts/dbt_helper/index.html">pudl.scripts.dbt_helper</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/scripts/dghome/index.html">pudl.scripts.dghome</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/scripts/generate_ferc_provenance/index.html">pudl.scripts.generate_ferc_provenance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/scripts/generate_pudl_duckdb/index.html">pudl.scripts.generate_pudl_duckdb</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/scripts/metadata_to_rst/index.html">pudl.scripts.metadata_to_rst</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/scripts/pudl_check_fks/index.html">pudl.scripts.pudl_check_fks</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/scripts/pudl_check_for_build/index.html">pudl.scripts.pudl_check_for_build</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/scripts/pudl_datastore/index.html">pudl.scripts.pudl_datastore</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/scripts/pudl_deploy/index.html">pudl.scripts.pudl_deploy</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/scripts/pudl_null_cols/index.html">pudl.scripts.pudl_null_cols</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/scripts/pudl_service_territories/index.html">pudl.scripts.pudl_service_territories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/scripts/pyrefly_diff_baseline/index.html">pudl.scripts.pyrefly_diff_baseline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/scripts/pyrefly_status/index.html">pudl.scripts.pyrefly_status</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/scripts/resource_description/index.html">pudl.scripts.resource_description</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/scripts/update_zenodo_dois/index.html">pudl.scripts.update_zenodo_dois</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/scripts/zenodo_data_release/index.html">pudl.scripts.zenodo_data_release</a></li>
@@ -727,6 +677,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/transform/eiaaeo/index.html">pudl.transform.eiaaeo</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/transform/eiaapi/index.html">pudl.transform.eiaapi</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/transform/epacems/index.html">pudl.transform.epacems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/transform/epamats/index.html">pudl.transform.epamats</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/transform/ferc/index.html">pudl.transform.ferc</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/transform/ferc1/index.html">pudl.transform.ferc1</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/transform/ferc714/index.html">pudl.transform.ferc714</a></li>
@@ -748,7 +699,6 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../autoapi/pudl/validate/index.html">pudl.validate</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/validate/dbt/index.html">pudl.validate.dbt</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/validate/integrity/index.html">pudl.validate.integrity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../autoapi/pudl/validate/quality/index.html">pudl.validate.quality</a></li>
 </ul>
 </details></li>
@@ -761,7 +711,7 @@
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Developer Guide</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">Development Setup</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Development Setup</a></li>
 <li class="toctree-l2"><a class="reference internal" href="run_the_etl.html">Running the ETL Pipeline</a></li>
 <li class="toctree-l2"><a class="reference internal" href="troubleshooting_dagster.html">Troubleshooting Dagster</a></li>
 <li class="toctree-l2"><a class="reference internal" href="project_management.html">Project Management</a></li>
@@ -776,6 +726,7 @@
 <li class="toctree-l2"><a class="reference internal" href="run_a_release.html">Run a Versioned Release</a></li>
 <li class="toctree-l2"><a class="reference internal" href="pudl_id_mapping.html">PUDL ID Mapping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="naming_conventions.html">Naming Conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="llm_best_practices.html">Best practices for working with LLMs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="data_guidelines.html">Data and ETL Design Guidelines</a></li>
 <li class="toctree-l2"><a class="reference internal" href="nightly_data_builds.html">Nightly Data Builds</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ferceqr_data_builds.html">FERC EQR Data Builds</a></li>
@@ -823,7 +774,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -881,30 +832,18 @@ linked to, the original “upstream” project.</p>
 from your fork to your local computer where you’ll be editing the code or docs.  This
 will download the whole history of the project, including the most recent version, and
 put it in a local directory where you can make changes.</p>
-<p>After cloning, you need to configure git to use the “ours” merge strategy for the
-lockfile. Run this command once from within the cloned repository:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>git<span class="w"> </span>config<span class="w"> </span>--local<span class="w"> </span>merge.ours.driver<span class="w"> </span><span class="nb">true</span>
-</pre></div>
-</div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><strong>Never manually merge pixi.lock!</strong> The lockfile (<code class="docutils literal notranslate"><span class="pre">pixi.lock</span></code>) is a
-generated file that must be regenerated programmatically. The git configuration
-above will automatically keep your version of the lockfile during merge conflicts,
-but you must then regenerate it to reflect the merged dependencies.</p>
-<p>After merging changes from another branch (e.g. <code class="docutils literal notranslate"><span class="pre">main</span></code>) that modified
-<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>:</p>
-<ol class="arabic simple">
-<li><p>Complete the merge (the lockfile will keep your version due to the merge strategy)</p></li>
-<li><p>Regenerate the lockfile to match the merged dependencies:</p></li>
-</ol>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pixi<span class="w"> </span>update
+<p><strong>Never manually merge pixi.lock!</strong> The lockfile (<code class="docutils literal notranslate"><span class="pre">pixi.lock</span></code>) is a generated file
+that must be regenerated programmatically. A conflicting merge or rebase keeps <em>your</em>
+version of the file instead of attempting a textual merge that could corrupt it.
+<code class="docutils literal notranslate"><span class="pre">prek</span></code> (see <a class="reference internal" href="#linting"><span class="std std-ref">Set Up Code Linting</span></a> below) should automatically regenerate <code class="docutils literal notranslate"><span class="pre">pixi.lock</span></code> if
+it is out of sync with <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> before you are allowed to commit or push
+your changes.</p>
+<p>If you ever need to re-solve the lockfile by hand:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pixi<span class="w"> </span>lock
 </pre></div>
 </div>
-<ol class="arabic simple" start="3">
-<li><p>Commit the regenerated lockfile</p></li>
-</ol>
-<p>This ensures your lockfile is consistent with the merged dependency specifications.</p>
 </div>
 </section>
 <section id="create-the-pudl-dev-environment">
@@ -965,10 +904,10 @@ agents and LLM services, such as <code class="docutils literal notranslate"><spa
 <code class="docutils literal notranslate"><span class="pre">.devcontainer/devcontainer.json</span></code> for the full list.</p>
 <p>The simplest way to pass environment variables in is to export the paths in the shell
 that launches VS Code, then open the repository in the container. For example:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/pudl-dev/input&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/pudl-dev/output&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/pudl-dev/dagster-home&quot;</span>
-<span class="gp">$ </span><span class="nb">export</span><span class="w"> </span><span class="nv">PUDL_INPUT</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/pudl-dev/input&quot;</span>
-<span class="gp">$ </span><span class="nb">export</span><span class="w"> </span><span class="nv">PUDL_OUTPUT</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/pudl-dev/output&quot;</span>
-<span class="gp">$ </span><span class="nb">export</span><span class="w"> </span><span class="nv">DAGSTER_HOME</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/pudl-dev/dagster-home&quot;</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/pudl-dev/input"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/pudl-dev/output"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/pudl-dev/dagster-home"</span>
+<span class="gp">$ </span><span class="nb">export</span><span class="w"> </span><span class="nv">PUDL_INPUT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/pudl-dev/input"</span>
+<span class="gp">$ </span><span class="nb">export</span><span class="w"> </span><span class="nv">PUDL_OUTPUT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/pudl-dev/output"</span>
+<span class="gp">$ </span><span class="nb">export</span><span class="w"> </span><span class="nv">DAGSTER_HOME</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/pudl-dev/dagster-home"</span>
 <span class="gp">$ </span>code<span class="w"> </span>/path/to/pudl/repo
 </pre></div>
 </div>
@@ -1005,8 +944,8 @@ that have been made by other contributors.</p>
 file.</p>
 <p>If you are adding or updating specific dependencies in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>, you can
 update just that dependency:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pixi<span class="w"> </span>add<span class="w"> </span><span class="s2">&quot;package-name&gt;=version&quot;</span><span class="w">  </span><span class="c1"># For new dependencies</span>
-<span class="gp">$ </span>pixi<span class="w"> </span>update<span class="w"> </span>package-name<span class="w">           </span><span class="c1"># To update an existing dependency</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pixi<span class="w"> </span>add<span class="w"> </span><span class="s2">"package-name&gt;=version"</span><span class="w">  </span><span class="c1"># For new dependencies</span>
+<span class="gp">$ </span>pixi<span class="w"> </span>update<span class="w"> </span>package-name<span class="w">          </span><span class="c1"># To update an existing dependency</span>
 </pre></div>
 </div>
 <p>Our automated GitHub Action handles weekly updates to all dependencies. You should
@@ -1044,6 +983,19 @@ skills:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pixi<span class="w"> </span>run<span class="w"> </span>npx<span class="w"> </span>skills<span class="w"> </span>add<span class="w"> </span>&lt;source&gt;
 </pre></div>
 </div>
+<section id="pixi-dev-environment">
+<h3>Pixi dev environment<a class="headerlink" href="#pixi-dev-environment" title="Link to this heading">#</a></h3>
+<p>Pixi can manage a number of different python environments as part of the same project.
+These can be entirely separate from or build on the <code class="docutils literal notranslate"><span class="pre">default</span></code> environment. In PUDL we
+have a <code class="docutils literal notranslate"><span class="pre">dev</span></code> environment that adds some additional developer tooling that’s not
+required to run the ETL or the tests and validations that run in the nightly builds.
+The <code class="docutils literal notranslate"><span class="pre">dev</span></code> dependencies are defined under <code class="docutils literal notranslate"><span class="pre">[tool.pixi.feature.dev.dependencies]</span></code> in
+<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> and there are a handful of pixi tasks which run in that environment.</p>
+<p>To run a command with pixi inside of the <code class="docutils literal notranslate"><span class="pre">dev</span></code> environment you use <code class="docutils literal notranslate"><span class="pre">-e</span> <span class="pre">dev</span></code> e.g.:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pixi<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span>dev<span class="w"> </span>pyrefly<span class="w"> </span>check<span class="w"> </span>src/pudl/path/to/file.py
+</pre></div>
+</div>
+</section>
 </section>
 <section id="set-up-code-linting">
 <span id="linting"></span><h2>Set Up Code Linting<a class="headerlink" href="#set-up-code-linting" title="Link to this heading">#</a></h2>
@@ -1107,6 +1059,65 @@ that corrects a typos), add <code class="docutils literal notranslate"><span cla
 line.</p></li>
 </ul>
 </section>
+<section id="type-checking-with-pyrefly">
+<span id="type-checking"></span><h3>Type Checking with pyrefly<a class="headerlink" href="#type-checking-with-pyrefly" title="Link to this heading">#</a></h3>
+<p>We use <a class="reference external" href="https://pyrefly.org/">pyrefly</a>, a fast Rust-based Python type checker, to
+catch type errors and keep our type annotations accurate. The checks are run in two
+places:</p>
+<ul class="simple">
+<li><p>Locally, as the <code class="docutils literal notranslate"><span class="pre">pyrefly-check</span></code> and <code class="docutils literal notranslate"><span class="pre">pyrefly-coverage</span></code> hooks in
+<code class="docutils literal notranslate"><span class="pre">.pre-commit-config.yaml</span></code>. Like the other pre-commit hooks, they run on every
+commit once you’ve run <code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">run</span> <span class="pre">prek-install</span></code>.</p></li>
+<li><p>In the <code class="docutils literal notranslate"><span class="pre">ci-pyrefly</span></code> job in <code class="docutils literal notranslate"><span class="pre">.github/workflows/pytest.yml</span></code>, which runs on every
+pull request. The pre-commit.ci service can’t run the local hooks because it doesn’t
+have the PUDL pixi environment, so the hooks are skipped there and this job is what
+enforces them for PRs.</p></li>
+</ul>
+<section id="running-the-checks">
+<h4>Running the checks<a class="headerlink" href="#running-the-checks" title="Link to this heading">#</a></h4>
+<p>Currently <code class="docutils literal notranslate"><span class="pre">pyrefly</span></code> is a dev-only dependency, so always run it through the <code class="docutils literal notranslate"><span class="pre">dev</span></code>
+pixi environment:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pixi<span class="w"> </span>run<span class="w"> </span>pyrefly-check<span class="w">                                  </span><span class="c1"># whole project, against the baseline</span>
+<span class="gp">$ </span>pixi<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span>dev<span class="w"> </span>pyrefly<span class="w"> </span>check<span class="w"> </span>src/pudl/path/to/file.py<span class="w">  </span><span class="c1"># quick check of one file</span>
+</pre></div>
+</div>
+<p>To check that type coverage of <code class="docutils literal notranslate"><span class="pre">src/</span></code> is at or above the required minimum run the task
+below. It’s quiet, and reports only a one-line summary and a pass or fail exit status:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pixi<span class="w"> </span>run<span class="w"> </span>pyrefly-coverage
+</pre></div>
+</div>
+<p>The minimum is defined in the <code class="docutils literal notranslate"><span class="pre">pyrefly-coverage</span></code> task in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>. Both the
+pre-commit hook and CI call that task. Coverage is only measured for <code class="docutils literal notranslate"><span class="pre">src/</span></code>.</p>
+<p>To see which type errors and untyped code remain, run pyrefly directly:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pixi<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span>dev<span class="w"> </span>pyrefly<span class="w"> </span>check<span class="w">               </span><span class="c1"># also shows errors in the baseline</span>
+<span class="gp">$ </span>pixi<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span>dev<span class="w"> </span>pyrefly<span class="w"> </span>coverage<span class="w"> </span>check<span class="w"> </span>src<span class="w">  </span><span class="c1"># every untyped symbol (very long)</span>
+</pre></div>
+</div>
+</section>
+<section id="the-baseline">
+<h4>The baseline<a class="headerlink" href="#the-baseline" title="Link to this heading">#</a></h4>
+<p>The few type errors that remain and can’t (yet) be fixed are recorded in
+<code class="docutils literal notranslate"><span class="pre">.pyrefly-baseline.json</span></code>. <code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">run</span> <span class="pre">pyrefly-check</span></code> only fails on errors <em>not already
+in the baseline</em>. This lets us require that type checking pass without waiting on
+upstream fixes.</p>
+<p>Update the baseline after fixing pre-existing errors, or after a pyrefly version bump,
+by running the following commands:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pixi<span class="w"> </span>run<span class="w"> </span>pyrefly-prune-baseline<span class="w">    </span><span class="c1"># drop stale entries, for a clean diff</span>
+<span class="gp">$ </span>pixi<span class="w"> </span>run<span class="w"> </span>pyrefly-update-baseline<span class="w">   </span><span class="c1"># record and deduplicate present errors</span>
+<span class="gp">$ </span>pixi<span class="w"> </span>run<span class="w"> </span>pyrefly-diff-baseline<span class="w">     </span><span class="c1"># sanity-check the result before committing</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">pyrefly-diff-baseline</span></code> compares by <code class="docutils literal notranslate"><span class="pre">(file,</span> <span class="pre">error</span> <span class="pre">code,</span> <span class="pre">description)</span></code> so version
+bumps and code motion don’t drown out real changes. Check its “fixed” and “newly
+baselined” lists before committing: “newly baselined” should only ever contain
+pre-existing issues you’re knowingly deferring (e.g. surfaced by a version bump,
+possibly just reformatted error text), never something your own change introduced.</p>
+<p>Never hand-edit <code class="docutils literal notranslate"><span class="pre">.pyrefly-baseline.json</span></code>, and never regenerate it just to make a
+<em>newly introduced</em> error in your own change disappear – that defeats its purpose as a
+ratchet against regressions. Fix the error instead, unless you’re confident that it
+should be deferred.</p>
+</section>
+</section>
 <section id="linting-within-your-editor">
 <h3>Linting Within Your Editor<a class="headerlink" href="#linting-within-your-editor" title="Link to this heading">#</a></h3>
 <p>If you are using an editor designed for Python development many of these code linting
@@ -1114,6 +1125,7 @@ and formatting tools can be run automatically in the background while you write 
 documentation. Popular editors that work with the above tools include:</p>
 <ul class="simple">
 <li><p><a class="reference external" href="https://code.visualstudio.com/">Visual Studio Code</a>, from Microsoft (free, but…)</p></li>
+<li><p><a class="reference external" href="https://zed.dev/">Zed</a>, (fast and modern, with good AI support, written in Rust)</p></li>
 <li><p><a class="reference external" href="https://neovim.io/">NeoVim</a>, (free and open source; for diehard Unix lovers)</p></li>
 <li><p><a class="reference external" href="https://www.jetbrains.com/pycharm/">PyCharm</a> (paid).</p></li>
 <li><p><a class="reference external" href="https://www.sublimetext.com/">Sublime Text</a> (paid).</p></li>
@@ -1141,8 +1153,8 @@ will append a line to the end of your shell initialization file. If you need to 
 it later you’ll want to edit those files directly. Note that in the commands below you
 must replace the example path <code class="docutils literal notranslate"><span class="pre">/absolute/path/to/pudl_input</span></code> with the actual path to
 the directory you’ve created.</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;export PUDL_INPUT=/absolute/path/to/pudl_input&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.zshrc<span class="w"> </span><span class="c1"># if you are using zsh</span>
-<span class="gp">$ </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;export PUDL_INPUT=/absolute/path/to/pudl_input&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc<span class="w"> </span><span class="c1"># if you are using bash</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"export PUDL_INPUT=/absolute/path/to/pudl_input"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.zshrc<span class="w"> </span><span class="c1"># if you are using zsh</span>
+<span class="gp">$ </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"export PUDL_INPUT=/absolute/path/to/pudl_input"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc<span class="w"> </span><span class="c1"># if you are using bash</span>
 <span class="gp">$ </span><span class="nb">set</span><span class="w"> </span>-Ux<span class="w"> </span>PUDL_INPUT<span class="w"> </span>/absolute/path/to/pudl_input<span class="w"> </span><span class="c1"># if you are using fish shell</span>
 </pre></div>
 </div>
@@ -1175,8 +1187,8 @@ this anywhere, but typically this is <code class="docutils literal notranslate">
 create an environment variable called <code class="docutils literal notranslate"><span class="pre">PUDL_OUTPUT</span></code> to store the path to this new
 directory. In the commands below you must replace the example path
 <code class="docutils literal notranslate"><span class="pre">/absolute/path/to/pudl_output</span></code> with the actual path to the directory you want to use.</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;export PUDL_OUTPUT=/absolute/path/to/pudl_output&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.zshrc<span class="w"> </span><span class="c1"># zsh</span>
-<span class="gp">$ </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;export PUDL_OUTPUT=/absolute/path/to/pudl_output&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc<span class="w"> </span><span class="c1"># bash</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"export PUDL_OUTPUT=/absolute/path/to/pudl_output"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.zshrc<span class="w"> </span><span class="c1"># zsh</span>
+<span class="gp">$ </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"export PUDL_OUTPUT=/absolute/path/to/pudl_output"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc<span class="w"> </span><span class="c1"># bash</span>
 <span class="gp">$ </span><span class="nb">set</span><span class="w"> </span>-Ux<span class="w"> </span>PUDL_OUTPUT<span class="w"> </span>/absolute/path/to/pudl_output<span class="w"> </span><span class="c1"># fish</span>
 </pre></div>
 </div>
@@ -1234,7 +1246,7 @@ be active in the current shell. Again, note that these are fake example paths:</
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -1251,10 +1263,18 @@ be active in the current shell. Again, note that these are fake example paths:</
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-the-devcontainer">Using the Devcontainer</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-the-pudl-development-environment">Updating the PUDL Development Environment</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-the-pudl-development-environment">Updating the PUDL Development Environment</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pixi-dev-environment">Pixi dev environment</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#set-up-code-linting">Set Up Code Linting</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#git-pre-commit-hooks">Git Pre-commit Hooks</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linting-and-formatting">Linting and Formatting</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#type-checking-with-pyrefly">Type Checking with pyrefly</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#running-the-checks">Running the checks</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-baseline">The baseline</a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linting-within-your-editor">Linting Within Your Editor</a></li>
 </ul>
 </li>
@@ -1287,8 +1307,8 @@ be active in the current shell. Again, note that these are fake example paths:</
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1308,8 +1328,7 @@ be active in the current shell. Again, note that these are fake example paths:</
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
-    <br/>
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
   </p>
 </div>
       
@@ -1322,7 +1341,7 @@ be active in the current shell. Again, note that these are fake example paths:</
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
         <div class="footer-item">

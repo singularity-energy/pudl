@@ -153,7 +153,7 @@ Module Contents
       Text to be included in the rendered resource description.
 
 
-.. py:function:: first_non_none(*args)
+.. py:function:: first_non_none(*args: Any) -> Any
 
    Return the first argument which is not None.
 
@@ -232,7 +232,7 @@ Module Contents
 
 
 
-.. py:function:: component(fn: collections.abc.Callable[Ellipsis, ResourceTrait | list[ResourceTrait]]) -> collections.abc.Callable[Ellipsis, ResourceTrait | list[ResourceTrait]]
+.. py:function:: component(fn: collections.abc.Callable[..., ResourceTrait | list[ResourceTrait]]) -> collections.abc.Callable[..., ResourceTrait | list[ResourceTrait]]
 
    Decorator for functions which resolve a description component.
 
@@ -430,11 +430,14 @@ Module Contents
 
 
    .. py:attribute:: _match
+      :type:  re.Match[str] | None
       :value: None
 
 
 
    .. py:property:: match
+      :type: re.Match[str]
+
 
       Return the regex match for the resource name.
 

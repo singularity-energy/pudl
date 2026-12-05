@@ -19,7 +19,7 @@ priorities in our quarterly planning process.
 
 ## Code of Conduct
 
-Please make sure you review our [code of conduct](code_of_conduct.md), which is
+Please make sure you review our [code of conduct](code_of_conduct.html.md), which is
 based on the [Contributor Covenant](https://www.contributor-covenant.org/). We
 want to make the PUDL project welcoming to contributors with different levels of
 experience and diverse personal backgrounds.
@@ -59,6 +59,38 @@ If you’ve **already spent a bunch of time wrangling a dataset**, we welcome
 If you’re **looking to help us integrate a specific dataset into PUDL**, find us at
 [office hours](https://calend.ly/catalyst-cooperative/pudl-office-hours) and we
 can talk through next steps.
+
+<a id="llm-policy"></a>
+
+### LLM use policy
+
+1. **All PRs, internal and external, will be reviewed by a human.**
+
+> * 🏃 We don’t want the code to grow faster than we can understand it.
+> * 🧹 This is particularly important for data cleaning and subtle
+>   domain-informed decision making.
+
+> That means we need to optimize work for ease of human review:
+
+> * 💞 Reviewers are humans - respect their time.
+> * Review is the bottleneck, so let’s keep it going as smoothly as
+>   possible.
+1. **When reviewing and self-reviewing, make a human synthesis of the
+   work - what changed? Why? What did you learn?**
+
+> * 🏃 We need to make sure we understand what’s going into the
+>   codebase.
+> * 🧹 We need to make sure domain-specific changes are well-considered.
+1. **When making a PR with some LLM-generated content, briefly describe
+   the usage of LLMs so we know what to expect.** Examples:
+
+> * “I used an LLM to generate these tests, and cleaned them up by hand.”
+> * “I talked through my plan with an LLM, revised it, and then had it
+>   implement the plan.”
+1. **🗽In order to avoid vendor lock-in, we will reject additions to
+   Catalyst LLM tooling that require the use of one particular model
+   or harness.** We will actively engage with open tooling and openly
+   licensed models to avoid relying on proprietary solutions.
 
 ### Your first contribution
 
@@ -140,8 +172,8 @@ so we can improve the process for future contributors!
 For PUDL to make a bigger impact, we need to find more people who need the data.
 Here’s how you can help:
 
-* Cite PUDL using [DOIs from Zenodo](https://zenodo.org/communities/catalyst-cooperative/) if you use the
-  software or data in your own published work.
+* Cite PUDL if you use the software or data in your own published work. See
+  [How to Cite PUDL](citations_media/how_to_cite_pudl.html.md).
 * Point us toward appropriate grant funding opportunities and meetings where
   we might present our work.
 * Point us at interesting publications related to open energy data, open source

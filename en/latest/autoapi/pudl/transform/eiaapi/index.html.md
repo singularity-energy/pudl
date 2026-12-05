@@ -23,11 +23,11 @@ relationships are defined for aggregates over fuel, sector, geography, and time.
 
 ## Functions
 
-| [`_extract_keys_from_series_id`](#pudl.transform.eiaapi._extract_keys_from_series_id)(→ pandas.DataFrame)           | Parse primary key codes from EIA series_id.    |
-|---------------------------------------------------------------------------------------------------------------------|------------------------------------------------|
-| [`_map_key_codes_to_readable_values`](#pudl.transform.eiaapi._map_key_codes_to_readable_values)(→ pandas.DataFrame) |                                                |
-| [`_transform_timeseries`](#pudl.transform.eiaapi._transform_timeseries)(→ pandas.DataFrame)                         | Transform raw timeseries.                      |
-| [`transform`](#pudl.transform.eiaapi.transform)(→ pandas.DataFrame)                                                 | Transform raw EIA bulk electricity aggregates. |
+| [`_extract_keys_from_series_id`](#pudl.transform.eiaapi._extract_keys_from_series_id)(raw_df) → pandas.DataFrame             | Parse primary key codes from EIA series_id.    |
+|----------------------------------------------------------------------------------------------------------------------|------------------------------------------------|
+| [`_map_key_codes_to_readable_values`](#pudl.transform.eiaapi._map_key_codes_to_readable_values)(compound_keys) → pandas.DataFrame |                                                |
+| [`_transform_timeseries`](#pudl.transform.eiaapi._transform_timeseries)(raw_ts) → pandas.DataFrame                    | Transform raw timeseries.                      |
+| [`transform`](#pudl.transform.eiaapi.transform)(raw_dfs) → pandas.DataFrame                               | Transform raw EIA bulk electricity aggregates. |
 
 ## Module Contents
 
@@ -52,7 +52,7 @@ compound primary key.
   “temporal_agg”, “report_date”) and two value columns: “fuel_received_mmbtu”,
   “fuel_cost_per_mmbtu”
 
-### pudl.transform.eiaapi.transform(raw_dfs: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
+### pudl.transform.eiaapi.transform(raw_dfs: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)]) → [pandas.DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame)
 
 Transform raw EIA bulk electricity aggregates.
 

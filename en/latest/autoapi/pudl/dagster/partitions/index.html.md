@@ -13,8 +13,8 @@ For the underlying Dagster concept, see
 ## Attributes
 
 | [`ferceqr_year_quarters`](#pudl.dagster.partitions.ferceqr_year_quarters)   |    |
-|-----------------------------------------------------------------------------|----|
+|--------------------------------------------------------------------------|----|
 
 ## Module Contents
 
-### pudl.dagster.partitions.ferceqr_year_quarters *: [dagster.StaticPartitionsDefinition](https://docs.dagster.io/api/dagster/partitions/#dagster.StaticPartitionsDefinition)*
+### pudl.dagster.partitions.ferceqr_year_quarters *: [dagster.StaticPartitionsDefinition](https://dagster.io/docs/api/dagster/partitions/#dagster.StaticPartitionsDefinition)*
